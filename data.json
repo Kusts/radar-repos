@@ -1,0 +1,23 @@
+{
+  "updated_at": "2026-12-04",
+  "items": [
+    {
+      "full_name": "affaan-m/ECC",
+      "url": "https://github.com/affaan-m/ECC",
+      "data": "2026-12-04",
+      "o_que_faz": "Kit que instala no agente de código um processo de engenharia pronto: planejar antes de codar, escrever teste antes da implementação, revisar em contexto limpo e guardar o que funcionou como skill. Traz 72 agentes especializados, 328 skills, 99 comandos e hooks que rodam verificações sozinhos.",
+      "nota": 42,
+      "veredito": "Estudar e adaptar — não instalar o kit inteiro",
+      "estrelas": 316260,
+      "linguagem": "JavaScript",
+      "licenca": "MIT",
+      "riscos": "main à frente da release (328 skills contra 293 na v2.2.3); Windows nativo com limitações; instalador npx altera o ambiente.",
+      "casos_de_uso": [
+        "OpenMausBot / GitHub Ops: escolher skill por tarefa e mostrar plano legível antes de aplicar",
+        "StreamMax: TDD, revisão independente e gates de release como hábito de engenharia"
+      ],
+      "analise": "tasks/repos/affaan-m/ECC/notes/2026-12-04-analise.md",
+      "aprendizado": "tasks/repos/affaan-m/ECC/concepts/manifesto-preflight-e-aplicacao-seletiva.md"
+    }
+  ]
+}
