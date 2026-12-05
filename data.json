@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04",
+  "updated_at": "2026-12-05",
   "items": [
     {
       "full_name": "affaan-m/ECC",
@@ -14,19 +14,68 @@
       "licenca": "MIT",
       "atividade": "main em 4adeee6 · release v2.2.3 em 01/10/2026",
       "riscos": "Main à frente da release (328 skills contra 293 na v2.2.3); Windows nativo limitado; instalador npx altera o ambiente.",
-      "casos_de_uso": [
-        "GitHub Ops: escolher a skill pela tarefa e mostrar o plano antes de aplicar",
-        "StreamMax: TDD, revisão independente e gates de release como hábito",
-        "Automações: manifesto, preflight, apply e estado para desfazer"
-      ],
-      "aproveitar": [
-        "Manifesto de instalação validado antes de tocar no ambiente, com dry-run e aplicação seletiva",
-        "Revisão em contexto limpo: quem revisa não é quem escreveu",
-        "Matriz de capacidade por host, em vez de prometer 'cross-platform' genérico"
-      ],
+      "casos_de_uso": ["GitHub Ops: escolher a skill pela tarefa e mostrar o plano antes de aplicar", "StreamMax: TDD, revisão independente e gates de release como hábito", "Automações: manifesto, preflight, apply e estado para desfazer"],
+      "aproveitar": ["Manifesto de instalação validado antes de tocar no ambiente, com dry-run e aplicação seletiva", "Revisão em contexto limpo: quem revisa não é quem escreveu", "Matriz de capacidade por host, em vez de prometer 'cross-platform' genérico"],
       "tags": ["agentes", "skills", "tdd", "harness"],
       "analise": "tasks/repos/affaan-m/ECC/notes/2026-12-04-analise.md",
       "aprendizado": "tasks/repos/affaan-m/ECC/concepts/manifesto-preflight-e-aplicacao-seletiva.md"
+    },
+    {
+      "full_name": "obra/superpowers",
+      "url": "https://github.com/obra/superpowers",
+      "data": "2026-12-05",
+      "o_que_faz": "Reúne práticas e skills para orientar agentes de programação em descoberta do problema, plano, testes e implementação com subagentes. Instala-se no harness usado para aplicar esse fluxo.",
+      "na_pratica": "Você instala as skills no agente e passa a seguir um roteiro de planejamento e testes antes de implementar.",
+      "nota": 40,
+      "veredito": "Estude e adapte padrões úteis; não instale o conjunto inteiro sem checar compatibilidade.",
+      "estrelas": 333048,
+      "linguagem": "Shell",
+      "licenca": "MIT",
+      "atividade": "main atualizado em 28/11/2026; release v7.0.2 em 03/11/2026",
+      "riscos": "Fluxo prescritivo pode conflitar com skills e políticas já configuradas; compatibilidade não foi testada.",
+      "casos_de_uso": ["Selecionar práticas de TDD para mudanças no OpenMausBot", "Adaptar revisão contextual para PRs"],
+      "aproveitar": ["Separar skills reutilizáveis de plugins por harness", "Planejar antes de implementar", "Aplicar TDD seletivamente"],
+      "tags": ["agentes", "skills", "tdd", "devtools"],
+      "analise": "tasks/repos/obra/superpowers/notes/2026-12-05-analise.md",
+      "aprendizado": "tasks/repos/obra/superpowers/concepts/skills-modulares-por-harness.md"
+    },
+    {
+      "full_name": "headroomlabs-ai/headroom",
+      "url": "https://github.com/headroomlabs-ai/headroom",
+      "data": "2026-12-05",
+      "o_que_faz": "Comprime saídas de ferramentas, logs, arquivos e mensagens antes de enviá-los ao modelo, com biblioteca, proxy e integração para agentes. O projeto afirma que o processamento pode ser local.",
+      "na_pratica": "Na sua VPS, você testa o proxy com logs sintéticos e mede tokens economizados antes de conectá-lo aos agentes.",
+      "nota": 40,
+      "veredito": "Faça um teste controlado e compare custo e preservação de conteúdo antes de integrar.",
+      "estrelas": 81526,
+      "linguagem": "Python",
+      "licenca": "Apache-2.0",
+      "atividade": "main atualizado em 05/12/2026; release v0.45.0 em 22/11/2026",
+      "riscos": "A compressão pode remover detalhes importantes; economia anunciada não foi validada no seu fluxo.",
+      "casos_de_uso": ["Medir tokens em logs e saídas dos agentes do OpenMausBot", "Avaliar proxy local na VPS com dados sintéticos"],
+      "aproveitar": ["Colocar transformação numa borda mensurável", "Testar preservação de conteúdo crítico", "Começar offline com dados sintéticos"],
+      "tags": ["agentes", "tokens", "proxy", "observabilidade"],
+      "analise": "tasks/repos/headroomlabs-ai/headroom/notes/2026-12-05-analise.md",
+      "aprendizado": "tasks/repos/headroomlabs-ai/headroom/concepts/compressao-local-com-avaliacao-de-perda.md"
+    },
+    {
+      "full_name": "microsoft/playwright-mcp",
+      "url": "https://github.com/microsoft/playwright-mcp",
+      "data": "2026-12-05",
+      "o_que_faz": "Servidor MCP para agentes navegarem e interagirem com páginas usando Playwright e uma representação estruturada da interface. O README recomenda CLI e skills para agentes de código quando forem suficientes.",
+      "na_pratica": "Você conecta o servidor a um cliente MCP e automatiza um fluxo de homologação lendo a estrutura das páginas.",
+      "nota": 39,
+      "veredito": "Use para exploração com estado via MCP; compare com CLI+skills para tarefas comuns de coding agent.",
+      "estrelas": 40546,
+      "linguagem": "TypeScript",
+      "licenca": "Apache-2.0",
+      "atividade": "main atualizado em 01/12/2026; release v0.0.86 em 18/11/2026",
+      "riscos": "A automação pode acessar sessões sensíveis; limite domínios e use homologação.",
+      "casos_de_uso": ["Explorar interfaces web em homologação", "Comparar automação de fluxos do produto com Playwright CLI"],
+      "aproveitar": ["Escolher MCP ou CLI conforme necessidade de estado", "Preferir automação estrutural em vez de screenshots quando adequada"],
+      "tags": ["mcp", "playwright", "automacao", "testes"],
+      "analise": "tasks/repos/microsoft/playwright-mcp/notes/2026-12-05-analise.md",
+      "aprendizado": "tasks/repos/microsoft/playwright-mcp/concepts/escolher-mcp-ou-cli-para-navegador.md"
     }
   ]
 }
