@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05",
+  "updated_at": "2026-12-06",
   "items": [
     {
       "full_name": "affaan-m/ECC",
@@ -76,6 +76,63 @@
       "tags": ["mcp", "playwright", "automacao", "testes"],
       "analise": "tasks/repos/microsoft/playwright-mcp/notes/2026-12-05-analise.md",
       "aprendizado": "tasks/repos/microsoft/playwright-mcp/concepts/escolher-mcp-ou-cli-para-navegador.md"
+    },
+    {
+      "full_name": "ChromeDevTools/chrome-devtools-mcp",
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "data": "2026-12-06",
+      "o_que_faz": "Servidor MCP e CLI que dão a agentes acesso ao Chrome para depurar páginas, ver rede e automatizar ações. Você instala o pacote e conecta um Chrome local.",
+      "na_pratica": "Você conecta o MCP a um Chrome de homologação e pede ao agente para investigar erros de console e medir o desempenho de uma tela.",
+      "nota": 40,
+      "veredito": "Estude e teste em homologação com perfil isolado; não conecte ao navegador pessoal.",
+      "estrelas": 61282,
+      "linguagem": "TypeScript",
+      "licenca": "Apache-2.0",
+      "atividade": "main em dff6128 · release 1.15.0 em 02/12/2026",
+      "riscos": "O cliente MCP pode ler e alterar dados do navegador; filtros de URL não são sandbox completo.",
+      "casos_de_uso": ["Diagnosticar uma tela StreamMax em homologação", "Explorar fluxo web quando CLI e skills não bastarem"],
+      "aproveitar": ["Desativar categorias de ferramentas desnecessárias", "Usar perfil temporário e desligar telemetria quando apropriado"],
+      "tags": ["mcp", "chrome", "debug", "agentes"],
+      "analise": "tasks/repos/ChromeDevTools/chrome-devtools-mcp/notes/2026-12-06-analise.md",
+      "aprendizado": "tasks/repos/ChromeDevTools/chrome-devtools-mcp/concepts/isolamento-de-sessao-para-mcp-de-navegador.md"
+    },
+    {
+      "full_name": "akitaonrails/ai-memory",
+      "url": "https://github.com/akitaonrails/ai-memory",
+      "data": "2026-12-06",
+      "o_que_faz": "Servidor e ferramentas para salvar memória de agentes em páginas Markdown pesquisáveis e versionadas, com retomada entre CLIs e máquinas. Você instala o servidor e conecta os harnesses que usa.",
+      "na_pratica": "Você configura o servidor e integra dois harnesses; ao mudar de agente, o próximo consulta as mesmas notas e retoma o trabalho.",
+      "nota": 43,
+      "veredito": "Estude como referência de arquitetura; compare requisitos e segurança antes de adotar.",
+      "estrelas": 16812,
+      "linguagem": "Rust",
+      "licenca": "MIT",
+      "atividade": "main em 00e868c · release v3.7.3 em 05/12/2026",
+      "riscos": "Projetos são abertos a usuários autenticados por padrão e não há criptografia em repouso; backups exigem proteção.",
+      "casos_de_uso": ["Comparar handoff entre harnesses do OpenMausBot", "Estudar wiki Markdown com índice de busca reconstruível"],
+      "aproveitar": ["Manter Markdown como fonte de verdade e o índice como projeção", "Tratar handoff como protocolo com consumo único"],
+      "tags": ["memoria", "agentes", "rust", "handoff"],
+      "analise": "tasks/repos/akitaonrails/ai-memory/notes/2026-12-06-analise.md",
+      "aprendizado": "tasks/repos/akitaonrails/ai-memory/concepts/markdown-como-fonte-e-indice-reconstruivel.md"
+    },
+    {
+      "full_name": "bex-co/bex",
+      "url": "https://github.com/bex-co/bex",
+      "data": "2026-12-06",
+      "o_que_faz": "PaaS para publicar serviços a partir do Git em Kubernetes próprio, com painel, API, CLI e MCP. Você instala a plataforma no cluster que opera e publica aplicações por repositório.",
+      "na_pratica": "Na sua VPS, você estuda o fluxo Git para serviço HTTPS em um cluster descartável; não use em produção, pois o próprio projeto diz que ainda não está pronto.",
+      "nota": 39,
+      "veredito": "Estude a arquitetura declarativa; não instale em produção nesta fase.",
+      "estrelas": 1569,
+      "linguagem": "Go",
+      "licenca": "Apache-2.0",
+      "atividade": "main em 9157390 · release bex-cli/v0.9.0 em 21/11/2026",
+      "riscos": "O README declara que não está pronto para produção; plataforma extensa, APIs e configurações podem mudar.",
+      "casos_de_uso": ["Estudar automação de deploy na VPS em cluster de teste", "Comparar separação entre API, contrato e reconciliador"],
+      "aproveitar": ["Separar contrato, API e reconciliador para limitar acoplamento", "Declarar estado e deixar controller idempotente convergir"],
+      "tags": ["self-hosted", "infra", "kubernetes", "deploy"],
+      "analise": "tasks/repos/bex-co/bex/notes/2026-12-06-analise.md",
+      "aprendizado": "tasks/repos/bex-co/bex/concepts/contrato-compartilhado-e-reconciliacao.md"
     }
   ]
 }
