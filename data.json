@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06",
+  "updated_at": "2026-12-07",
   "items": [
     {
       "full_name": "affaan-m/ECC",
@@ -14,9 +14,22 @@
       "licenca": "MIT",
       "atividade": "main em 4adeee6 · release v2.2.3 em 01/10/2026",
       "riscos": "Main à frente da release (328 skills contra 293 na v2.2.3); Windows nativo limitado; instalador npx altera o ambiente.",
-      "casos_de_uso": ["GitHub Ops: escolher a skill pela tarefa e mostrar o plano antes de aplicar", "StreamMax: TDD, revisão independente e gates de release como hábito", "Automações: manifesto, preflight, apply e estado para desfazer"],
-      "aproveitar": ["Manifesto de instalação validado antes de tocar no ambiente, com dry-run e aplicação seletiva", "Revisão em contexto limpo: quem revisa não é quem escreveu", "Matriz de capacidade por host, em vez de prometer 'cross-platform' genérico"],
-      "tags": ["agentes", "skills", "tdd", "harness"],
+      "casos_de_uso": [
+        "GitHub Ops: escolher a skill pela tarefa e mostrar o plano antes de aplicar",
+        "StreamMax: TDD, revisão independente e gates de release como hábito",
+        "Automações: manifesto, preflight, apply e estado para desfazer"
+      ],
+      "aproveitar": [
+        "Manifesto de instalação validado antes de tocar no ambiente, com dry-run e aplicação seletiva",
+        "Revisão em contexto limpo: quem revisa não é quem escreveu",
+        "Matriz de capacidade por host, em vez de prometer 'cross-platform' genérico"
+      ],
+      "tags": [
+        "agentes",
+        "skills",
+        "tdd",
+        "harness"
+      ],
       "analise": "tasks/repos/affaan-m/ECC/notes/2026-12-04-analise.md",
       "aprendizado": "tasks/repos/affaan-m/ECC/concepts/manifesto-preflight-e-aplicacao-seletiva.md"
     },
@@ -33,9 +46,21 @@
       "licenca": "MIT",
       "atividade": "main atualizado em 28/11/2026; release v7.0.2 em 03/11/2026",
       "riscos": "Fluxo prescritivo pode conflitar com skills e políticas já configuradas; compatibilidade não foi testada.",
-      "casos_de_uso": ["Selecionar práticas de TDD para mudanças no OpenMausBot", "Adaptar revisão contextual para PRs"],
-      "aproveitar": ["Separar skills reutilizáveis de plugins por harness", "Planejar antes de implementar", "Aplicar TDD seletivamente"],
-      "tags": ["agentes", "skills", "tdd", "devtools"],
+      "casos_de_uso": [
+        "Selecionar práticas de TDD para mudanças no OpenMausBot",
+        "Adaptar revisão contextual para PRs"
+      ],
+      "aproveitar": [
+        "Separar skills reutilizáveis de plugins por harness",
+        "Planejar antes de implementar",
+        "Aplicar TDD seletivamente"
+      ],
+      "tags": [
+        "agentes",
+        "skills",
+        "tdd",
+        "devtools"
+      ],
       "analise": "tasks/repos/obra/superpowers/notes/2026-12-05-analise.md",
       "aprendizado": "tasks/repos/obra/superpowers/concepts/skills-modulares-por-harness.md"
     },
@@ -52,9 +77,21 @@
       "licenca": "Apache-2.0",
       "atividade": "main atualizado em 05/12/2026; release v0.45.0 em 22/11/2026",
       "riscos": "A compressão pode remover detalhes importantes; economia anunciada não foi validada no seu fluxo.",
-      "casos_de_uso": ["Medir tokens em logs e saídas dos agentes do OpenMausBot", "Avaliar proxy local na VPS com dados sintéticos"],
-      "aproveitar": ["Colocar transformação numa borda mensurável", "Testar preservação de conteúdo crítico", "Começar offline com dados sintéticos"],
-      "tags": ["agentes", "tokens", "proxy", "observabilidade"],
+      "casos_de_uso": [
+        "Medir tokens em logs e saídas dos agentes do OpenMausBot",
+        "Avaliar proxy local na VPS com dados sintéticos"
+      ],
+      "aproveitar": [
+        "Colocar transformação numa borda mensurável",
+        "Testar preservação de conteúdo crítico",
+        "Começar offline com dados sintéticos"
+      ],
+      "tags": [
+        "agentes",
+        "tokens",
+        "proxy",
+        "observabilidade"
+      ],
       "analise": "tasks/repos/headroomlabs-ai/headroom/notes/2026-12-05-analise.md",
       "aprendizado": "tasks/repos/headroomlabs-ai/headroom/concepts/compressao-local-com-avaliacao-de-perda.md"
     },
@@ -71,9 +108,20 @@
       "licenca": "Apache-2.0",
       "atividade": "main atualizado em 01/12/2026; release v0.0.86 em 18/11/2026",
       "riscos": "A automação pode acessar sessões sensíveis; limite domínios e use homologação.",
-      "casos_de_uso": ["Explorar interfaces web em homologação", "Comparar automação de fluxos do produto com Playwright CLI"],
-      "aproveitar": ["Escolher MCP ou CLI conforme necessidade de estado", "Preferir automação estrutural em vez de screenshots quando adequada"],
-      "tags": ["mcp", "playwright", "automacao", "testes"],
+      "casos_de_uso": [
+        "Explorar interfaces web em homologação",
+        "Comparar automação de fluxos do produto com Playwright CLI"
+      ],
+      "aproveitar": [
+        "Escolher MCP ou CLI conforme necessidade de estado",
+        "Preferir automação estrutural em vez de screenshots quando adequada"
+      ],
+      "tags": [
+        "mcp",
+        "playwright",
+        "automacao",
+        "testes"
+      ],
       "analise": "tasks/repos/microsoft/playwright-mcp/notes/2026-12-05-analise.md",
       "aprendizado": "tasks/repos/microsoft/playwright-mcp/concepts/escolher-mcp-ou-cli-para-navegador.md"
     },
@@ -90,9 +138,20 @@
       "licenca": "Apache-2.0",
       "atividade": "main em dff6128 · release 1.15.0 em 02/12/2026",
       "riscos": "O cliente MCP pode ler e alterar dados do navegador; filtros de URL não são sandbox completo.",
-      "casos_de_uso": ["Diagnosticar uma tela StreamMax em homologação", "Explorar fluxo web quando CLI e skills não bastarem"],
-      "aproveitar": ["Desativar categorias de ferramentas desnecessárias", "Usar perfil temporário e desligar telemetria quando apropriado"],
-      "tags": ["mcp", "chrome", "debug", "agentes"],
+      "casos_de_uso": [
+        "Diagnosticar uma tela StreamMax em homologação",
+        "Explorar fluxo web quando CLI e skills não bastarem"
+      ],
+      "aproveitar": [
+        "Desativar categorias de ferramentas desnecessárias",
+        "Usar perfil temporário e desligar telemetria quando apropriado"
+      ],
+      "tags": [
+        "mcp",
+        "chrome",
+        "debug",
+        "agentes"
+      ],
       "analise": "tasks/repos/ChromeDevTools/chrome-devtools-mcp/notes/2026-12-06-analise.md",
       "aprendizado": "tasks/repos/ChromeDevTools/chrome-devtools-mcp/concepts/isolamento-de-sessao-para-mcp-de-navegador.md"
     },
@@ -109,9 +168,20 @@
       "licenca": "MIT",
       "atividade": "main em 00e868c · release v3.7.3 em 05/12/2026",
       "riscos": "Projetos são abertos a usuários autenticados por padrão e não há criptografia em repouso; backups exigem proteção.",
-      "casos_de_uso": ["Comparar handoff entre harnesses do OpenMausBot", "Estudar wiki Markdown com índice de busca reconstruível"],
-      "aproveitar": ["Manter Markdown como fonte de verdade e o índice como projeção", "Tratar handoff como protocolo com consumo único"],
-      "tags": ["memoria", "agentes", "rust", "handoff"],
+      "casos_de_uso": [
+        "Comparar handoff entre harnesses do OpenMausBot",
+        "Estudar wiki Markdown com índice de busca reconstruível"
+      ],
+      "aproveitar": [
+        "Manter Markdown como fonte de verdade e o índice como projeção",
+        "Tratar handoff como protocolo com consumo único"
+      ],
+      "tags": [
+        "memoria",
+        "agentes",
+        "rust",
+        "handoff"
+      ],
       "analise": "tasks/repos/akitaonrails/ai-memory/notes/2026-12-06-analise.md",
       "aprendizado": "tasks/repos/akitaonrails/ai-memory/concepts/markdown-como-fonte-e-indice-reconstruivel.md"
     },
@@ -128,11 +198,55 @@
       "licenca": "Apache-2.0",
       "atividade": "main em 9157390 · release bex-cli/v0.9.0 em 21/11/2026",
       "riscos": "O README declara que não está pronto para produção; plataforma extensa, APIs e configurações podem mudar.",
-      "casos_de_uso": ["Estudar automação de deploy na VPS em cluster de teste", "Comparar separação entre API, contrato e reconciliador"],
-      "aproveitar": ["Separar contrato, API e reconciliador para limitar acoplamento", "Declarar estado e deixar controller idempotente convergir"],
-      "tags": ["self-hosted", "infra", "kubernetes", "deploy"],
+      "casos_de_uso": [
+        "Estudar automação de deploy na VPS em cluster de teste",
+        "Comparar separação entre API, contrato e reconciliador"
+      ],
+      "aproveitar": [
+        "Separar contrato, API e reconciliador para limitar acoplamento",
+        "Declarar estado e deixar controller idempotente convergir"
+      ],
+      "tags": [
+        "self-hosted",
+        "infra",
+        "kubernetes",
+        "deploy"
+      ],
       "analise": "tasks/repos/bex-co/bex/notes/2026-12-06-analise.md",
       "aprendizado": "tasks/repos/bex-co/bex/concepts/contrato-compartilhado-e-reconciliacao.md"
+    },
+    {
+      "full_name": "HKUDS/Game-Anything",
+      "url": "https://github.com/HKUDS/Game-Anything",
+      "data": "2026-12-07",
+      "o_que_faz": "Harness open-source que transforma qualquer assunto em um jogo jogável no navegador usando seu agente de código. Traz CLI (ga), 36 skills de produção, templates, 16 jogos prontos e API Python/JS para treinar agentes sob as mesmas regras.",
+      "na_pratica": "Você instala o harness num workspace do Codex ou Claude Code, descreve o tema com ga-start e o agente gera o jogo, sobe preview (ga serve) e roda 6 checagens de qualidade (ga verify).",
+      "nota": 39,
+      "veredito": "Estudar o harness de verificação (ga verify) e testar para aprender temas complexos; recém-lançado para depender em produção.",
+      "estrelas": 2019,
+      "linguagem": "JavaScript",
+      "licenca": "MIT",
+      "atividade": "main em c0c846f (07/12/2026) · v0.1.1 sem release taggeada",
+      "riscos": "Lançado em 06/12/2026 (v0.1.1, manutenção futura incerta); no Windows exige Git Bash/WSL e revisão automática só funciona no Codex e Claude Code.",
+      "casos_de_uso": [
+        "OpenMausBot / Creative Studio: copiar a estrutura de checkpoints (style, greybox) e checagem automática de arte/UX",
+        "Aprendizado prático: gerar simuladores jogáveis de trading, algoritmos ou tráfego pago para treinar decisões",
+        "Agentes: usar a mesma simulação para humano no browser e agente headless via JSON Lines/HTTP"
+      ],
+      "aproveitar": [
+        "Pipeline ga verify com 6 gates objetivos (inclui ablação de regra groundTruth e teste sem texto notext)",
+        "Checkpoints humanos explícitos (estilo e primeiros 2 minutos) antes de finalizar a entrega",
+        "Contrato único de ambiente: a mesma engine serve interface humana e API headless de avaliação"
+      ],
+      "tags": [
+        "agentes",
+        "harness",
+        "jogos",
+        "educacao",
+        "rl"
+      ],
+      "analise": "tasks/repos/HKUDS/Game-Anything/notes/2026-12-07-analise.md",
+      "aprendizado": "tasks/repos/HKUDS/Game-Anything/concepts/verificacao-em-camadas-e-ambiente-duplo.md"
     }
   ]
 }
