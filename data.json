@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07",
+  "updated_at": "2026-12-08",
   "items": [
     {
       "full_name": "affaan-m/ECC",
@@ -247,6 +247,66 @@
       ],
       "analise": "tasks/repos/HKUDS/Game-Anything/notes/2026-12-07-analise.md",
       "aprendizado": "tasks/repos/HKUDS/Game-Anything/concepts/verificacao-em-camadas-e-ambiente-duplo.md"
+    },
+    {
+      "full_name": "ruvnet/ruflo",
+      "url": "https://github.com/ruvnet/ruflo",
+      "data": "2026-12-08",
+      "o_que_faz": "Meta-harness que organiza agentes, ferramentas e fluxos de programação para Claude Code, Codex e clientes MCP. Você instala a configuração no projeto e coordena tarefas em equipe.",
+      "na_pratica": "Você instala o Ruflo num repositório descartável e pede a vários agentes coordenados que revisem uma tarefa.",
+      "nota": 36,
+      "veredito": "Estude os padrões e teste isoladamente; não rode o instalador em projetos operacionais sem revisar as mudanças.",
+      "estrelas": 83165,
+      "linguagem": "TypeScript",
+      "licenca": "MIT",
+      "atividade": "main em 097b09a · release v3.85.0 em 07/12/2026",
+      "riscos": "O instalador altera o workspace; o projeto é extenso e as mudanças frequentes exigem revisão contínua.",
+      "casos_de_uso": [
+        "Comparar coordenação de agentes com handoffs do OpenMausBot",
+        "Adaptar testes contra instruções hostis em ferramentas de automação"
+      ],
+      "aproveitar": [
+        "Separar capacidades dos adaptadores por harness",
+        "Testar ferramentas com entradas maliciosas como dados"
+      ],
+      "tags": [
+        "agentes",
+        "orquestracao",
+        "mcp",
+        "devtools"
+      ],
+      "analise": "tasks/repos/ruvnet/ruflo/notes/2026-12-08-analise.md",
+      "aprendizado": "tasks/repos/ruvnet/ruflo/concepts/integracao-por-harness-e-testes-hostis.md"
+    },
+    {
+      "full_name": "magnitudedev/magnitude",
+      "url": "https://github.com/magnitudedev/magnitude",
+      "data": "2026-12-08",
+      "o_que_faz": "Motor de inferência local que distribui modelos entre GPU, memória e SSD para rodar modelos abertos em computadores comuns. Instala-se por aplicativo, CLI ou contêiner e conecta agentes por API.",
+      "na_pratica": "Você instala a CLI numa máquina com GPU e SSD adequados e conecta um agente à API local para testar um modelo sem enviar prompts a um serviço externo.",
+      "nota": 39,
+      "veredito": "Estude e faça benchmark numa máquina de teste antes de considerar integração.",
+      "estrelas": 12348,
+      "linguagem": "Rust",
+      "licenca": "Apache-2.0",
+      "atividade": "main em 2899bc4 · release CLI 0.3.20 em 08/12/2026",
+      "riscos": "O desempenho depende muito do modelo e do hardware; revise o script de instalação antes de executá-lo.",
+      "casos_de_uso": [
+        "Testar um agente auxiliar local para OpenMausBot",
+        "Medir latência e memória antes de oferecer inferência local a automações"
+      ],
+      "aproveitar": [
+        "Oferecer API compatível para clientes existentes",
+        "Medir cada perfil de modelo no hardware-alvo"
+      ],
+      "tags": [
+        "ia-local",
+        "inferencia",
+        "modelos",
+        "infra"
+      ],
+      "analise": "tasks/repos/magnitudedev/magnitude/notes/2026-12-08-analise.md",
+      "aprendizado": "tasks/repos/magnitudedev/magnitude/concepts/servir-modelo-local-via-api-compativel.md"
     }
   ]
 }
