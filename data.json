@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08",
+  "updated_at": "2026-12-09",
   "items": [
     {
       "full_name": "affaan-m/ECC",
@@ -307,6 +307,99 @@
       ],
       "analise": "tasks/repos/magnitudedev/magnitude/notes/2026-12-08-analise.md",
       "aprendizado": "tasks/repos/magnitudedev/magnitude/concepts/servir-modelo-local-via-api-compativel.md"
+    },
+    {
+      "full_name": "VoltAgent/awesome-design-md",
+      "url": "https://github.com/VoltAgent/awesome-design-md",
+      "data": "2026-12-09",
+      "o_que_faz": "Coleção de 134 arquivos DESIGN.md extraídos de sites de marcas reais: um documento em Markdown que descreve tokens, tipografia, espaçamento e regras visuais. Você copia um arquivo para a raiz do projeto e o agente passa a gerar telas naquele estilo.",
+      "na_pratica": "Você copia o DESIGN.md de um SaaS para o projeto e pede ao agente uma tela nova; a saída segue a linguagem do exemplo, mas continua exigindo revisão visual.",
+      "nota": 34,
+      "veredito": "Usar o formato com a spec oficial do Google; a coleção é referência, não garantia de qualidade",
+      "estrelas": 138110,
+      "linguagem": "Markdown",
+      "licenca": "MIT",
+      "atividade": "main em 7bbe41f (06/12/2026) · 134 DESIGN.md · sem release",
+      "riscos": "Sem benchmark independente: a própria VoltAgent relata precisar revisar o visual, e há 307 issues abertas.",
+      "casos_de_uso": [
+        "Design Studio: partir de um DESIGN.md pronto para telas de clientes",
+        "OpenMausBot: padronizar a UI das páginas publicadas com um DESIGN.md por projeto",
+        "Stitch: comparar a coleção com a spec oficial antes de gerar telas"
+      ],
+      "aproveitar": [
+        "DESIGN.md como contrato visual em Markdown que qualquer agente lê",
+        "Tokens YAML com justificativa escrita, em vez de JSON opaco",
+        "Documento versionado no repositório, para o agente consultar junto do código"
+      ],
+      "tags": [
+        "design",
+        "design-system",
+        "agentes",
+        "markdown"
+      ],
+      "analise": "tasks/awesome-design-md/notes/2026-12-09-research.md"
+    },
+    {
+      "full_name": "XiaomingX/ai-money-maker-handbook",
+      "url": "https://github.com/XiaomingX/ai-money-maker-handbook",
+      "data": "2026-12-09",
+      "o_que_faz": "Repositório de conteúdo, em chinês com versão em inglês, que cataloga ideias de renda extra com IA: automatizar tarefas de empresas, instalar agentes, produzir conteúdo e vender ferramentas de nicho. É material de leitura, não software para instalar.",
+      "na_pratica": "Você lê os capítulos, escolhe uma frente como automação B2B e valida a demanda com um piloto pago antes de construir; o repositório não traz código nem casos comprovados.",
+      "nota": 27,
+      "veredito": "Só referência: catálogo de ideias para pesquisar, sem prova de receita",
+      "estrelas": 9650,
+      "linguagem": "CSS",
+      "licenca": "Apache-2.0",
+      "atividade": "main em eeefd45 (09/12/2026) · sem release",
+      "riscos": "Alegações de renda sem comprovação independente; os commits recentes são atualização automática de dados, não curadoria.",
+      "casos_de_uso": [
+        "Agência Synkroo: escolher uma frente B2B para testar antes de investir",
+        "Instagram: pauta sobre renda com IA com as ressalvas de evidência",
+        "OpenMausBot: ideias de automação para oferecer como serviço"
+      ],
+      "aproveitar": [
+        "Validar demanda com piloto pago antes de construir produto",
+        "Vender ferramenta (o que escala) em vez de vender horas",
+        "Prometer um resultado específico, nunca renda passiva"
+      ],
+      "tags": [
+        "negocios",
+        "ia",
+        "conteudo",
+        "referencia"
+      ],
+      "analise": "tasks/repos/XiaomingX/ai-money-maker-handbook/notes/2026-12-09-analise.md"
+    },
+    {
+      "full_name": "ethanplusai/sellbird",
+      "url": "https://github.com/ethanplusai/sellbird",
+      "data": "2026-12-09",
+      "o_que_faz": "Plataforma aberta de prospecção que roda na sua máquina: acha empresas, identifica quem decide, verifica o e-mail, escreve um e-mail frio personalizado, envia e trata as respostas. Por padrão nada sai sem a sua aprovação.",
+      "na_pratica": "Você descreve o cliente ideal e o Sellbird monta a lista com rascunhos; você revisa e aprova o envio. Exige caixa de e-mail, verificação de endereços e aquecimento do domínio.",
+      "nota": 35,
+      "veredito": "Testar com lista pequena e aprovação ligada, sem enviar mensagem real no início",
+      "estrelas": 9734,
+      "linguagem": "Python",
+      "licenca": "AGPL-3.0",
+      "atividade": "main em 6b118c6 (04/12/2026) · release v0.5.0 em 25/11/2026",
+      "riscos": "AGPL-3.0 obriga a publicar o código se você oferecer o serviço pela rede; entregabilidade e custo de e-mail não estão provados.",
+      "casos_de_uso": [
+        "Agência Synkroo: montar lista B2B de clínicas e escritórios com dor de atendimento",
+        "OpenMausBot: usar a etapa de aprovação antes do envio como padrão dos agentes",
+        "IPTV: testar abordagem B2B sem disparar nada até validar o texto"
+      ],
+      "aproveitar": [
+        "Aprovação humana obrigatória antes de qualquer envio",
+        "Verificar o e-mail antes do disparo, não depois",
+        "Pipeline em etapas explícitas: sinal, contato, verificação, rascunho"
+      ],
+      "tags": [
+        "prospeccao",
+        "email",
+        "vendas",
+        "agentes"
+      ],
+      "analise": "tasks/repos/ethanplusai/sellbird/notes/2026-12-09-analise.md"
     }
   ]
 }
