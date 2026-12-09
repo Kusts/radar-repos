@@ -400,6 +400,37 @@
         "agentes"
       ],
       "analise": "tasks/repos/ethanplusai/sellbird/notes/2026-12-09-analise.md"
+    },
+    {
+      "full_name": "meta/astryx",
+      "url": "https://github.com/meta/astryx",
+      "data": "2026-12-09",
+      "o_que_faz": "Sistema de design para React com biblioteca de componentes, temas e ferramentas para agentes. O pacote core fornece componentes acessíveis e personalizáveis; a CLI reúne docs, templates, temas e codemods.",
+      "na_pratica": "Você instala o core, um tema e a CLI; o agente consulta componentes e documentação pelo mesmo catálogo e aplica o tema por variáveis CSS.",
+      "nota": 41,
+      "veredito": "Estudar e testar num protótipo; beta e compatibilidade precisam de validação antes de produção",
+      "estrelas": 35752,
+      "linguagem": "TypeScript",
+      "licenca": "MIT",
+      "atividade": "main em 3823084 · release v0.7.22 em 09/12/2026",
+      "riscos": "Beta; requer React 19+, StyleX e Node 22.13+ para a CLI; monorepo enorme e APIs podem mudar.",
+      "casos_de_uso": [
+        "Design Studio: avaliar componentes e temas num protótipo isolado",
+        "OpenMausBot: estudar CLI legível por agentes sem assumir compatibilidade",
+        "UI: comparar tokens CSS e acessibilidade antes de adotar"
+      ],
+      "aproveitar": [
+        "Tema separado em camada de custom properties CSS",
+        "CLI com manifesto JSON e docs para humanos e agentes"
+      ],
+      "tags": [
+        "design-system",
+        "react",
+        "agentes",
+        "cli"
+      ],
+      "analise": "tasks/repos/meta/astryx/notes/2026-12-09-analise.md",
+      "aprendizado": "tasks/repos/meta/astryx/concepts/cli-contrato-para-pessoas-e-agentes.md"
     }
   ]
 }
