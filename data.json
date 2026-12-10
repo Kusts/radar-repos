@@ -458,6 +458,36 @@
       "tags": ["agentes", "cli", "automação", "segurança"],
       "analise": "tasks/repos/HKUDS/CLI-Anything/notes/2026-12-10-analise.md",
       "aprendizado": "tasks/repos/HKUDS/CLI-Anything/concepts/cli-humano-agente-com-gates-de-seguranca.md"
+    },
+    {
+      "full_name": "backnotprop/plannotator",
+      "url": "https://github.com/backnotprop/plannotator",
+      "data": "2026-12-10",
+      "o_que_faz": "Plannotator abre planos, documentos e diffs numa interface local para revisão visual. Plugins conectam agentes de código e devolvem suas anotações como feedback.",
+      "na_pratica": "Você conecta um agente e revisa o plano ou diff no navegador antes de devolver comentários para ele.",
+      "nota": 39,
+      "veredito": "Estude e pilote isoladamente; não exponha o modo remoto em rede não confiável.",
+      "estrelas": 17125,
+      "linguagem": "TypeScript",
+      "licenca": "MIT OR Apache-2.0",
+      "atividade": "main em 213442b · release v0.29.27 em 09/12/2026",
+      "riscos": "Modo remoto escuta em 0.0.0.0 sem login; proteja a porta com túnel SSH/firewall.",
+      "casos_de_uso": [
+        "Revisar planos dos agentes do OpenMausBot antes da implementação",
+        "Anotar diffs/PRs de agentes sem automatizar o merge"
+      ],
+      "aproveitar": [
+        "Feedback humano volta como mensagem explícita ao agente",
+        "Separar adaptadores por agente da UI e do servidor de revisão"
+      ],
+      "tags": [
+        "agentes",
+        "revisao",
+        "devtools",
+        "seguranca"
+      ],
+      "analise": "tasks/repos/backnotprop/plannotator/notes/2026-12-10-analise.md",
+      "aprendizado": "tasks/repos/backnotprop/plannotator/concepts/feedback-humano-com-fronteira-de-aprovacao.md"
     }
   ]
 }
