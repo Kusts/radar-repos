@@ -487,6 +487,66 @@
       ],
       "analise": "tasks/repos/bytedance/deer-flow/notes/2026-12-10-analise.md",
       "aprendizado": "tasks/repos/bytedance/deer-flow/concepts/middleware-e-isolamento-de-subagentes.md"
+    },
+    {
+      "full_name": "mksglu/context-mode",
+      "url": "https://github.com/mksglu/context-mode",
+      "data": "2026-12-10",
+      "o_que_faz": "Plugin local que guarda saídas de ferramentas em SQLite e mostra ao agente só os trechos relevantes, reduzindo o contexto consumido. Você instala o plugin no agente de programação; a licença Elastic-2.0 exige avaliação antes de uso comercial.",
+      "na_pratica": "Você instala no Pi ou Codex e testa com logs sintéticos se o agente recupera os trechos certos usando menos contexto.",
+      "nota": 40,
+      "veredito": "Estude e faça piloto isolado; confira a licença ELv2 antes de qualquer uso comercial.",
+      "estrelas": 35633,
+      "linguagem": "JavaScript",
+      "licenca": "Elastic-2.0",
+      "atividade": "main 29328e7 (10/12/2026) · release v2.2.11 em 08/12/2026",
+      "riscos": "Hooks e execução local ampliam a superfície de risco; ELv2 pode restringir uso comercial e advisories não foram confirmados.",
+      "casos_de_uso": [
+        "Medir economia de contexto nos agentes do OpenMausBot com logs sintéticos",
+        "Pesquisar logs locais na VPS sem enviar dados a serviço hospedado"
+      ],
+      "aproveitar": [
+        "Selecionar blocos completos por relevância e orçamento, sem truncar silenciosamente",
+        "Expor uma busca para recuperar trechos omitidos"
+      ],
+      "tags": [
+        "agentes",
+        "contexto",
+        "mcp",
+        "devtools"
+      ],
+      "analise": "tasks/repos/mksglu/context-mode/notes/2026-12-10-auditoria-completa.md",
+      "aprendizado": "tasks/repos/mksglu/context-mode/concepts/recuperacao-sem-truncamento.md"
+    },
+    {
+      "full_name": "MiniMax-AI/minimax-code",
+      "url": "https://github.com/MiniMax-AI/minimax-code",
+      "data": "2026-12-10",
+      "o_que_faz": "Agente de programação com CLI interativa ou para automação, runtime local, SDKs e conexão com editores. O repositório também inclui plugins, MCP e um coordenador em prévia.",
+      "na_pratica": "Na sua VPS de teste, você roda a CLI em uma tarefa isolada e avalia se a separação entre interface, runtime e permissões serve ao OpenMausBot.",
+      "nota": 40,
+      "veredito": "Estude a arquitetura e teste isoladamente; não adote o runtime completo sem revisar permissões e integração.",
+      "estrelas": 2781,
+      "linguagem": "TypeScript",
+      "licenca": "MIT",
+      "atividade": "main eccd4e0 (10/12/2026) · release v0.8.5 em 07/12/2026",
+      "riscos": "Integra OAuth, subprocessos, plugins e ferramentas remotas; instalação por script e Bunny preview exigem cautela.",
+      "casos_de_uso": [
+        "Comparar separação entre runtime e CLI para integrações do OpenMausBot",
+        "Estudar inventário de arquivos públicos como gate de release na VPS"
+      ],
+      "aproveitar": [
+        "Allowlist automatizada dos arquivos publicados",
+        "Separação de runtime, protocolos e interfaces"
+      ],
+      "tags": [
+        "agentes",
+        "cli",
+        "mcp",
+        "devtools"
+      ],
+      "analise": "tasks/repos/MiniMax-AI/minimax-code/notes/2026-12-10-auditoria-completa.md",
+      "aprendizado": "tasks/repos/MiniMax-AI/minimax-code/concepts/inventario-de-artefato-publico.md"
     }
   ]
 }
