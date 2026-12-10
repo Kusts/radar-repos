@@ -517,7 +517,12 @@
         "Reler o estado remoto depois de qualquer escrita",
         "Manter segredos no mecanismo seguro do MCP, sem extraí-los de arquivos locais"
       ],
-      "tags": ["design", "stitch", "skills", "mcp"],
+      "tags": [
+        "design",
+        "stitch",
+        "skills",
+        "mcp"
+      ],
       "analise": "tasks/repos/google-labs-code/stitch-skills/notes/2026-12-10-analise.md",
       "aprendizado": "tasks/repos/google-labs-code/stitch-skills/concepts/verificar-persistencia-e-segredos.md"
     },
@@ -550,6 +555,173 @@
       ],
       "analise": "tasks/repos/elementalsouls/Claude-BugHunter/notes/2026-12-10-analise.md",
       "aprendizado": "tasks/repos/elementalsouls/Claude-BugHunter/concepts/escopo-e-evidencia-fora-do-prompt.md"
+    },
+    {
+      "full_name": "ArnasDon/wacrm",
+      "url": "https://github.com/ArnasDon/wacrm",
+      "data": "2026-12-10",
+      "o_que_faz": "Template MIT de CRM self-host para WhatsApp Business Cloud API: reúne conversas, contatos, pipeline e automações no Supabase da equipe.",
+      "na_pratica": "Você conecta o número oficial da Meta e sua equipe passa a distribuir conversas, acompanhar oportunidades e automatizar respostas no CRM hospedado por vocês.",
+      "nota": 36,
+      "veredito": "Acompanhar; extrair padrões de webhook e API, não adotar antes de revisar os advisories e testar isolamento.",
+      "estrelas": 4279,
+      "linguagem": "TypeScript",
+      "licenca": "MIT",
+      "atividade": "main em 006750d (10/12/2026); 1.002 commits reportados; nenhuma release GitHub; package 0.8.0 vs changelog 0.8.1.",
+      "riscos": "17 advisories públicos, inclusive Critical/High; patches não retestados; exige Supabase, credenciais Meta, HTTPS e migrações operadas pelo usuário.",
+      "casos_de_uso": [
+        "Estudar validação HMAC de webhooks com rejeição fechada.",
+        "Extrair padrões de API com escopos e chaves revogáveis.",
+        "Referência futura para um fluxo CRM WhatsApp, apenas com piloto isolado."
+      ],
+      "aproveitar": [
+        "Webhook HMAC sobre corpo bruto e fail-closed em src/lib/whatsapp/webhook-signature.ts.",
+        "MCP read-only por padrão, com escrita opt-in.",
+        "Chaves REST com escopos e revogação."
+      ],
+      "tags": [
+        "whatsapp",
+        "crm",
+        "self-hosted",
+        "supabase",
+        "segurança"
+      ],
+      "analise": "tasks/repos/ArnasDon/wacrm/notes/2026-12-10-analise.md",
+      "aprendizado": "tasks/repos/ArnasDon/wacrm/concepts/webhook-hmac-e-mcp-read-only.md",
+      "classificacao": "acompanhar",
+      "qualidade": 6,
+      "relevancia": 5,
+      "confianca": 7,
+      "como_funciona": "App Next.js usa Supabase para dados e autenticação e integra a Cloud API oficial via webhooks. A assinatura HMAC é validada com META_APP_SECRET e falha fechado; tokens são cifrados com AES-256-GCM. Requer configuração Meta, URL HTTPS e aplicação de migrações.",
+      "funcionalidades": [
+        "Inbox WhatsApp compartilhada, atribuição e notas.",
+        "Contatos, tags, importação CSV e pipeline Kanban.",
+        "Broadcasts, automações e editor visual de flows.",
+        "Assistente IA e auto-reply com chave própria.",
+        "API REST, MCP de leitura por padrão, dashboard e contas de equipe."
+      ],
+      "diferenciais": [
+        "MIT e self-host no Supabase do operador, sem taxa por assento do projeto.",
+        "CRM, automação, IA, REST e MCP reunidos num app.",
+        "Usa WhatsApp Business Cloud API oficial; autonomia exige operar infraestrutura."
+      ],
+      "aplicacoes": [
+        "Estudar validação de webhooks para integrações internas.",
+        "Reaproveitar contrato MCP read-only com escrita opt-in.",
+        "Referência de CRM WhatsApp se surgir necessidade; não substitui sistemas atuais sem piloto."
+      ],
+      "limitacoes": "17 advisories GitHub reportados, incluindo achados Critical/High; patches não retestados. Exige manutenção de Supabase, Meta e migrações, e adoção em produção não foi confirmada.",
+      "fontes": [
+        {
+          "titulo": "Repositório e commit analisado 006750d",
+          "url": "https://github.com/ArnasDon/wacrm/tree/006750d646c09a47f2f99e9b85c367185c35a773",
+          "data": "2026-12-10"
+        },
+        {
+          "titulo": "Advisories de segurança",
+          "url": "https://github.com/ArnasDon/wacrm/security/advisories",
+          "data": "2026-12-10"
+        },
+        {
+          "titulo": "Issue #783 — auto-reply em rajadas",
+          "url": "https://github.com/ArnasDon/wacrm/issues/783",
+          "data": "2026-12-10"
+        },
+        {
+          "titulo": "Meta WhatsApp Cloud API",
+          "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/about-the-platform",
+          "data": "2026-12-10"
+        },
+        {
+          "titulo": "Chatwoot WhatsApp docs",
+          "url": "https://www.chatwoot.com/hc/user-guide/articles/1677832735-how-to-setup-a-whats_app-channel",
+          "data": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "full_name": "tt-a1i/archify",
+      "url": "https://github.com/tt-a1i/archify",
+      "data": "2026-12-10",
+      "o_que_faz": "Skill para agentes que transforma ideias ou repositórios em diagramas técnicos e páginas HTML interativas. Inclui análise estática de arquitetura e walkthroughs de mudanças.",
+      "na_pratica": "Você pede ao agente um mapa de arquitetura do repositório e recebe um HTML navegável, com evidências e opção de exportar imagem ou vídeo.",
+      "nota": 40,
+      "veredito": "Testar em piloto isolado; útil para documentação e análise, mas investigar antes o risco de Chrome headless no Windows.",
+      "estrelas": 107356,
+      "linguagem": "JavaScript",
+      "licenca": "Apache-2.0 (NOTICE preserva termos MIT para conteúdo anterior/adaptador DSH)",
+      "atividade": "main 528adc4 (10/12/2026); release v3.3.5 em 06/12; ≥100 commits/90d na página consultada.",
+      "riscos": "Issue relata possível bloqueio de conta Windows por Chrome headless repetido; não reproduzido nesta análise. Installs/stars não provam uso produtivo.",
+      "casos_de_uso": [
+        "Mapear arquitetura de repositório antes de integrar ao OpenMausBot.",
+        "Documentar workflows de automação e VPS em HTML navegável.",
+        "Montar walkthrough visual de mudanças sem dados reais de cliente."
+      ],
+      "aproveitar": [
+        "Validação explícita e confirmação de artefato persistido.",
+        "Separar evidência estática de comportamento em runtime."
+      ],
+      "tags": [
+        "diagramas",
+        "agentes",
+        "arquitetura",
+        "devtools"
+      ],
+      "analise": "tasks/repos/tt-a1i/archify/notes/2026-12-10-analise.md",
+      "aprendizado": "tasks/repos/tt-a1i/archify/concepts/validacao-e-evidencia-de-artefatos.md",
+      "classificacao": "testar",
+      "qualidade": 8,
+      "relevancia": 8,
+      "confianca": 7,
+      "como_funciona": "Skill orienta autoria e CLI Node >=18; archify/bin/archify.mjs delega a módulos CLI e finaliza diagramas/HTML. Code Analysis é módulo separado; certos gates usam navegador headless.",
+      "funcionalidades": [
+        "10 tipos de diagrama e explainer de uma página.",
+        "Análise estática de arquitetura e código.",
+        "Walkthroughs de histórias e PR/MR, com saída HTML/SVG/vídeo.",
+        "Validação e entrega de artefatos via CLI."
+      ],
+      "diferenciais": [
+        "Diagramas interativos exportáveis em vez de apenas imagens; exige renderizador/navegador em alguns fluxos.",
+        "Liga diagramas a evidências do código; análise estática não prova runtime."
+      ],
+      "aplicacoes": [
+        "Mapa de arquitetura de repos antes de integrar ao OpenMausBot.",
+        "Fluxos visuais de automação/VPS.",
+        "Walkthrough de mudança técnica sem conteúdo sensível."
+      ],
+      "limitacoes": "Projeto grande e de escopo amplo; não executei testes nem auditei tudo. Issue #1692 relata risco operacional em Windows com Chrome headless; adoção produtiva não verificada; NVD indisponível na consulta.",
+      "fontes": [
+        {
+          "titulo": "Repositório e commit analisado",
+          "url": "https://github.com/tt-a1i/archify/tree/528adc47b50aae0bc4bf04fe1e6c1c3c465b6e45",
+          "data": "2026-12-10"
+        },
+        {
+          "titulo": "Release v3.3.5",
+          "url": "https://github.com/tt-a1i/archify/releases",
+          "data": "2026-12-10"
+        },
+        {
+          "titulo": "Issue #1692 — possível bloqueio Windows",
+          "url": "https://github.com/tt-a1i/archify/issues/1692",
+          "data": "2026-12-10"
+        },
+        {
+          "titulo": "Issue #1705 — profundidade Rust",
+          "url": "https://github.com/tt-a1i/archify/issues/1705",
+          "data": "2026-12-10"
+        },
+        {
+          "titulo": "Instalações agregadas skills.sh",
+          "url": "https://skills.sh/tt-a1i/archify/archify",
+          "data": "2026-12-10"
+        },
+        {
+          "titulo": "Advisories",
+          "url": "https://github.com/tt-a1i/archify/security/advisories",
+          "data": "2026-12-10"
+        }
+      ]
     }
   ]
 }
