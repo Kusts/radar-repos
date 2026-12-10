@@ -31,7 +31,8 @@
         "harness"
       ],
       "analise": "tasks/repos/affaan-m/ECC/notes/2026-12-04-analise.md",
-      "aprendizado": "tasks/repos/affaan-m/ECC/concepts/manifesto-preflight-e-aplicacao-seletiva.md"
+      "aprendizado": "tasks/repos/affaan-m/ECC/concepts/manifesto-preflight-e-aplicacao-seletiva.md",
+      "classificacao": "extrair"
     },
     {
       "full_name": "obra/superpowers",
@@ -62,7 +63,8 @@
         "devtools"
       ],
       "analise": "tasks/repos/obra/superpowers/notes/2026-12-05-analise.md",
-      "aprendizado": "tasks/repos/obra/superpowers/concepts/skills-modulares-por-harness.md"
+      "aprendizado": "tasks/repos/obra/superpowers/concepts/skills-modulares-por-harness.md",
+      "classificacao": "extrair"
     },
     {
       "full_name": "headroomlabs-ai/headroom",
@@ -93,7 +95,8 @@
         "observabilidade"
       ],
       "analise": "tasks/repos/headroomlabs-ai/headroom/notes/2026-12-05-analise.md",
-      "aprendizado": "tasks/repos/headroomlabs-ai/headroom/concepts/compressao-local-com-avaliacao-de-perda.md"
+      "aprendizado": "tasks/repos/headroomlabs-ai/headroom/concepts/compressao-local-com-avaliacao-de-perda.md",
+      "classificacao": "testar"
     },
     {
       "full_name": "microsoft/playwright-mcp",
@@ -123,7 +126,8 @@
         "testes"
       ],
       "analise": "tasks/repos/microsoft/playwright-mcp/notes/2026-12-05-analise.md",
-      "aprendizado": "tasks/repos/microsoft/playwright-mcp/concepts/escolher-mcp-ou-cli-para-navegador.md"
+      "aprendizado": "tasks/repos/microsoft/playwright-mcp/concepts/escolher-mcp-ou-cli-para-navegador.md",
+      "classificacao": "testar"
     },
     {
       "full_name": "ChromeDevTools/chrome-devtools-mcp",
@@ -153,7 +157,8 @@
         "agentes"
       ],
       "analise": "tasks/repos/ChromeDevTools/chrome-devtools-mcp/notes/2026-12-06-analise.md",
-      "aprendizado": "tasks/repos/ChromeDevTools/chrome-devtools-mcp/concepts/isolamento-de-sessao-para-mcp-de-navegador.md"
+      "aprendizado": "tasks/repos/ChromeDevTools/chrome-devtools-mcp/concepts/isolamento-de-sessao-para-mcp-de-navegador.md",
+      "classificacao": "testar"
     },
     {
       "full_name": "akitaonrails/ai-memory",
@@ -183,7 +188,8 @@
         "handoff"
       ],
       "analise": "tasks/repos/akitaonrails/ai-memory/notes/2026-12-06-analise.md",
-      "aprendizado": "tasks/repos/akitaonrails/ai-memory/concepts/markdown-como-fonte-e-indice-reconstruivel.md"
+      "aprendizado": "tasks/repos/akitaonrails/ai-memory/concepts/markdown-como-fonte-e-indice-reconstruivel.md",
+      "classificacao": "extrair"
     },
     {
       "full_name": "bex-co/bex",
@@ -213,7 +219,8 @@
         "deploy"
       ],
       "analise": "tasks/repos/bex-co/bex/notes/2026-12-06-analise.md",
-      "aprendizado": "tasks/repos/bex-co/bex/concepts/contrato-compartilhado-e-reconciliacao.md"
+      "aprendizado": "tasks/repos/bex-co/bex/concepts/contrato-compartilhado-e-reconciliacao.md",
+      "classificacao": "extrair"
     },
     {
       "full_name": "HKUDS/Game-Anything",
@@ -246,7 +253,8 @@
         "rl"
       ],
       "analise": "tasks/repos/HKUDS/Game-Anything/notes/2026-12-07-analise.md",
-      "aprendizado": "tasks/repos/HKUDS/Game-Anything/concepts/verificacao-em-camadas-e-ambiente-duplo.md"
+      "aprendizado": "tasks/repos/HKUDS/Game-Anything/concepts/verificacao-em-camadas-e-ambiente-duplo.md",
+      "classificacao": "testar"
     },
     {
       "full_name": "ruvnet/ruflo",
@@ -276,7 +284,45 @@
         "devtools"
       ],
       "analise": "tasks/repos/ruvnet/ruflo/notes/2026-12-08-analise.md",
-      "aprendizado": "tasks/repos/ruvnet/ruflo/concepts/integracao-por-harness-e-testes-hostis.md"
+      "aprendizado": "tasks/repos/ruvnet/ruflo/concepts/integracao-por-harness-e-testes-hostis.md",
+      "classificacao": "extrair",
+      "qualidade": 7,
+      "relevancia": 5,
+      "confianca": 6,
+      "como_funciona": "É um meta-harness: o comando init adiciona ao projeto agentes, hooks, memória e servidor MCP. A partir daí coordena vários agentes e fluxos de trabalho em Claude Code, Codex e clientes MCP.",
+      "funcionalidades": [
+        "Instala agentes, hooks, memória e servidor MCP no projeto",
+        "Coordena múltiplos agentes e fluxos em Claude Code e Codex",
+        "Traz plugins, crates Rust e testes de segurança",
+        "Publica releases com alta frequência"
+      ],
+      "diferenciais": [
+        "Escopo amplo de orquestração multi-harness",
+        "Suíte extensa de testes, incluindo conteúdo hostil",
+        "Integração por harness separada das capacidades"
+      ],
+      "aplicacoes": [
+        "Comparar o fluxo de swarm e revisão com a delegação do OpenMausBot",
+        "Extrair padrões de hooks e verificações pré-implementação"
+      ],
+      "limitacoes": "O instalador altera o workspace; são mais de 9 mil arquivos e releases quase diárias; 596 issues e 287 PRs abertos; 8.941 das contribuições vêm do mantenedor.",
+      "fontes": [
+        {
+          "titulo": "Repositório e README",
+          "url": "https://github.com/ruvnet/ruflo",
+          "data": "08/12/2026"
+        },
+        {
+          "titulo": "Guia do usuário",
+          "url": "https://github.com/ruvnet/ruflo/blob/main/docs/USERGUIDE.md",
+          "data": "08/12/2026"
+        },
+        {
+          "titulo": "Trending diário do GitHub (relato do Pesquisador)",
+          "url": "https://github.com/trending?since=daily",
+          "data": "08/12/2026"
+        }
+      ]
     },
     {
       "full_name": "magnitudedev/magnitude",
@@ -306,7 +352,8 @@
         "infra"
       ],
       "analise": "tasks/repos/magnitudedev/magnitude/notes/2026-12-08-analise.md",
-      "aprendizado": "tasks/repos/magnitudedev/magnitude/concepts/servir-modelo-local-via-api-compativel.md"
+      "aprendizado": "tasks/repos/magnitudedev/magnitude/concepts/servir-modelo-local-via-api-compativel.md",
+      "classificacao": "testar"
     },
     {
       "full_name": "VoltAgent/awesome-design-md",
@@ -337,7 +384,8 @@
         "agentes",
         "markdown"
       ],
-      "analise": "tasks/awesome-design-md/notes/2026-12-09-research.md"
+      "analise": "tasks/awesome-design-md/notes/2026-12-09-research.md",
+      "classificacao": "extrair"
     },
     {
       "full_name": "XiaomingX/ai-money-maker-handbook",
@@ -368,7 +416,8 @@
         "conteudo",
         "referencia"
       ],
-      "analise": "tasks/repos/XiaomingX/ai-money-maker-handbook/notes/2026-12-09-analise.md"
+      "analise": "tasks/repos/XiaomingX/ai-money-maker-handbook/notes/2026-12-09-analise.md",
+      "classificacao": "acompanhar"
     },
     {
       "full_name": "ethanplusai/sellbird",
@@ -399,7 +448,8 @@
         "vendas",
         "agentes"
       ],
-      "analise": "tasks/repos/ethanplusai/sellbird/notes/2026-12-09-analise.md"
+      "analise": "tasks/repos/ethanplusai/sellbird/notes/2026-12-09-analise.md",
+      "classificacao": "testar"
     },
     {
       "full_name": "hindsightai/hindsight",
@@ -428,7 +478,8 @@
         "mcp"
       ],
       "analise": "tasks/repos/hindsightai/hindsight/notes/2026-12-10-analise.md",
-      "aprendizado": "tasks/repos/hindsightai/hindsight/concepts/operacoes-separadas-de-memoria.md"
+      "aprendizado": "tasks/repos/hindsightai/hindsight/concepts/operacoes-separadas-de-memoria.md",
+      "classificacao": "testar"
     },
     {
       "full_name": "langbot-app/LangBot",
@@ -457,7 +508,8 @@
         "plugins"
       ],
       "analise": "tasks/repos/langbot-app/LangBot/notes/2026-12-10-analise.md",
-      "aprendizado": "tasks/repos/langbot-app/LangBot/concepts/fronteira-core-sdk-runtime.md"
+      "aprendizado": "tasks/repos/langbot-app/LangBot/concepts/fronteira-core-sdk-runtime.md",
+      "classificacao": "extrair"
     },
     {
       "full_name": "bytedance/deer-flow",
@@ -486,7 +538,8 @@
         "sandbox"
       ],
       "analise": "tasks/repos/bytedance/deer-flow/notes/2026-12-10-analise.md",
-      "aprendizado": "tasks/repos/bytedance/deer-flow/concepts/middleware-e-isolamento-de-subagentes.md"
+      "aprendizado": "tasks/repos/bytedance/deer-flow/concepts/middleware-e-isolamento-de-subagentes.md",
+      "classificacao": "testar"
     },
     {
       "full_name": "mksglu/context-mode",
@@ -516,7 +569,47 @@
         "devtools"
       ],
       "analise": "tasks/repos/mksglu/context-mode/notes/2026-12-10-auditoria-completa.md",
-      "aprendizado": "tasks/repos/mksglu/context-mode/concepts/recuperacao-sem-truncamento.md"
+      "aprendizado": "tasks/repos/mksglu/context-mode/concepts/recuperacao-sem-truncamento.md",
+      "classificacao": "testar",
+      "qualidade": 8,
+      "relevancia": 8,
+      "confianca": 7,
+      "como_funciona": "O plugin instala hooks e ferramentas MCP no agente de programação. Cada saída grande de ferramenta é indexada localmente em SQLite/FTS5, e o agente recebe só os trechos relevantes para a tarefa, com uma busca extra para recuperar o que ficou de fora.",
+      "funcionalidades": [
+        "Indexa saídas de ferramentas localmente em SQLite/FTS5",
+        "Seleciona trechos por intenção e orçamento de contexto",
+        "Oferece busca extra para recuperar blocos omitidos",
+        "Instala e remove por agente (Pi, Codex e outros)",
+        "Mantém os dados em ~/.context-mode"
+      ],
+      "diferenciais": [
+        "Não trunca silenciosamente: preserva o bloco completo e permite recuperação",
+        "Roda local, sem enviar logs para serviço hospedado",
+        "Permite medir a economia no corpus do próprio usuário"
+      ],
+      "aplicacoes": [
+        "Piloto com logs sintéticos antes de ligar nos agentes do OpenMausBot",
+        "Busca local de logs na VPS sem upload",
+        "Comparar com a memória compartilhada, que atua em outro nível"
+      ],
+      "limitacoes": "Licença Elastic-2.0 restringe uso comercial; hooks ampliam a superfície de risco; a redução de 99,4% é alegação do autor; advisories não confirmados; exige Node 24.15 ou mais novo.",
+      "fontes": [
+        {
+          "titulo": "Repositório e README",
+          "url": "https://github.com/mksglu/context-mode",
+          "data": "10/12/2026"
+        },
+        {
+          "titulo": "Thread no Hacker News (citada pelo Pesquisador)",
+          "url": "https://news.ycombinator.com/item?id=47193064",
+          "data": "10/12/2026"
+        },
+        {
+          "titulo": "Pacote no catálogo Pi",
+          "url": "https://pi.dev/packages/context-mode",
+          "data": "10/12/2026"
+        }
+      ]
     },
     {
       "full_name": "MiniMax-AI/minimax-code",
@@ -546,7 +639,8 @@
         "devtools"
       ],
       "analise": "tasks/repos/MiniMax-AI/minimax-code/notes/2026-12-10-auditoria-completa.md",
-      "aprendizado": "tasks/repos/MiniMax-AI/minimax-code/concepts/inventario-de-artefato-publico.md"
+      "aprendizado": "tasks/repos/MiniMax-AI/minimax-code/concepts/inventario-de-artefato-publico.md",
+      "classificacao": "testar"
     },
     {
       "full_name": "NousResearch/hermes-agent",
@@ -578,7 +672,91 @@
         "seguranca"
       ],
       "analise": "tasks/repos/NousResearch/hermes-agent/notes/2026-12-10-analise-completa.md",
-      "aprendizado": "tasks/repos/NousResearch/hermes-agent/concepts/contencao-e-fronteiras-de-confianca.md"
+      "aprendizado": "tasks/repos/NousResearch/hermes-agent/concepts/contencao-e-fronteiras-de-confianca.md",
+      "classificacao": "testar"
+    },
+    {
+      "full_name": "HKUDS/CLI-Anything",
+      "url": "https://github.com/HKUDS/CLI-Anything",
+      "data": "2026-12-10",
+      "o_que_faz": "Método e plugin para gerar CLIs de aplicações GUI voltadas a agentes, mais um hub para descobrir e instalar esses harnesses. Serve quando o software não oferece API ou CLI adequada; não é um adaptador universal.",
+      "na_pratica": "Você usa o plugin num repositório isolado para gerar e testar o CLI de um app, e instala harnesses pelo CLI-Hub só depois de revisar os comandos do catálogo.",
+      "nota": 32,
+      "veredito": "Estudar e reutilizar o método HARNESS; não instalar harnesses do CLI-Hub sem revisar os comandos.",
+      "estrelas": 72444,
+      "linguagem": "Python",
+      "licenca": "Apache-2.0 na raiz; MIT no pacote do Hub",
+      "atividade": "main em 34f5195 (22/09/2026); release v0.4.0 em 25/06/2026",
+      "riscos": "Instalador do CLI-Hub usa shell=True com comandos do catálogo; main e releases sem avanço recente; 130 issues abertas.",
+      "casos_de_uso": [
+        "Usar o HARNESS como checklist para integrações CLI-first na operação",
+        "POC isolado com mídia/FFmpeg antes de tocar em arquivos reais",
+        "Reaproveitar o contrato agent-friendly no OpenMausBot"
+      ],
+      "aproveitar": [
+        "Método em fases: analisar o app, desenhar a CLI, implementar, testar E2E contra o software real e empacotar",
+        "Contrato comum para humano e agente: REPL, saída JSON estável e undo/redo",
+        "Plano de testes escrito antes da implementação"
+      ],
+      "tags": [
+        "agentes",
+        "cli",
+        "harness",
+        "devtools",
+        "python"
+      ],
+      "analise": "tasks/repos/HKUDS/CLI-Anything/notes/2026-12-10-analise.md",
+      "aprendizado": "tasks/repos/HKUDS/CLI-Anything/concepts/harness-cli-agent-friendly.md",
+      "classificacao": "extrair",
+      "qualidade": 6,
+      "relevancia": 7,
+      "confianca": 7,
+      "como_funciona": "O plugin conduz o agente por fases: analisar o app e o modelo de dados, desenhar a CLI com REPL e JSON, implementar o núcleo, escrever testes unitários e E2E contra o software real e empacotar. O CLI-Hub lê um catálogo remoto e instala, atualiza ou remove os harnesses.",
+      "funcionalidades": [
+        "Plugin com o método HARNESS em fases",
+        "67 harnesses por aplicação (Blender, GIMP, LibreOffice, OBS e outros)",
+        "CLI com REPL, saída JSON e undo/redo",
+        "CLI-Hub para listar, instalar e atualizar harnesses",
+        "Extensões para Claude Code, Cursor e Pi"
+      ],
+      "diferenciais": [
+        "Método reproduzível, não apenas um CLI pronto",
+        "Contrato comum para humano e agente",
+        "Testes E2E contra o software real"
+      ],
+      "aplicacoes": [
+        "Usar o HARNESS como checklist para integrações CLI-first na operação",
+        "POC isolado com mídia/FFmpeg antes de tocar em arquivos reais",
+        "Reaproveitar o contrato agent-friendly no OpenMausBot"
+      ],
+      "limitacoes": "O instalador chama shell com strings do catálogo remoto; a URL do catálogo tem histórico de link extinto; a licença diverge entre raiz (Apache-2.0) e Hub (MIT); a atividade do main parou em setembro.",
+      "fontes": [
+        {
+          "titulo": "Repositório e README",
+          "url": "https://github.com/HKUDS/CLI-Anything",
+          "data": "10/12/2026"
+        },
+        {
+          "titulo": "Método HARNESS",
+          "url": "https://github.com/HKUDS/CLI-Anything/blob/main/cli-anything-plugin/HARNESS.md",
+          "data": "10/12/2026"
+        },
+        {
+          "titulo": "Instalador do CLI-Hub",
+          "url": "https://github.com/HKUDS/CLI-Anything/blob/main/cli-hub/cli_hub/installer.py",
+          "data": "10/12/2026"
+        },
+        {
+          "titulo": "Issue #373 sobre comandos compostos",
+          "url": "https://github.com/HKUDS/CLI-Anything/issues/373",
+          "data": "10/12/2026"
+        },
+        {
+          "titulo": "Downloads do pacote no PyPI",
+          "url": "https://pypistats.org/packages/cli-anything-hub",
+          "data": "10/12/2026"
+        }
+      ]
     }
   ]
 }

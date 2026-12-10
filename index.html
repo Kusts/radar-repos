@@ -1274,6 +1274,123 @@
       scroll-behavior: auto !important;
     }
   }
+
+  /* ---------- v4: classificação, ordenação, comparação e dossiê ---------- */
+  .toolbar-sub { padding-top: 0; }
+  .classif {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .02em;
+    text-transform: uppercase;
+    padding: 2px 6px;
+    border-radius: 3px;
+    border: 1px solid var(--c-border, var(--rule));
+    background: var(--c-bg, var(--surface-2));
+    color: var(--c-fg, var(--ink-2));
+    white-space: nowrap;
+  }
+  .classif[data-c="adotar"]     { --c-fg: var(--green); --c-bg: var(--green-soft); --c-border: var(--green-border); }
+  .classif[data-c="testar"]     { --c-fg: var(--amber); --c-bg: var(--amber-soft); --c-border: var(--amber-border); }
+  .classif[data-c="extrair"]    { --c-fg: var(--blue);  --c-bg: var(--blue-soft);  --c-border: var(--blue-border); }
+  .classif[data-c="acompanhar"] { --c-fg: var(--ink-2); --c-bg: var(--surface-2); --c-border: var(--rule-strong); }
+  .classif[data-c="descartar"]  { --c-fg: var(--red);   --c-bg: var(--red-soft);   --c-border: var(--red-border); }
+
+  .sort-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--ink-3);
+  }
+  .sort-wrap select {
+    min-height: 32px;
+    padding: 4px 8px;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 11.5px;
+    cursor: pointer;
+  }
+  .sort-wrap select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+  .act-btn.active, .lr-btn.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .axes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  .axis { flex: 1 1 92px; min-width: 92px; }
+  .axis .k {
+    display: flex; justify-content: space-between; gap: 6px;
+    font-family: var(--mono); font-size: 10.5px; color: var(--ink-3);
+  }
+  .axis .k b { color: var(--ink); font-weight: 600; }
+  .axis .bar { height: 5px; margin-top: 4px; border-radius: 3px; background: var(--surface-2); overflow: hidden; }
+  .axis .bar i { display: block; height: 100%; background: var(--axis, var(--blue)); }
+  .axis[data-l="baixa"] { --axis: var(--red); }
+  .axis[data-l="media"] { --axis: var(--amber); }
+  .axis[data-l="alta"]  { --axis: var(--green); }
+
+  .d-classif { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .d-classif .hint { font-family: var(--mono); font-size: 11px; color: var(--ink-3); }
+  .src-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+  .src-list li { font-size: 13px; line-height: 1.5; color: var(--ink-2); overflow-wrap: anywhere; }
+  .src-list a { color: var(--blue); text-underline-offset: 2px; }
+  .src-list .src-date { font-family: var(--mono); font-size: 11px; color: var(--ink-3); white-space: nowrap; }
+
+  .cmp-bar {
+    position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%);
+    z-index: 55; display: none; align-items: center; gap: 10px;
+    padding: 9px 11px;
+    background: var(--surface);
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+  .cmp-bar.show { display: flex; }
+  .cmp-count { font-family: var(--mono); font-size: 12px; color: var(--ink-2); white-space: nowrap; }
+  .cmp-bar .btn { min-height: 32px; padding: 5px 10px; font-size: 12.5px; }
+  .cmp-bar .btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+  .cmp-modal {
+    position: fixed; inset: 0; z-index: 70; display: none;
+    padding: 24px 16px 40px; overflow: auto;
+    background: var(--scrim);
+  }
+  .cmp-modal.open { display: block; }
+  .cmp-panel {
+    max-width: 1060px; margin: 3vh auto 0;
+    padding: 20px;
+    background: var(--surface);
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+  }
+  .cmp-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+  .cmp-head h2 { margin: 0; font-family: var(--sans); font-size: 17px; }
+  .cmp-head p { margin: 4px 0 0; font-size: 12.5px; color: var(--ink-3); }
+  .cmp-scroll { overflow-x: auto; }
+  .cmp-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .cmp-table th, .cmp-table td { padding: 8px 10px; border-bottom: 1px solid var(--divider); text-align: left; vertical-align: top; }
+  .cmp-table thead th { position: sticky; top: 0; background: var(--surface); z-index: 1; }
+  .cmp-table thead th button {
+    border: 0; background: none; padding: 0; cursor: pointer;
+    font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--ink);
+    text-align: left; text-decoration: underline; text-underline-offset: 3px;
+  }
+  .cmp-table td.k { font-family: var(--mono); font-size: 11px; color: var(--ink-3); white-space: nowrap; }
+  .cmp-table tr:last-child td { border-bottom: 0; }
+  .cmp-empty { font-size: 14px; color: var(--ink-2); }
+
+  @media (max-width: 720px) {
+    .cmp-bar { left: 12px; right: 12px; transform: none; flex-wrap: wrap; justify-content: space-between; }
+    .cmp-panel { padding: 14px; }
+  }
 </style>
 </head>
 <body>
@@ -1300,6 +1417,7 @@
     <symbol id="i-grip" viewBox="0 0 12 16" fill="currentColor"><circle cx="3.5" cy="3.5" r="1.15"/><circle cx="8.5" cy="3.5" r="1.15"/><circle cx="3.5" cy="8" r="1.15"/><circle cx="8.5" cy="8" r="1.15"/><circle cx="3.5" cy="12.5" r="1.15"/><circle cx="8.5" cy="12.5" r="1.15"/></symbol>
     <symbol id="i-move-col" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h14l-3.5-3.5"/><path d="M20 15H6l3.5 3.5"/></symbol>
     <symbol id="i-dossier" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5"/><path d="M9.5 13h5M9.5 17h3.5"/></symbol>
+    <symbol id="i-cmp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h6v12H4zM14 6h6v12h-6z"/><path d="M10 12h4"/></symbol>
   </defs>
 </svg>
 
@@ -1348,6 +1466,28 @@
     </div>
   </div>
 
+  <div class="toolbar toolbar-sub">
+    <div class="segmented" id="classifChips" role="group" aria-label="Filtrar por classificação">
+      <button type="button" data-classif="todas" class="active">Todas</button>
+      <button type="button" data-classif="adotar">Adotar</button>
+      <button type="button" data-classif="testar">Testar</button>
+      <button type="button" data-classif="extrair">Extrair</button>
+      <button type="button" data-classif="acompanhar">Acompanhar</button>
+      <button type="button" data-classif="descartar">Descartar</button>
+    </div>
+    <div class="toolbar-right">
+      <span class="filter-summary" id="classifSummary" aria-live="polite"></span>
+      <label class="sort-wrap">Ordenar por
+        <select id="sort">
+          <option value="recentes">Mais recentes</option>
+          <option value="nota">Maior nota</option>
+          <option value="estrelas">Mais estrelas</option>
+          <option value="nome">Nome A-Z</option>
+        </select>
+      </label>
+    </div>
+  </div>
+
   <nav class="stage-tabs" id="stageTabs" aria-label="Selecionar coluna do pipeline"></nav>
 </div>
 
@@ -1359,6 +1499,16 @@
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Dossiê do repositório"></aside>
 <div class="menu" id="menu" role="menu" aria-label="Mover repositório"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="cmp-bar" id="cmpBar" role="region" aria-label="Comparação de repositórios">
+  <span class="cmp-count" id="cmpCount">0 selecionados</span>
+  <button type="button" class="btn" id="cmpClear">Limpar</button>
+  <button type="button" class="btn primary" id="cmpOpen">Comparar</button>
+</div>
+
+<div class="cmp-modal" id="cmpModal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Comparar repositórios">
+  <div class="cmp-panel" id="cmpPanel"></div>
+</div>
 
 <script>
 (function(){
@@ -1377,9 +1527,21 @@
   var TSK = "radar.theme.v1";
   var DSK_V1 = "radar.density.v1";
   var DSK_V2 = "radar.density.v2";
+  var CSK = "radar.classif.v1";
+  var SSK = "radar.sort.v1";
   var VALID_DENSITIES = { full: 1, compact: 1, list: 1 };
+  var VALID_CLASSIFS = { adotar: 1, testar: 1, extrair: 1, acompanhar: 1, descartar: 1 };
+  var CLASSIFS = [
+    { id: "adotar", name: "Adotar" },
+    { id: "testar", name: "Testar" },
+    { id: "extrair", name: "Extrair" },
+    { id: "acompanhar", name: "Acompanhar" },
+    { id: "descartar", name: "Descartar" }
+  ];
+  var VALID_SORTS = { recentes: 1, nota: 1, estrelas: 1, nome: 1 };
   var PAGE_STEP = 12;
   var PAGE_STEP_LIST = 30;
+  var MAX_CMP = 3;
 
   var DB = { items: [] };
   var moves = readAndMigrateMoves();
@@ -1388,6 +1550,11 @@
   var density = readAndMigrateDensity();
   var mobileStage = "chegou";
   var colLimit = { chegou: 0, analisando: 0, vale: 0, descartado: 0 };
+  var classif = readPref(CSK, "todas");
+  if (classif !== "todas" && !VALID_CLASSIFS[classif]) classif = "todas";
+  var sort = readPref(SSK, "recentes");
+  if (!VALID_SORTS[sort]) sort = "recentes";
+  var cmpSel = [];
 
   var openName = null;
   var lastTriggerEl = null;
@@ -1498,6 +1665,43 @@
   function verdictShort(tone){
     return tone === "bad" ? "Evitar" : tone === "warn" ? "Estudar" : "Usar";
   }
+  function classifOf(it){
+    var c = String((it && it.classificacao) || "").toLowerCase();
+    return VALID_CLASSIFS[c] ? c : "";
+  }
+  function classifName(c){
+    var hit = CLASSIFS.find(function(x){ return x.id === c; });
+    return hit ? hit.name : "";
+  }
+  function classifPill(it){
+    var c = classifOf(it);
+    return c ? '<span class="classif" data-c="' + c + '">' + classifName(c) + '</span>' : '';
+  }
+  function axisVal(v){
+    if (v == null || v === "") return null;
+    var n = Number(v);
+    if (isNaN(n)) return null;
+    return Math.max(0, Math.min(10, Math.round(n)));
+  }
+  function axisLevel(n){
+    if (n == null) return "";
+    return n >= 8 ? "alta" : n >= 5 ? "media" : "baixa";
+  }
+  function axisHTML(label, v){
+    var n = axisVal(v);
+    if (n == null) return "";
+    return '<div class="axis" data-l="' + axisLevel(n) + '">' +
+      '<div class="k"><span>' + esc(label) + '</span><b>' + n + '/10</b></div>' +
+      '<div class="bar"><i style="width:' + (n * 10) + '%"></i></div>' +
+    '</div>';
+  }
+  function isCmp(id){ return cmpSel.indexOf(id) !== -1; }
+  function toggleCmp(id){
+    var i = cmpSel.indexOf(id);
+    if (i !== -1) { cmpSel.splice(i, 1); return; }
+    if (cmpSel.length >= MAX_CMP) { toast("Compare no máximo " + MAX_CMP + " repositórios"); return; }
+    cmpSel.push(id);
+  }
   function fmtStars(n){
     var v = Number(n);
     if (!v || isNaN(v)) return "";
@@ -1544,9 +1748,12 @@
         var t = new Date(itemDate + "T12:00:00").getTime();
         if (!isNaN(t) && t < cutoff) return false;
       }
+      if (classif !== "todas" && classifOf(it) !== classif) return false;
       if (!q) return true;
-      var hay = [it.full_name, it.o_que_faz, it.na_pratica, it.veredito, it.riscos, it.linguagem, it.licenca]
-        .concat(arr(it.casos_de_uso)).concat(arr(it.aproveitar)).concat(arr(it.tags))
+      var hay = [it.full_name, it.o_que_faz, it.na_pratica, it.veredito, it.riscos, it.linguagem, it.licenca,
+                 it.como_funciona, it.limitacoes, classifName(classifOf(it))]
+        .concat(arr(it.casos_de_uso)).concat(arr(it.aplicacoes)).concat(arr(it.aproveitar))
+        .concat(arr(it.funcionalidades)).concat(arr(it.diferenciais)).concat(arr(it.tags))
         .join(" ").toLowerCase();
       return hay.indexOf(q) !== -1;
     });
@@ -1601,6 +1808,7 @@
           '<div class="badges-top">' +
             (isTest ? '<span class="pill-test" title="Item sintético de teste">TESTE</span>' : '') +
             (isToday ? '<span class="pill-today">hoje</span>' : '') +
+            classifPill(it) +
             (score != null ? '<span class="score ' + bandClass(score) + '" title="Nota ' + score + ' de 50">' + score + '/50</span>' : '') +
           '</div>' +
         '</div>' +
@@ -1616,6 +1824,7 @@
           (metaParts.length ? '<div class="meta">' + metaParts.join("") + '</div>' : '') +
           '<div class="card-actions">' +
             '<button type="button" class="act-btn" data-menu="' + esc(id) + '" aria-haspopup="menu" aria-label="Mover ' + esc(id) + '">Mover <svg aria-hidden="true"><use href="#i-move"/></svg></button>' +
+            '<button type="button" class="act-btn ghost' + (isCmp(id) ? ' active' : '') + '" data-cmp="' + esc(id) + '" aria-pressed="' + isCmp(id) + '" aria-label="Comparar ' + esc(id) + '">Comparar</button>' +
             '<button type="button" class="act-btn ghost" data-open="' + esc(id) + '">Dossiê</button>' +
           '</div>' +
         '</div>' +
@@ -1643,8 +1852,9 @@
               '<span class="repo-name">' + esc(parts.name) + '</span>' +
             '</span>' +
           '</button>' +
-          ((isTest || isToday)
+          ((isTest || isToday || classifOf(it))
             ? '<span class="lr-badges">' +
+                classifPill(it) +
                 (isTest ? '<span class="pill-test" title="Item sintético de teste">TESTE</span>' : '') +
                 (isToday ? '<span class="pill-today">hoje</span>' : '') +
               '</span>'
@@ -1660,6 +1870,9 @@
           '<span class="lr-date" title="' + esc(fmtDateFull(it.data)) + '">' + esc(dt || "—") + '</span>' +
         '</div>' +
         '<div class="lr-actions">' +
+          '<button type="button" class="lr-btn' + (isCmp(id) ? ' active' : '') + '" data-cmp="' + esc(id) + '" aria-pressed="' + isCmp(id) + '" aria-label="Comparar ' + esc(id) + '" title="Comparar">' +
+            '<svg aria-hidden="true"><use href="#i-cmp"/></svg>' +
+          '</button>' +
           '<button type="button" class="lr-btn" data-menu="' + esc(id) + '" aria-haspopup="menu" aria-label="Mover ' + esc(id) + '" title="Mover para outra coluna">' +
             '<svg aria-hidden="true"><use href="#i-move-col"/></svg>' +
           '</button>' +
@@ -1670,9 +1883,26 @@
       '</article>';
   }
 
+  function compareItems(a, b){
+    if (sort === "nota") {
+      var na = scoreOf(a), nb = scoreOf(b);
+      var dn = (nb == null ? -1 : nb) - (na == null ? -1 : na);
+      if (dn !== 0) return dn;
+    } else if (sort === "estrelas") {
+      var de = (Number(b && b.estrelas) || -1) - (Number(a && a.estrelas) || -1);
+      if (de !== 0) return de;
+    } else if (sort === "nome") {
+      var dm = repoId(a).localeCompare(repoId(b), "pt-BR", { sensitivity: "base" });
+      if (dm !== 0) return dm;
+    }
+    var d = String(b.data || "").localeCompare(String(a.data || ""));
+    if (d !== 0) return d;
+    return (scoreOf(b) || 0) - (scoreOf(a) || 0);
+  }
+
   function render(){
     var items = filtered();
-    var hasActiveFilter = Boolean(query.trim() || period !== "all");
+    var hasActiveFilter = Boolean(query.trim() || period !== "all" || classif !== "todas");
     var grouped = {};
     STAGES.forEach(function(s){ grouped[s.id] = []; });
 
@@ -1680,11 +1910,7 @@
       grouped[statusOf(it)].push(it);
     });
     STAGES.forEach(function(s){
-      grouped[s.id].sort(function(a, b){
-        var d = String(b.data || "").localeCompare(String(a.data || ""));
-        if (d !== 0) return d;
-        return (scoreOf(b) || 0) - (scoreOf(a) || 0);
-      });
+      grouped[s.id].sort(compareItems);
     });
 
     board.classList.toggle("is-compact", density === "compact");
@@ -1775,6 +2001,12 @@
     $("filterSummary").textContent = hasActiveFilter
       ? (items.length + " de " + total + " exibidos")
       : (total + " no radar");
+    var classifEl = $("classifSummary");
+    if (classifEl) {
+      classifEl.textContent = classif === "todas"
+        ? "Todas as classificações"
+        : ("Classificação: " + classifName(classif) + " - " + items.length + (items.length === 1 ? " item" : " itens"));
+    }
 
     /* Aviso transparente se houver massa sintética de teste */
     if (testCount > 0) {
@@ -1789,6 +2021,9 @@
 
     syncPeriodButtons();
     syncDensityButtons();
+    syncClassifButtons();
+    syncSort();
+    syncCmpBar();
     bindBoard();
   }
 
@@ -1806,6 +2041,26 @@
       b.setAttribute("aria-pressed", String(on));
     });
   }
+  function syncClassifButtons(){
+    document.querySelectorAll('[data-classif]').forEach(function(b){
+      var on = b.getAttribute("data-classif") === classif;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", String(on));
+    });
+  }
+  function syncSort(){
+    var el = $("sort");
+    if (el) el.value = sort;
+  }
+  function syncCmpBar(){
+    var bar = $("cmpBar");
+    if (!bar) return;
+    bar.classList.toggle("show", cmpSel.length > 0);
+    var count = $("cmpCount");
+    if (count) count.textContent = cmpSel.length + (cmpSel.length === 1 ? " selecionado" : " selecionados") + " de " + MAX_CMP;
+    var open = $("cmpOpen");
+    if (open) open.disabled = cmpSel.length < 2;
+  }
 
   function bindBoard(){
     board.querySelectorAll("[data-open]").forEach(function(btn){
@@ -1813,6 +2068,14 @@
         e.stopPropagation();
         lastTriggerEl = btn;
         openDrawer(btn.getAttribute("data-open"));
+      });
+    });
+
+    board.querySelectorAll("[data-cmp]").forEach(function(btn){
+      btn.addEventListener("click", function(e){
+        e.stopPropagation();
+        toggleCmp(btn.getAttribute("data-cmp"));
+        render();
       });
     });
 
@@ -1884,6 +2147,8 @@
   function clearFilters(){
     query = "";
     period = "all";
+    classif = "todas";
+    writePref(CSK, classif);
     $("q").value = "";
     $("qClear").classList.remove("show");
     render();
@@ -1987,6 +2252,74 @@
       lastTriggerEl.focus({ preventScroll: true });
     }
   }
+  function paintCompare(){
+    var items = cmpSel.map(function(id){
+      return DB.items.find(function(x){ return repoId(x) === id; });
+    }).filter(Boolean);
+    if (items.length < 2) return;
+    var rows = [
+      ["Classificação", function(it){ var c = classifOf(it); return c ? '<span class="classif" data-c="' + c + '">' + classifName(c) + '</span>' : "não classificado"; }],
+      ["Nota", function(it){ var s = scoreOf(it); return s == null ? "não verificado" : s + "/50"; }],
+      ["Qualidade técnica", function(it){ var v = axisVal(it.qualidade); return v == null ? "não verificado" : v + "/10"; }],
+      ["Relevância para nós", function(it){ var v = axisVal(it.relevancia); return v == null ? "não verificado" : v + "/10"; }],
+      ["Confiança da análise", function(it){ var v = axisVal(it.confianca); return v == null ? "não verificado" : v + "/10"; }],
+      ["Estrelas", function(it){ return fmtStars(it.estrelas) || "não verificado"; }],
+      ["Linguagem", function(it){ return it.linguagem || "não verificado"; }],
+      ["Licença", function(it){ return it.licenca || "não verificado"; }],
+      ["Atividade", function(it){ return it.atividade || "não verificado"; }],
+      ["Analisado em", function(it){ return fmtDateFull(it.data); }],
+      ["Veredito", function(it){ return it.veredito || "-"; }]
+    ];
+    var head = items.map(function(it){
+      var id = repoId(it);
+      var p = splitRepo(id);
+      return '<th><button type="button" data-open="' + esc(id) + '">' + (p.owner ? esc(p.owner) + "/" : "") + esc(p.name) + '</button></th>';
+    }).join("");
+    var body = rows.map(function(row){
+      return '<tr><td class="k">' + esc(row[0]) + '</td>' + items.map(function(it){
+        return '<td>' + row[1](it) + '</td>';
+      }).join("") + '</tr>';
+    }).join("");
+    $("cmpPanel").innerHTML =
+      '<div class="cmp-head"><div><h2>Comparar repositórios</h2><p>' + items.length + ' itens lado a lado. Clique no nome para abrir o dossiê.</p></div>' +
+      '<button type="button" class="icon-btn" data-close-cmp aria-label="Fechar comparação"><svg><use href="#i-x"/></svg></button></div>' +
+      '<div class="cmp-scroll"><table class="cmp-table"><thead><tr><th>Critério</th>' + head + '</tr></thead><tbody>' + body + '</tbody></table></div>';
+    var closeBtn = $("cmpPanel").querySelector("[data-close-cmp]");
+    if (closeBtn) closeBtn.addEventListener("click", closeCompare);
+    $("cmpPanel").querySelectorAll("[data-open]").forEach(function(b){
+      b.addEventListener("click", function(){
+        var name = b.getAttribute("data-open");
+        closeCompare();
+        openDrawer(name);
+      });
+    });
+  }
+
+  function openCompare(){
+    if (cmpSel.length < 2) { toast("Selecione pelo menos 2 repositórios"); return; }
+    paintCompare();
+    var modal = $("cmpModal");
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    var closeBtn = $("cmpPanel").querySelector("[data-close-cmp]");
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeCompare(){
+    var modal = $("cmpModal");
+    if (!modal) return;
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+
+  function listHTML(items, alt){
+    return '<ol class="dlist' + (alt ? ' alt' : '') + '">' + items.map(function(u, i){
+      return '<li><span class="n">' + String(i + 1).padStart(2, "0") + '</span><span>' + esc(u) + '</span></li>';
+    }).join("") + '</ol>';
+  }
+
   function paintDrawer(it){
     var id = repoId(it);
     var parts = splitRepo(id);
@@ -1994,7 +2327,11 @@
     var tone = verdictTone(it.veredito);
     var uses = arr(it.casos_de_uso);
     var aprov = arr(it.aproveitar);
+    var funcs = arr(it.funcionalidades);
+    var difs = arr(it.diferenciais);
+    var aplics = arr(it.aplicacoes);
     var tags = arr(it.tags);
+    var fontes = Array.isArray(it.fontes) ? it.fontes.filter(function(f){ return f && f.url; }) : [];
     var st = statusOf(it);
     var ghUrl = it.url || (parts.owner ? ("https://github.com/" + id) : "");
 
@@ -2018,6 +2355,17 @@
           '</div>' +
           (score != null ? '<span class="score ' + bandClass(score) + '" style="font-size:14px;padding:4px 10px" title="Nota ' + score + ' de 50">' + score + '/50</span>' : '') +
         '</div>' +
+        ((classifOf(it) || axisVal(it.qualidade) != null || axisVal(it.relevancia) != null || axisVal(it.confianca) != null)
+          ? '<div class="d-classif">' +
+              classifPill(it) +
+              '<span class="hint">qualidade, relevância e confiança em escala 0-10</span>' +
+            '</div>' +
+            '<div class="axes">' +
+              axisHTML("Qualidade técnica", it.qualidade) +
+              axisHTML("Relevância para nós", it.relevancia) +
+              axisHTML("Confiança da análise", it.confianca) +
+            '</div>'
+          : '') +
         (it.veredito
           ? '<div class="verdict-box" data-tone="' + tone + '" style="margin-top:14px">' +
               '<div class="verdict-k"><i aria-hidden="true"></i>' + verdictLabel(tone) + '</div>' +
@@ -2033,11 +2381,24 @@
             return '<button type="button" data-status="' + s.id + '" class="' + (s.id === st ? 'active' : '') + '" aria-pressed="' + (s.id === st) + '">' + esc(s.name) + '</button>';
           }).join("") +
         '</div></div>' +
+        (it.como_funciona ? '<div class="section"><h3>Como funciona</h3><p>' + esc(it.como_funciona) + '</p></div>' : '') +
+        (funcs.length ? '<div class="section"><h3>Funcionalidades</h3>' + listHTML(funcs) + '</div>' : '') +
+        (difs.length ? '<div class="section"><h3>Diferenciais</h3>' + listHTML(difs) + '</div>' : '') +
+        (aplics.length ? '<div class="section"><h3>Aplicações</h3>' + listHTML(aplics) + '</div>' : '') +
         (it.o_que_faz ? '<div class="section"><h3>O que faz</h3><p>' + esc(it.o_que_faz) + '</p></div>' : '') +
         (it.na_pratica ? '<div class="section"><h3>Na prática</h3><p>' + esc(it.na_pratica) + '</p></div>' : '') +
         (uses.length ? '<div class="section"><h3>Casos de uso</h3><ol class="dlist">' + uses.map(function(u, i){ return '<li><span class="n">' + String(i + 1).padStart(2, "0") + '</span><span>' + esc(u) + '</span></li>'; }).join("") + '</ol></div>' : '') +
         (aprov.length ? '<div class="section"><h3>O que dá para aproveitar</h3><ol class="dlist alt">' + aprov.map(function(u, i){ return '<li><span class="n">' + String(i + 1).padStart(2, "0") + '</span><span>' + esc(u) + '</span></li>'; }).join("") + '</ol></div>' : '') +
         (it.riscos ? '<div class="section"><h3>Riscos e limites</h3><p class="riskp">' + esc(it.riscos) + '</p></div>' : '') +
+        (it.limitacoes ? '<div class="section"><h3>Limitações</h3><p class="riskp">' + esc(it.limitacoes) + '</p></div>' : '') +
+        (fontes.length
+          ? '<div class="section"><h3>Fontes</h3><ul class="src-list">' +
+              fontes.map(function(f){
+                var srcDate = f.data ? ' <span class="src-date">(' + esc(f.data) + ')</span>' : '';
+                return '<li><a href="' + esc(f.url) + '" target="_blank" rel="noopener">' + esc(f.titulo || f.url) + '</a>' + srcDate + '</li>';
+              }).join("") +
+            '</ul></div>'
+          : '') +
         '<div class="section"><h3>Ficha técnica</h3><div class="ficha">' +
           '<div class="f"><div class="k">estrelas</div><div class="v">' + esc(fmtStars(it.estrelas) || "—") + '</div></div>' +
           '<div class="f"><div class="k">linguagem</div><div class="v">' + esc(it.linguagem || "—") + '</div></div>' +
@@ -2084,7 +2445,9 @@
   scrim.addEventListener("click", closeDrawer);
   document.addEventListener("keydown", function(e){
     if (e.key === "Escape") {
-      if (menu.classList.contains("open")) closeMenu(true);
+      var cmpModal = $("cmpModal");
+      if (cmpModal && cmpModal.classList.contains("open")) closeCompare();
+      else if (menu.classList.contains("open")) closeMenu(true);
       else if (drawer.classList.contains("open")) closeDrawer();
     }
   });
@@ -2144,6 +2507,29 @@
       writePref(DSK_V2, density);
       render();
     });
+  });
+
+  document.querySelectorAll('[data-classif]').forEach(function(b){
+    b.addEventListener("click", function(){
+      classif = b.getAttribute("data-classif");
+      if (classif !== "todas" && !VALID_CLASSIFS[classif]) classif = "todas";
+      writePref(CSK, classif);
+      render();
+    });
+  });
+
+  $("sort").addEventListener("change", function(e){
+    var next = e.target.value;
+    if (!VALID_SORTS[next]) return;
+    sort = next;
+    writePref(SSK, sort);
+    render();
+  });
+
+  $("cmpClear").addEventListener("click", function(){ cmpSel = []; render(); });
+  $("cmpOpen").addEventListener("click", openCompare);
+  $("cmpModal").addEventListener("click", function(e){
+    if (e.target === this) closeCompare();
   });
 
   var qPeriod = params.get("period");
