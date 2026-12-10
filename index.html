@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Radar de repos — 3 repositórios do GitHub por dia, com veredito em destaque e triagem rápida.">
 <title>Radar de repos</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b0321d' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9' opacity='.35'/%3E%3Ccircle cx='12' cy='12' r='5' opacity='.6'/%3E%3Cpath d='M12 12 18.4 5.6'/%3E%3Ccircle cx='12' cy='12' r='1.6' fill='%23b0321d' stroke='none'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -348,10 +349,19 @@
     text-align: left;
     min-width: 0;
   }
-  .stage-tab[data-stage="chegou"] { --tab-accent: var(--blue); }
-  .stage-tab[data-stage="analisando"] { --tab-accent: var(--amber); }
-  .stage-tab[data-stage="vale"] { --tab-accent: var(--green); }
-  .stage-tab[data-stage="descartado"] { --tab-accent: var(--red); }
+  .stage-tabs.is-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .stage-tabs.is-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .stage-tabs[hidden] { display: none !important; }
+  .stage-tab[data-col="chegou"], .stage-tab[data-stage="chegou"] { --tab-accent: var(--blue); }
+  .stage-tab[data-col="analisando"], .stage-tab[data-stage="analisando"] { --tab-accent: var(--amber); }
+  .stage-tab[data-col="vale"], .stage-tab[data-stage="vale"] { --tab-accent: var(--green); }
+  .stage-tab[data-col="descartado"], .stage-tab[data-stage="descartado"] { --tab-accent: var(--red); }
+  .stage-tab[data-col="adotar"] { --tab-accent: var(--green); }
+  .stage-tab[data-col="testar"] { --tab-accent: var(--amber); }
+  .stage-tab[data-col="extrair"] { --tab-accent: var(--blue); }
+  .stage-tab[data-col="acompanhar"] { --tab-accent: var(--ink-2); }
+  .stage-tab[data-col="descartar"] { --tab-accent: var(--red); }
+  .stage-tab[data-col="sem"] { --tab-accent: var(--rule-strong); }
   .stage-tab .st-name {
     font-size: 12px;
     font-weight: 600;
@@ -406,6 +416,27 @@
     gap: 18px;
     align-items: start;
   }
+  .board.cols-5 {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .board.cols-6 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .board.is-single {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .board.is-single:not(.is-list) .col-body {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    align-items: start;
+    gap: 14px;
+  }
+  .board.is-single:not(.is-list) .col-body .empty,
+  .board.is-single:not(.is-list) .col-body .col-more {
+    grid-column: 1 / -1;
+  }
   .col {
     --col-accent: var(--blue);
     --col-soft: var(--blue-soft);
@@ -421,10 +452,16 @@
     border-radius: var(--radius-lg);
     padding: 12px 10px 10px;
   }
-  .col[data-col="chegou"] { --col-accent: var(--blue); --col-soft: var(--blue-soft); --col-border: var(--blue-border); }
+  .col[data-col="chegou"]     { --col-accent: var(--blue);  --col-soft: var(--blue-soft);  --col-border: var(--blue-border); }
   .col[data-col="analisando"] { --col-accent: var(--amber); --col-soft: var(--amber-soft); --col-border: var(--amber-border); }
-  .col[data-col="vale"] { --col-accent: var(--green); --col-soft: var(--green-soft); --col-border: var(--green-border); }
-  .col[data-col="descartado"] { --col-accent: var(--red); --col-soft: var(--red-soft); --col-border: var(--red-border); }
+  .col[data-col="vale"]       { --col-accent: var(--green); --col-soft: var(--green-soft); --col-border: var(--green-border); }
+  .col[data-col="descartado"] { --col-accent: var(--red);   --col-soft: var(--red-soft);   --col-border: var(--red-border); }
+  .col[data-col="adotar"]     { --col-accent: var(--green); --col-soft: var(--green-soft); --col-border: var(--green-border); }
+  .col[data-col="testar"]     { --col-accent: var(--amber); --col-soft: var(--amber-soft); --col-border: var(--amber-border); }
+  .col[data-col="extrair"]    { --col-accent: var(--blue);  --col-soft: var(--blue-soft);  --col-border: var(--blue-border); }
+  .col[data-col="acompanhar"] { --col-accent: var(--ink-2); --col-soft: var(--surface-2);  --col-border: var(--rule-strong); }
+  .col[data-col="descartar"]  { --col-accent: var(--red);   --col-soft: var(--red-soft);   --col-border: var(--red-border); }
+  .col[data-col="sem"]        { --col-accent: var(--rule-strong); --col-soft: var(--surface-2); --col-border: var(--rule); }
 
   .col-head {
     display: flex;
@@ -450,19 +487,41 @@
     font-size: 23px;
     line-height: 1;
     color: var(--ink);
+    min-width: 0;
   }
+  .board.cols-5 .col-name { font-size: 21px; }
   .col-count {
     margin-left: auto;
     font-family: var(--mono);
     font-size: 12px;
     font-weight: 600;
-    color: var(--ink-2);
+    color: var(--ink-3);
     font-variant-numeric: tabular-nums;
     background: var(--surface-2);
     border: 1px solid var(--rule);
     border-radius: 999px;
     padding: 1px 8px;
+    flex: none;
   }
+  .col-count.has-items {
+    color: var(--col-accent);
+    background: var(--col-soft);
+    border-color: var(--col-border);
+  }
+  .col-reset {
+    border: 1px solid var(--rule-strong);
+    background: var(--surface);
+    color: var(--ink-2);
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 3px 8px;
+    min-height: 26px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background .15s, color .15s, border-color .15s;
+  }
+  .col-reset:hover { background: var(--surface-2); color: var(--ink); border-color: var(--ink-2); }
 
   .col-body {
     display: flex;
@@ -749,6 +808,14 @@
     line-height: 1.45;
   }
 
+  .board.cols-5 .card { padding: 12px; gap: 9px; }
+  .stage-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    flex: none;
+    background: var(--ink-3);
+  }
+
   /* Modo de leitura opcional: Compacto (para varredura de 60+ itens) */
   .board.is-compact .card-details { display: none; }
   .board.is-compact .desc { font-size: 13px; color: var(--ink-2); }
@@ -985,6 +1052,14 @@
     margin-left: auto;
   }
   .act-btn.ghost:hover { color: var(--ink); border-color: var(--rule-strong); background: var(--surface-2); }
+  @container card (max-width: 265px) {
+    .card-actions { gap: 4px; }
+    .card .act-btn { padding: 4px 6px; font-size: 10.5px; min-height: 30px; gap: 3px; }
+    .card .act-btn.ghost { margin-left: 0; }
+    .verdict-box { padding: 8px 9px; }
+    .verdict-text { font-size: 13px; }
+    .desc { font-size: 13px; }
+  }
 
   .col-more {
     width: 100%;
@@ -1186,9 +1261,11 @@
   .fatal code { font-family: var(--mono); font-size: 12.5px; color: var(--ink); }
   .fatal-actions { margin-top: 14px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
 
-  /* ---------- responsive (1201+ = 4 cols, 1041-1200 = 2 cols, <= 1040px = abas de estágio) ---------- */
+  /* ---------- responsive (1201+ = 4 ou 5 cols, 1041-1200 = 2 ou 3 cols, <= 1040px = abas) ---------- */
   @media (max-width: 1380px) {
     .board { gap: 14px; padding: 16px 18px 64px; }
+    .board.cols-5 { gap: 10px; padding: 16px 16px 64px; }
+    [data-theme="dark"] .board.cols-5 .col { padding: 10px 8px 8px; }
     .masthead { padding: 12px 18px 10px; }
     .toolbar { padding: 0 18px 10px; }
     .banner { padding: 0 18px; }
@@ -1199,16 +1276,23 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px;
     }
-    .board.is-list {
+    .board.cols-5, .board.cols-6 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .board.is-list, .board.is-single {
       grid-template-columns: minmax(0, 1fr);
     }
   }
 
   @media (max-width: 1040px) {
     .stage-tabs { display: grid; }
-    .board {
+    .board, .board.cols-5, .board.cols-6 {
       grid-template-columns: minmax(0, 1fr);
       padding: 14px 16px 64px;
+    }
+    .board.is-single:not(.is-list) .col-body {
+      grid-template-columns: minmax(0, 1fr);
     }
     .col { display: none; }
     .col.mobile-active { display: flex; }
@@ -1258,6 +1342,15 @@
     .segmented button { padding: 5px 8px; font-size: 11px; }
     .toolbar-right { width: 100%; margin-left: 0; justify-content: space-between; gap: 8px; }
     .stage-tabs { padding: 0 14px 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .stage-tabs.is-5 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .stage-tabs.is-5 .stage-tab:nth-child(-n+3) { grid-column: span 2; }
+    .stage-tabs.is-5 .stage-tab:nth-child(n+4) { grid-column: span 3; }
+    .stage-tabs.is-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    #classifChips { flex-wrap: wrap; width: 100%; }
+    #classifChips button { flex: 1 1 auto; justify-content: center; }
+    .group-wrap { width: 100%; justify-content: space-between; }
+    .sort-wrap { width: 100%; justify-content: space-between; }
+    .sort-wrap select { flex: 1; max-width: 220px; }
     .banner { padding: 0 14px; }
     .board { padding: 12px 14px 56px; }
     .card { padding: 13px; }
@@ -1275,8 +1368,26 @@
     }
   }
 
-  /* ---------- v4: classificação, ordenação, comparação e dossiê ---------- */
+  /* ---------- v4: classificação, agrupamento, ordenação, comparação e dossiê ---------- */
   .toolbar-sub { padding-top: 0; }
+  #classifChips button { display: inline-flex; align-items: center; gap: 5px; }
+  #classifChips .cdot { width: 6px; height: 6px; border-radius: 50%; flex: none; background: var(--cdot, var(--ink-3)); }
+  #classifChips button[data-classif="adotar"]     { --cdot: var(--green); }
+  #classifChips button[data-classif="testar"]     { --cdot: var(--amber); }
+  #classifChips button[data-classif="extrair"]    { --cdot: var(--blue); }
+  #classifChips button[data-classif="acompanhar"] { --cdot: var(--ink-2); }
+  #classifChips button[data-classif="descartar"]  { --cdot: var(--red); }
+
+  .group-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--ink-3);
+  }
+  .ctrl-label { white-space: nowrap; }
+  .filter-summary:empty { display: none; }
   .classif {
     font-family: var(--mono);
     font-size: 10px;
@@ -1469,14 +1580,21 @@
   <div class="toolbar toolbar-sub">
     <div class="segmented" id="classifChips" role="group" aria-label="Filtrar por classificação">
       <button type="button" data-classif="todas" class="active">Todas</button>
-      <button type="button" data-classif="adotar">Adotar</button>
-      <button type="button" data-classif="testar">Testar</button>
-      <button type="button" data-classif="extrair">Extrair</button>
-      <button type="button" data-classif="acompanhar">Acompanhar</button>
-      <button type="button" data-classif="descartar">Descartar</button>
+      <button type="button" data-classif="adotar"><i class="cdot" aria-hidden="true"></i>Adotar</button>
+      <button type="button" data-classif="testar"><i class="cdot" aria-hidden="true"></i>Testar</button>
+      <button type="button" data-classif="extrair"><i class="cdot" aria-hidden="true"></i>Extrair</button>
+      <button type="button" data-classif="acompanhar"><i class="cdot" aria-hidden="true"></i>Acompanhar</button>
+      <button type="button" data-classif="descartar"><i class="cdot" aria-hidden="true"></i>Descartar</button>
     </div>
     <div class="toolbar-right">
       <span class="filter-summary" id="classifSummary" aria-live="polite"></span>
+      <div class="group-wrap">
+        <span class="ctrl-label" id="groupByLabel">Agrupar por</span>
+        <div class="segmented" id="groupBySeg" role="group" aria-labelledby="groupByLabel">
+          <button type="button" data-groupby="classif" class="active">Classificação</button>
+          <button type="button" data-groupby="stage">Estágio</button>
+        </div>
+      </div>
       <label class="sort-wrap">Ordenar por
         <select id="sort">
           <option value="recentes">Mais recentes</option>
@@ -1529,15 +1647,18 @@
   var DSK_V2 = "radar.density.v2";
   var CSK = "radar.classif.v1";
   var SSK = "radar.sort.v1";
+  var GSK = "radar.groupby.v1";
   var VALID_DENSITIES = { full: 1, compact: 1, list: 1 };
+  var VALID_GROUPBYS = { classif: 1, stage: 1 };
   var VALID_CLASSIFS = { adotar: 1, testar: 1, extrair: 1, acompanhar: 1, descartar: 1 };
   var CLASSIFS = [
-    { id: "adotar", name: "Adotar" },
-    { id: "testar", name: "Testar" },
-    { id: "extrair", name: "Extrair" },
-    { id: "acompanhar", name: "Acompanhar" },
-    { id: "descartar", name: "Descartar" }
+    { id: "adotar",     name: "Adotar",     color: "var(--green)", emptyTitle: "Nenhum para adotar agora.",       emptyHint: "Repos prontos para entrar na operação aparecem aqui." },
+    { id: "testar",     name: "Testar",     color: "var(--amber)", emptyTitle: "Nada na fila de piloto.",         emptyHint: "Repos que pedem teste isolado antes da decisão ficam aqui." },
+    { id: "extrair",    name: "Extrair",    color: "var(--blue)",  emptyTitle: "Nenhuma referência para extrair.", emptyHint: "Projetos dos quais vale aproveitar padrões ou ideias caem aqui." },
+    { id: "acompanhar", name: "Acompanhar", color: "var(--ink-2)", emptyTitle: "Nada em observação.",             emptyHint: "Repos promissores que ainda precisam de maturidade ficam aqui." },
+    { id: "descartar",  name: "Descartar",  color: "var(--red)",   emptyTitle: "Nenhum descartado.",              emptyHint: "Projetos fora de escopo ou com risco impeditivo aparecem aqui." }
   ];
+  var SEM_CLASSIF = { id: "sem", name: "Sem classificação", color: "var(--rule-strong)", emptyTitle: "Sem classificação.", emptyHint: "Itens ainda sem categoria definida no data.json." };
   var VALID_SORTS = { recentes: 1, nota: 1, estrelas: 1, nome: 1 };
   var PAGE_STEP = 12;
   var PAGE_STEP_LIST = 30;
@@ -1548,8 +1669,10 @@
   var query = "";
   var period = "all";
   var density = readAndMigrateDensity();
-  var mobileStage = "chegou";
-  var colLimit = { chegou: 0, analisando: 0, vale: 0, descartado: 0 };
+  var groupBy = readPref(GSK, "classif");
+  if (!VALID_GROUPBYS[groupBy]) groupBy = "classif";
+  var mobileColByMode = { classif: null, stage: "chegou" };
+  var colLimit = {};
   var classif = readPref(CSK, "todas");
   if (classif !== "todas" && !VALID_CLASSIFS[classif]) classif = "todas";
   var sort = readPref(SSK, "recentes");
@@ -1559,6 +1682,7 @@
   var openName = null;
   var lastTriggerEl = null;
   var menuTriggerEl = null;
+  var cmpTriggerEl = null;
   var dragName = null;
   var toastTimer = null;
 
@@ -1795,8 +1919,19 @@
     if (lic) metaParts.push('<span class="m">' + esc(lic) + '</span>');
     if (dt) metaParts.push('<span class="m date">' + esc(dt) + '</span>');
 
+    var canDrag = groupBy === "stage";
+    var curStage = statusOf(it);
+    var curStageObj = STAGES.find(function(s){ return s.id === curStage; }) || STAGES[0];
+    var moveBtnHTML = groupBy === "stage"
+      ? '<button type="button" class="act-btn" data-menu="' + esc(id) + '" aria-haspopup="menu" aria-label="Mover ' + esc(id) + '">Mover <svg aria-hidden="true"><use href="#i-move"/></svg></button>'
+      : '<button type="button" class="act-btn" data-menu="' + esc(id) + '" aria-haspopup="menu" title="Estágio pessoal: ' + esc(curStageObj.name) + ' (clique para alterar)" aria-label="Definir estágio pessoal de ' + esc(id) + ' (atual: ' + esc(curStageObj.name) + ')">' +
+          (curStage !== "chegou"
+            ? '<span class="stage-dot" style="background:' + curStageObj.color + '" aria-hidden="true"></span>' + esc(curStageObj.name)
+            : 'Estágio') +
+          ' <svg aria-hidden="true"><use href="#i-move"/></svg></button>';
+
     return '' +
-      '<article class="card' + (isToday ? ' is-today' : '') + '" draggable="true" data-name="' + esc(id) + '">' +
+      '<article class="card' + (isToday ? ' is-today' : '') + '"' + (canDrag ? ' draggable="true"' : '') + ' data-name="' + esc(id) + '">' +
         '<div class="card-top">' +
           '<button type="button" class="repo-btn" data-open="' + esc(id) + '">' +
             '<svg class="gh" aria-hidden="true"><use href="#i-github"/></svg>' +
@@ -1823,7 +1958,7 @@
         '<div class="card-foot">' +
           (metaParts.length ? '<div class="meta">' + metaParts.join("") + '</div>' : '') +
           '<div class="card-actions">' +
-            '<button type="button" class="act-btn" data-menu="' + esc(id) + '" aria-haspopup="menu" aria-label="Mover ' + esc(id) + '">Mover <svg aria-hidden="true"><use href="#i-move"/></svg></button>' +
+            moveBtnHTML +
             '<button type="button" class="act-btn ghost' + (isCmp(id) ? ' active' : '') + '" data-cmp="' + esc(id) + '" aria-pressed="' + isCmp(id) + '" aria-label="Comparar ' + esc(id) + '">Comparar</button>' +
             '<button type="button" class="act-btn ghost" data-open="' + esc(id) + '">Dossiê</button>' +
           '</div>' +
@@ -1842,10 +1977,20 @@
     var isToday = Boolean(it.data && String(it.data).slice(0, 10) === refDateISO());
     var isTest = Boolean(it.teste);
 
+    var canDrag = groupBy === "stage";
+    var curStage = statusOf(it);
+    var curStageObj = STAGES.find(function(s){ return s.id === curStage; }) || STAGES[0];
+    var moveLabel = groupBy === "stage"
+      ? ("Mover " + id)
+      : ("Definir estágio pessoal de " + id + " (atual: " + curStageObj.name + ")");
+    var moveTitle = groupBy === "stage"
+      ? "Mover para outra coluna"
+      : ("Estágio pessoal: " + curStageObj.name);
+
     return '' +
-      '<article class="list-row' + (isToday ? ' is-today' : '') + '" draggable="true" data-name="' + esc(id) + '">' +
+      '<article class="list-row' + (isToday ? ' is-today' : '') + '"' + (canDrag ? ' draggable="true"' : '') + ' data-name="' + esc(id) + '">' +
         '<div class="lr-main">' +
-          '<svg class="lr-drag" aria-hidden="true"><use href="#i-grip"/></svg>' +
+          (canDrag ? '<svg class="lr-drag" aria-hidden="true"><use href="#i-grip"/></svg>' : '') +
           '<button type="button" class="lr-repo" data-open="' + esc(id) + '" aria-label="Abrir dossiê de ' + esc(id) + '">' +
             '<span class="lr-repo-text">' +
               (parts.owner ? '<span class="repo-owner">' + esc(parts.owner) + '/</span><wbr>' : '') +
@@ -1873,7 +2018,7 @@
           '<button type="button" class="lr-btn' + (isCmp(id) ? ' active' : '') + '" data-cmp="' + esc(id) + '" aria-pressed="' + isCmp(id) + '" aria-label="Comparar ' + esc(id) + '" title="Comparar">' +
             '<svg aria-hidden="true"><use href="#i-cmp"/></svg>' +
           '</button>' +
-          '<button type="button" class="lr-btn" data-menu="' + esc(id) + '" aria-haspopup="menu" aria-label="Mover ' + esc(id) + '" title="Mover para outra coluna">' +
+          '<button type="button" class="lr-btn" data-menu="' + esc(id) + '" aria-haspopup="menu" aria-label="' + esc(moveLabel) + '" title="' + esc(moveTitle) + '">' +
             '<svg aria-hidden="true"><use href="#i-move-col"/></svg>' +
           '</button>' +
           '<button type="button" class="lr-btn" data-open="' + esc(id) + '" aria-label="Dossiê de ' + esc(id) + '" title="Abrir dossiê">' +
@@ -1903,43 +2048,82 @@
   function render(){
     var items = filtered();
     var hasActiveFilter = Boolean(query.trim() || period !== "all" || classif !== "todas");
+    var isSingleClassif = groupBy === "classif" && classif !== "todas";
+    var cols;
+    if (groupBy === "stage") {
+      cols = STAGES.slice();
+    } else if (isSingleClassif) {
+      cols = CLASSIFS.filter(function(c){ return c.id === classif; });
+    } else {
+      cols = CLASSIFS.slice();
+      var hasUnclassified = items.some(function(it){ return !classifOf(it); });
+      if (hasUnclassified) cols.push(SEM_CLASSIF);
+    }
+
     var grouped = {};
-    STAGES.forEach(function(s){ grouped[s.id] = []; });
+    cols.forEach(function(c){ grouped[c.id] = []; });
 
     items.forEach(function(it){
-      grouped[statusOf(it)].push(it);
+      var key = groupBy === "stage" ? statusOf(it) : (classifOf(it) || "sem");
+      if (grouped[key]) grouped[key].push(it);
     });
-    STAGES.forEach(function(s){
-      grouped[s.id].sort(compareItems);
+    cols.forEach(function(c){
+      grouped[c.id].sort(compareItems);
     });
 
     board.classList.toggle("is-compact", density === "compact");
     board.classList.toggle("is-list", density === "list");
+    board.classList.toggle("is-single", isSingleClassif);
+    board.classList.toggle("cols-5", cols.length === 5);
+    board.classList.toggle("cols-6", cols.length >= 6);
+    board.setAttribute("data-groupby", groupBy);
+    board.setAttribute("aria-label", groupBy === "classif" ? "Repositórios agrupados por classificação" : "Pipeline de repositórios por estágio");
 
-    /* Abas de estágio para mobile/tablet */
-    stageTabsEl.innerHTML = STAGES.map(function(s){
-      var active = s.id === mobileStage;
-      return '<button type="button" class="stage-tab' + (active ? ' active' : '') + '" data-stage="' + s.id + '" aria-pressed="' + active + '">' +
-        '<span class="st-name">' + s.name + '</span>' +
-        '<span class="st-count">' + grouped[s.id].length + '</span>' +
-      '</button>';
-    }).join("");
+    /* Seleção de aba mobile ativa */
+    var activeMobileCol = mobileColByMode[groupBy];
+    var colIds = cols.map(function(c){ return c.id; });
+    if (cols.length === 1) {
+      activeMobileCol = cols[0].id;
+    } else if (!activeMobileCol || colIds.indexOf(activeMobileCol) === -1) {
+      var firstNonEmpty = cols.find(function(c){ return grouped[c.id].length > 0; });
+      activeMobileCol = firstNonEmpty ? firstNonEmpty.id : (cols[0] ? cols[0].id : "adotar");
+      mobileColByMode[groupBy] = activeMobileCol;
+    }
 
-    stageTabsEl.querySelectorAll(".stage-tab").forEach(function(btn){
-      btn.addEventListener("click", function(){
-        mobileStage = btn.getAttribute("data-stage");
-        render();
+    /* Abas de coluna para mobile/tablet */
+    stageTabsEl.classList.toggle("is-5", cols.length === 5);
+    stageTabsEl.classList.toggle("is-6", cols.length >= 6);
+    stageTabsEl.setAttribute("aria-label", groupBy === "classif" ? "Selecionar classificação" : "Selecionar estágio do pipeline");
+    if (cols.length <= 1) {
+      stageTabsEl.hidden = true;
+      stageTabsEl.innerHTML = "";
+    } else {
+      stageTabsEl.hidden = false;
+      stageTabsEl.innerHTML = cols.map(function(c){
+        var active = c.id === activeMobileCol;
+        return '<button type="button" class="stage-tab' + (active ? ' active' : '') + '" data-col="' + c.id + '" data-stage="' + c.id + '" aria-pressed="' + active + '">' +
+          '<span class="st-name">' + esc(c.name) + '</span>' +
+          '<span class="st-count">' + grouped[c.id].length + '</span>' +
+        '</button>';
+      }).join("");
+
+      stageTabsEl.querySelectorAll(".stage-tab").forEach(function(btn){
+        btn.addEventListener("click", function(){
+          mobileColByMode[groupBy] = btn.getAttribute("data-col");
+          render();
+        });
       });
-    });
+    }
 
     /* Colunas */
     var step = pageStep();
-    board.innerHTML = STAGES.map(function(stage){
-      var list = grouped[stage.id];
-      var limit = Math.max(colLimit[stage.id] || 0, step);
+    board.innerHTML = cols.map(function(col){
+      var list = grouped[col.id];
+      var limKey = groupBy + ":" + col.id;
+      var limit = Math.max(colLimit[limKey] || 0, step);
       var shown = list.slice(0, limit);
       var remaining = list.length - shown.length;
-      var isActiveMobile = stage.id === mobileStage;
+      var isActiveMobile = col.id === activeMobileCol;
 
       var bodyHTML = "";
       if (shown.length) {
@@ -1947,30 +2131,35 @@
         if (remaining > 0) {
           var nextBatch = Math.min(step, remaining);
           var remTxt = remaining === 1 ? 'resta 1' : 'restam ' + remaining;
-          bodyHTML += '<button type="button" class="col-more" data-more="' + stage.id + '">Mostrar mais ' + nextBatch + ' (' + remTxt + ' em ' + stage.name + ')</button>';
+          bodyHTML += '<button type="button" class="col-more" data-more="' + col.id + '">Mostrar mais ' + nextBatch + ' (' + remTxt + ' em ' + esc(col.name) + ')</button>';
         }
       } else {
         bodyHTML = '<div class="empty"><strong>' +
-          (hasActiveFilter ? 'Nenhum resultado nesta coluna.' : stage.emptyTitle) +
+          (hasActiveFilter ? 'Nenhum resultado nesta coluna.' : col.emptyTitle) +
           '</strong>' +
-          (hasActiveFilter ? 'Tente outro termo ou amplie o período.' : stage.emptyHint) +
+          (hasActiveFilter ? 'Tente outro termo ou amplie o período.' : col.emptyHint) +
           (hasActiveFilter ? '<br><button type="button" class="btn-inline" data-clear-filters>Limpar filtros</button>' : '') +
         '</div>';
       }
 
       var footTxt = list.length === 0
-        ? ('0 itens em ' + stage.name)
+        ? ('0 itens em ' + col.name)
         : (remaining > 0
-            ? ('Mostrando ' + shown.length + ' de ' + list.length + ' em ' + stage.name)
-            : (list.length + (list.length === 1 ? ' item' : ' itens') + ' em ' + stage.name));
+            ? ('Mostrando ' + shown.length + ' de ' + list.length + ' em ' + col.name)
+            : (list.length + (list.length === 1 ? ' item' : ' itens') + ' em ' + col.name));
 
-      return '<section class="col' + (isActiveMobile ? ' mobile-active' : '') + '" data-col="' + stage.id + '" aria-label="Coluna ' + stage.name + '">' +
+      var resetBtnHTML = isSingleClassif
+        ? '<button type="button" class="col-reset" data-show-all-classif>Ver todas as 5 colunas</button>'
+        : '';
+
+      return '<section class="col' + (isActiveMobile ? ' mobile-active' : '') + '" data-col="' + col.id + '" aria-label="Coluna ' + esc(col.name) + '">' +
         '<header class="col-head">' +
-          '<h2 class="col-name">' + stage.name + '</h2>' +
-          '<span class="col-count" aria-label="' + list.length + ' itens">' + list.length + '</span>' +
+          '<h2 class="col-name">' + esc(col.name) + '</h2>' +
+          resetBtnHTML +
+          '<span class="col-count' + (list.length > 0 ? ' has-items' : '') + '" aria-label="' + list.length + (list.length === 1 ? ' item' : ' itens') + '">' + list.length + '</span>' +
         '</header>' +
-        '<div class="col-body" data-drop="' + stage.id + '">' + bodyHTML + '</div>' +
-        '<footer class="col-foot"><span>' + footTxt + '</span></footer>' +
+        '<div class="col-body" data-drop="' + col.id + '">' + bodyHTML + '</div>' +
+        '<footer class="col-foot"><span>' + esc(footTxt) + '</span></footer>' +
       '</section>';
     }).join("");
 
@@ -2004,8 +2193,8 @@
     var classifEl = $("classifSummary");
     if (classifEl) {
       classifEl.textContent = classif === "todas"
-        ? "Todas as classificações"
-        : ("Classificação: " + classifName(classif) + " - " + items.length + (items.length === 1 ? " item" : " itens"));
+        ? ""
+        : ("Filtro: " + classifName(classif) + " (" + items.length + ")");
     }
 
     /* Aviso transparente se houver massa sintética de teste */
@@ -2022,6 +2211,7 @@
     syncPeriodButtons();
     syncDensityButtons();
     syncClassifButtons();
+    syncGroupByButtons();
     syncSort();
     syncCmpBar();
     bindBoard();
@@ -2044,6 +2234,13 @@
   function syncClassifButtons(){
     document.querySelectorAll('[data-classif]').forEach(function(b){
       var on = b.getAttribute("data-classif") === classif;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", String(on));
+    });
+  }
+  function syncGroupByButtons(){
+    document.querySelectorAll('[data-groupby]').forEach(function(b){
+      var on = b.getAttribute("data-groupby") === groupBy;
       b.classList.toggle("active", on);
       b.setAttribute("aria-pressed", String(on));
     });
@@ -2090,8 +2287,17 @@
     board.querySelectorAll("[data-more]").forEach(function(btn){
       btn.addEventListener("click", function(){
         var col = btn.getAttribute("data-more");
+        var limKey = groupBy + ":" + col;
         var step = pageStep();
-        colLimit[col] = Math.max(colLimit[col] || 0, step) + step;
+        colLimit[limKey] = Math.max(colLimit[limKey] || 0, step) + step;
+        render();
+      });
+    });
+
+    board.querySelectorAll("[data-show-all-classif]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        classif = "todas";
+        writePref(CSK, classif);
         render();
       });
     });
@@ -2108,40 +2314,42 @@
       btn.addEventListener("click", clearFilters);
     });
 
-    /* Drag & Drop (funciona em Completo, Compacto e Lista) */
-    board.querySelectorAll(".card, .list-row").forEach(function(card){
-      var name = card.getAttribute("data-name");
-      card.addEventListener("dragstart", function(e){
-        dragName = name;
-        e.dataTransfer.setData("text/plain", name);
-        e.dataTransfer.effectAllowed = "move";
-        card.classList.add("dragging");
+    /* Drag & Drop (ativo no agrupamento por Estágio em Completo, Compacto e Lista) */
+    if (groupBy === "stage") {
+      board.querySelectorAll(".card, .list-row").forEach(function(card){
+        var name = card.getAttribute("data-name");
+        card.addEventListener("dragstart", function(e){
+          dragName = name;
+          e.dataTransfer.setData("text/plain", name);
+          e.dataTransfer.effectAllowed = "move";
+          card.classList.add("dragging");
+        });
+        card.addEventListener("dragend", function(){
+          card.classList.remove("dragging");
+          dragName = null;
+          board.querySelectorAll(".col-body").forEach(function(c){ c.classList.remove("drag-over"); });
+        });
       });
-      card.addEventListener("dragend", function(){
-        card.classList.remove("dragging");
-        dragName = null;
-        board.querySelectorAll(".col-body").forEach(function(c){ c.classList.remove("drag-over"); });
-      });
-    });
 
-    board.querySelectorAll(".col").forEach(function(col){
-      var body = col.querySelector(".col-body");
-      var targetStage = col.getAttribute("data-col");
-      col.addEventListener("dragover", function(e){
-        e.preventDefault();
-        e.dataTransfer.dropEffect = "move";
-        if (body) body.classList.add("drag-over");
+      board.querySelectorAll(".col").forEach(function(col){
+        var body = col.querySelector(".col-body");
+        var targetStage = col.getAttribute("data-col");
+        col.addEventListener("dragover", function(e){
+          e.preventDefault();
+          e.dataTransfer.dropEffect = "move";
+          if (body) body.classList.add("drag-over");
+        });
+        col.addEventListener("dragleave", function(e){
+          if (!col.contains(e.relatedTarget) && body) body.classList.remove("drag-over");
+        });
+        col.addEventListener("drop", function(e){
+          e.preventDefault();
+          if (body) body.classList.remove("drag-over");
+          var name = e.dataTransfer.getData("text/plain") || dragName;
+          if (name && targetStage) setStatus(name, targetStage);
+        });
       });
-      col.addEventListener("dragleave", function(e){
-        if (!col.contains(e.relatedTarget) && body) body.classList.remove("drag-over");
-      });
-      col.addEventListener("drop", function(e){
-        e.preventDefault();
-        if (body) body.classList.remove("drag-over");
-        var name = e.dataTransfer.getData("text/plain") || dragName;
-        if (name && targetStage) setStatus(name, targetStage);
-      });
-    });
+    }
   }
 
   function clearFilters(){
@@ -2172,7 +2380,8 @@
     closeMenu();
     if (!quiet) {
       var label = (STAGES.find(function(s){ return s.id === status; }) || {}).name || status;
-      toast("Movido para " + label, "Desfazer", function(){
+      var msg = groupBy === "stage" ? ("Movido para " + label) : ("Estágio: " + label);
+      toast(msg, "Desfazer", function(){
         moves[name] = prev;
         saveMoves();
         render();
@@ -2194,11 +2403,12 @@
     toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 5000);
   }
 
-  /* ---------- menu Mover ---------- */
+  /* ---------- menu Mover / Estágio ---------- */
   function openMenu(btn, name){
     var it = DB.items.find(function(x){ return repoId(x) === name; });
     var cur = it ? statusOf(it) : "chegou";
-    menu.innerHTML = '<div class="menu-title">Mover para coluna</div>' + STAGES.map(function(s){
+    var title = groupBy === "stage" ? "Mover para coluna" : "Estágio pessoal";
+    menu.innerHTML = '<div class="menu-title">' + title + '</div>' + STAGES.map(function(s){
       return '<button type="button" role="menuitem" data-set="' + s.id + '">' +
         '<span class="mdot" style="background:' + s.color + '"></span>' + esc(s.name) +
         (s.id === cur ? '<span class="cur">atual</span>' : '') +
@@ -2212,11 +2422,17 @@
     if (top + mh > window.innerHeight - 8) top = r.top - mh - 6;
     menu.style.left = left + "px";
     menu.style.top = Math.max(8, top) + "px";
-    menu.querySelectorAll("[data-set]").forEach(function(b){
+    var items = Array.prototype.slice.call(menu.querySelectorAll("[data-set]"));
+    items.forEach(function(b, idx){
       b.addEventListener("click", function(){ setStatus(name, b.getAttribute("data-set")); });
+      b.addEventListener("keydown", function(e){
+        if (e.key === "ArrowDown") { e.preventDefault(); items[(idx + 1) % items.length].focus(); }
+        else if (e.key === "ArrowUp") { e.preventDefault(); items[(idx - 1 + items.length) % items.length].focus(); }
+        else if (e.key === "Home") { e.preventDefault(); items[0].focus(); }
+        else if (e.key === "End") { e.preventDefault(); items[items.length - 1].focus(); }
+      });
     });
-    var first = menu.querySelector("button");
-    if (first) first.focus({ preventScroll: true });
+    if (items[0]) items[0].focus({ preventScroll: true });
   }
   function closeMenu(returnFocus){
     if (!menu.classList.contains("open")) return;
@@ -2297,6 +2513,7 @@
 
   function openCompare(){
     if (cmpSel.length < 2) { toast("Selecione pelo menos 2 repositórios"); return; }
+    cmpTriggerEl = document.activeElement;
     paintCompare();
     var modal = $("cmpModal");
     modal.classList.add("open");
@@ -2308,10 +2525,13 @@
 
   function closeCompare(){
     var modal = $("cmpModal");
-    if (!modal) return;
+    if (!modal || !modal.classList.contains("open")) return;
     modal.classList.remove("open");
     modal.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
+    if (cmpTriggerEl && document.body.contains(cmpTriggerEl)) {
+      cmpTriggerEl.focus({ preventScroll: true });
+    }
   }
 
   function listHTML(items, alt){
@@ -2376,7 +2596,7 @@
           (ghUrl ? '<a class="btn primary" href="' + esc(ghUrl) + '" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg> Abrir no GitHub <svg aria-hidden="true"><use href="#i-external"/></svg></a>' : '') +
           (it.data ? '<span class="d-date">Analisado em ' + esc(fmtDateFull(it.data)) + '</span>' : '') +
         '</div>' +
-        '<div class="section"><h3>Mover para</h3><div class="status-grid">' +
+        '<div class="section"><h3>Estágio pessoal</h3><div class="status-grid">' +
           STAGES.map(function(s){
             return '<button type="button" data-status="' + s.id + '" class="' + (s.id === st ? 'active' : '') + '" aria-pressed="' + (s.id === st) + '">' + esc(s.name) + '</button>';
           }).join("") +
@@ -2518,6 +2738,16 @@
     });
   });
 
+  document.querySelectorAll('[data-groupby]').forEach(function(b){
+    b.addEventListener("click", function(){
+      var next = b.getAttribute("data-groupby");
+      if (!VALID_GROUPBYS[next] || next === groupBy) return;
+      groupBy = next;
+      writePref(GSK, groupBy);
+      render();
+    });
+  });
+
   $("sort").addEventListener("change", function(e){
     var next = e.target.value;
     if (!VALID_SORTS[next]) return;
@@ -2536,6 +2766,10 @@
   if (qPeriod && { today:1, "7":1, "30":1, all:1 }[qPeriod]) period = qPeriod;
   var qDensity = params.get("density");
   if (qDensity && VALID_DENSITIES[qDensity]) density = qDensity;
+  var qGroupBy = params.get("groupby");
+  if (qGroupBy && VALID_GROUPBYS[qGroupBy]) groupBy = qGroupBy;
+  var qClassif = params.get("classif");
+  if (qClassif && (qClassif === "todas" || VALID_CLASSIFS[qClassif])) classif = qClassif;
 
   /* ---------- carga de dados (suporta RADAR_DATA_URL, HTTP local e fallback file://) ---------- */
   function acceptData(data){
