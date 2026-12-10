@@ -547,6 +547,38 @@
       ],
       "analise": "tasks/repos/MiniMax-AI/minimax-code/notes/2026-12-10-auditoria-completa.md",
       "aprendizado": "tasks/repos/MiniMax-AI/minimax-code/concepts/inventario-de-artefato-publico.md"
+    },
+    {
+      "full_name": "NousResearch/hermes-agent",
+      "url": "https://github.com/NousResearch/hermes-agent",
+      "data": "2026-12-10",
+      "o_que_faz": "Agente de IA pessoal para terminal e mensageria, com ferramentas, MCP, plugins, memória e gateway. Você instala numa máquina e conversa por terminal ou app; ele aciona o modelo e as ferramentas configuradas.",
+      "na_pratica": "Na sua VPS, você estuda a arquitetura num piloto isolado; não compartilhe credenciais nem o usuário de deploy com o agente.",
+      "nota": 41,
+      "veredito": "Estude arquitetura e controles; piloto somente isolado, não instale direto na VPS operacional.",
+      "estrelas": 269851,
+      "linguagem": "Python",
+      "licenca": "MIT*",
+      "atividade": "main 770108e (10/12/2026) · release v1.0.0 em 08/12; canary em 10/12",
+      "riscos": "Três advisories corrigidos; a própria política exige contenção real. MIT não concede reutilização do OAuth client da Nous.",
+      "casos_de_uso": [
+        "OpenMausBot: comparar contratos MCP, plugins e gateways sem substituir o runtime atual",
+        "VPS: estudar isolamento de ferramentas em VM/container descartável, sem dados StreamMax",
+        "Automação: adaptar testes de regressão para allowlists, env e consentimento de plugins"
+      ],
+      "aproveitar": [
+        "Deixar explícito que aprovação heurística não é fronteira de sandbox",
+        "Validar chaves de ambiente por allowlist e identidade canônica dos plugins",
+        "Cobrir vulnerabilidades corrigidas com testes de regressão por superfície"
+      ],
+      "tags": [
+        "agentes",
+        "mcp",
+        "gateway",
+        "seguranca"
+      ],
+      "analise": "tasks/repos/NousResearch/hermes-agent/notes/2026-12-10-analise-completa.md",
+      "aprendizado": "tasks/repos/NousResearch/hermes-agent/concepts/contencao-e-fronteiras-de-confianca.md"
     }
   ]
 }
