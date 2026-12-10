@@ -431,6 +431,33 @@
       ],
       "analise": "tasks/repos/meta/astryx/notes/2026-12-10-analise-completa.md",
       "aprendizado": "tasks/repos/meta/astryx/concepts/cli-contrato-para-pessoas-e-agentes.md"
+    },
+    {
+      "full_name": "HKUDS/CLI-Anything",
+      "url": "https://github.com/HKUDS/CLI-Anything",
+      "data": "2026-12-10",
+      "o_que_faz": "Método e plugin para criar CLIs agent-friendly para aplicações, mais um catálogo/gerenciador de instalação de harnesses.",
+      "na_pratica": "Você usa o checklist para projetar uma CLI de um software sem API adequada; antes de instalar algo pelo Hub, revisa o comando e testa em ambiente isolado.",
+      "nota": 32,
+      "veredito": "Estudar o método e testar harnesses isoladamente; não instalar do catálogo sem revisão.",
+      "estrelas": 72417,
+      "linguagem": "Python",
+      "licenca": "Apache-2.0 no repo; MIT no metadata do CLI-Hub",
+      "atividade": "main 34f5195 (22/09/2026); CLI-Hub 0.4.1 no PyPI; consulta 10/12/2026",
+      "riscos": "Installer executa comandos do registry com shell=True sem confirmação; #373 aberta e #388 draft; URL de catálogo reportada extinta (#576); telemetria opt-out; licença divergente.",
+      "casos_de_uso": [
+        "OpenMausBot: reaproveitar contrato de CLI, JSON, inspeção antes de mutação e E2E",
+        "POC de integração para mídia/FFmpeg com arquivos sintéticos e sandbox",
+        "Usar HARNESS como roteiro para integrações locais após conferir API/backend"
+      ],
+      "aproveitar": [
+        "CLI introspectável e saída JSON estável para agentes",
+        "Plano de testes antes da implementação e E2E verificando o artefato real",
+        "Separação entre domínio, backend e interface CLI; adicionar dry-run, confirmação e allowlist"
+      ],
+      "tags": ["agentes", "cli", "automação", "segurança"],
+      "analise": "tasks/repos/HKUDS/CLI-Anything/notes/2026-12-10-analise.md",
+      "aprendizado": "tasks/repos/HKUDS/CLI-Anything/concepts/cli-humano-agente-com-gates-de-seguranca.md"
     }
   ]
 }
