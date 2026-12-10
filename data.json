@@ -488,6 +488,33 @@
       ],
       "analise": "tasks/repos/backnotprop/plannotator/notes/2026-12-10-analise.md",
       "aprendizado": "tasks/repos/backnotprop/plannotator/concepts/feedback-humano-com-fronteira-de-aprovacao.md"
+    },
+    {
+      "full_name": "google-labs-code/stitch-skills",
+      "url": "https://github.com/google-labs-code/stitch-skills",
+      "data": "2026-12-10",
+      "o_que_faz": "Coleção de 16 skills em três plugins que orienta agentes a criar e transformar telas com Google Stitch. Precisa do Stitch MCP e de um agente compatível.",
+      "na_pratica": "Você instala as skills no agente e usa o Stitch para gerar telas, extrair um DESIGN.md ou converter designs em componentes React.",
+      "nota": 36,
+      "veredito": "Estude e pilote com revisão humana; não confie sem validar gravações e credenciais.",
+      "estrelas": 17693,
+      "linguagem": "JavaScript",
+      "licenca": "Apache-2.0",
+      "atividade": "main em 953d8f8 · atualizado em 10/12/2026",
+      "riscos": "Uma skill instrui extrair API key de configurações locais; edição remota pode aparentar sucesso sem persistir.",
+      "casos_de_uso": [
+        "Design Studio: gerar variantes de telas e converter designs em componentes React",
+        "StreamMax: prototipar telas de login/catálogo e conferir a gravação no Stitch",
+        "Criar walkthrough Remotion de telas aprovadas para revisão interna"
+      ],
+      "aproveitar": [
+        "Separar workflows de agente em skills pequenas com dependências explícitas",
+        "Reler o estado remoto depois de qualquer escrita",
+        "Manter segredos no mecanismo seguro do MCP, sem extraí-los de arquivos locais"
+      ],
+      "tags": ["design", "stitch", "skills", "mcp"],
+      "analise": "tasks/repos/google-labs-code/stitch-skills/notes/2026-12-10-analise.md",
+      "aprendizado": "tasks/repos/google-labs-code/stitch-skills/concepts/verificar-persistencia-e-segredos.md"
     }
   ]
 }
