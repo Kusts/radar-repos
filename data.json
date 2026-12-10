@@ -517,7 +517,12 @@
         "Reler o estado remoto depois de qualquer escrita",
         "Manter segredos no mecanismo seguro do MCP, sem extraí-los de arquivos locais"
       ],
-      "tags": ["design", "stitch", "skills", "mcp"],
+      "tags": [
+        "design",
+        "stitch",
+        "skills",
+        "mcp"
+      ],
       "analise": "tasks/repos/google-labs-code/stitch-skills/notes/2026-12-10-analise.md",
       "aprendizado": "tasks/repos/google-labs-code/stitch-skills/concepts/verificar-persistencia-e-segredos.md"
     },
@@ -550,6 +555,89 @@
       ],
       "analise": "tasks/repos/elementalsouls/Claude-BugHunter/notes/2026-12-10-analise.md",
       "aprendizado": "tasks/repos/elementalsouls/Claude-BugHunter/concepts/escopo-e-evidencia-fora-do-prompt.md"
+    },
+    {
+      "full_name": "ArnasDon/wacrm",
+      "url": "https://github.com/ArnasDon/wacrm",
+      "data": "2026-12-10",
+      "o_que_faz": "Template MIT de CRM self-host para WhatsApp Business Cloud API: reúne conversas, contatos, pipeline e automações no Supabase da equipe.",
+      "na_pratica": "Você conecta o número oficial da Meta e sua equipe passa a distribuir conversas, acompanhar oportunidades e automatizar respostas no CRM hospedado por vocês.",
+      "nota": 36,
+      "veredito": "Acompanhar; extrair padrões de webhook e API, não adotar antes de revisar os advisories e testar isolamento.",
+      "estrelas": 4279,
+      "linguagem": "TypeScript",
+      "licenca": "MIT",
+      "atividade": "main em 006750d (10/12/2026); 1.002 commits reportados; nenhuma release GitHub; package 0.8.0 vs changelog 0.8.1.",
+      "riscos": "17 advisories públicos, inclusive Critical/High; patches não retestados; exige Supabase, credenciais Meta, HTTPS e migrações operadas pelo usuário.",
+      "casos_de_uso": [
+        "Estudar validação HMAC de webhooks com rejeição fechada.",
+        "Extrair padrões de API com escopos e chaves revogáveis.",
+        "Referência futura para um fluxo CRM WhatsApp, apenas com piloto isolado."
+      ],
+      "aproveitar": [
+        "Webhook HMAC sobre corpo bruto e fail-closed em src/lib/whatsapp/webhook-signature.ts.",
+        "MCP read-only por padrão, com escrita opt-in.",
+        "Chaves REST com escopos e revogação."
+      ],
+      "tags": [
+        "whatsapp",
+        "crm",
+        "self-hosted",
+        "supabase",
+        "segurança"
+      ],
+      "analise": "tasks/repos/ArnasDon/wacrm/notes/2026-12-10-analise.md",
+      "aprendizado": "tasks/repos/ArnasDon/wacrm/concepts/webhook-hmac-e-mcp-read-only.md",
+      "classificacao": "acompanhar",
+      "qualidade": 6,
+      "relevancia": 5,
+      "confianca": 7,
+      "como_funciona": "App Next.js usa Supabase para dados e autenticação e integra a Cloud API oficial via webhooks. A assinatura HMAC é validada com META_APP_SECRET e falha fechado; tokens são cifrados com AES-256-GCM. Requer configuração Meta, URL HTTPS e aplicação de migrações.",
+      "funcionalidades": [
+        "Inbox WhatsApp compartilhada, atribuição e notas.",
+        "Contatos, tags, importação CSV e pipeline Kanban.",
+        "Broadcasts, automações e editor visual de flows.",
+        "Assistente IA e auto-reply com chave própria.",
+        "API REST, MCP de leitura por padrão, dashboard e contas de equipe."
+      ],
+      "diferenciais": [
+        "MIT e self-host no Supabase do operador, sem taxa por assento do projeto.",
+        "CRM, automação, IA, REST e MCP reunidos num app.",
+        "Usa WhatsApp Business Cloud API oficial; autonomia exige operar infraestrutura."
+      ],
+      "aplicacoes": [
+        "Estudar validação de webhooks para integrações internas.",
+        "Reaproveitar contrato MCP read-only com escrita opt-in.",
+        "Referência de CRM WhatsApp se surgir necessidade; não substitui sistemas atuais sem piloto."
+      ],
+      "limitacoes": "17 advisories GitHub reportados, incluindo achados Critical/High; patches não retestados. Exige manutenção de Supabase, Meta e migrações, e adoção em produção não foi confirmada.",
+      "fontes": [
+        {
+          "titulo": "Repositório e commit analisado 006750d",
+          "url": "https://github.com/ArnasDon/wacrm/tree/006750d646c09a47f2f99e9b85c367185c35a773",
+          "data": "2026-12-10"
+        },
+        {
+          "titulo": "Advisories de segurança",
+          "url": "https://github.com/ArnasDon/wacrm/security/advisories",
+          "data": "2026-12-10"
+        },
+        {
+          "titulo": "Issue #783 — auto-reply em rajadas",
+          "url": "https://github.com/ArnasDon/wacrm/issues/783",
+          "data": "2026-12-10"
+        },
+        {
+          "titulo": "Meta WhatsApp Cloud API",
+          "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/about-the-platform",
+          "data": "2026-12-10"
+        },
+        {
+          "titulo": "Chatwoot WhatsApp docs",
+          "url": "https://www.chatwoot.com/hc/user-guide/articles/1677832735-how-to-setup-a-whats_app-channel",
+          "data": "2026-12-10"
+        }
+      ]
     }
   ]
 }
