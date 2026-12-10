@@ -757,6 +757,160 @@
           "data": "10/12/2026"
         }
       ]
+    },
+    {
+      "full_name": "microsoft/FreeHand",
+      "url": "https://github.com/microsoft/FreeHand",
+      "data": "2026-12-10",
+      "o_que_faz": "Harness Python de agente de programação que oferece bash e deixa estratégia e contexto ao modelo; inclui CLI e interfaces web/desktop. Alpha, sem sandbox nem confirmação de comandos.",
+      "na_pratica": "Você roda em uma VM descartável e pede uma tarefa de código; não use com credenciais ou arquivos operacionais.",
+      "nota": 39,
+      "veredito": "Extrair padrões de medição/contexto; não instalar na operação sem isolamento forte.",
+      "estrelas": 9682,
+      "linguagem": "Python",
+      "licenca": "MIT",
+      "atividade": "Commit analisado 1abb49f5; push em 10/12/2026; releases v0.1.0–v0.1.4 prerelease.",
+      "riscos": "Sem sandbox/approval; comandos herdam acesso a arquivos, rede e credenciais.",
+      "casos_de_uso": [
+        "Estudar medição de contexto/custo para agentes OpenMausBot",
+        "Prototipar somente em VM sem credenciais",
+        "Comparar harnesses em benchmark isolado"
+      ],
+      "aproveitar": [
+        "Runtime separado da UI",
+        "Trilha de chamadas separada da transcrição editável",
+        "Meter de contexto, custo e tempo"
+      ],
+      "tags": [
+        "agentes",
+        "harness",
+        "seguranca",
+        "python"
+      ],
+      "classificacao": "extrair",
+      "qualidade": 8,
+      "relevancia": 6,
+      "confianca": 7,
+      "como_funciona": "O runtime em src/freehand/runtime/agent.py roda o loop ReAct e mantém estado da sessão; uma ferramenta bash expõe execução ao modelo. CLI, web, ACP/MCP e desktop compartilham o runtime e sessões. docs/security.md informa que comandos executam como o usuário, sem sandbox ou prompt de aprovação.",
+      "funcionalidades": [
+        "CLI interativo, headless e retomada de sessão",
+        "Interfaces web local e desktop beta",
+        "Provedores, autenticação e meter de custo/contexto",
+        "ACP e integração MCP",
+        "Snapshots/undo limitados e hook pre_bash"
+      ],
+      "diferenciais": [
+        "Shell único e prompt curto, com decisões delegadas ao modelo",
+        "Contexto editável pelo agente e medição de custo/tempo",
+        "Runtime stdlib para uso em container; aplicação completa tem mais dependências"
+      ],
+      "aplicacoes": [
+        "Estudar medição para agentes locais",
+        "Benchmark isolado de desenho de harness",
+        "Spike em VM sem credenciais, nunca na VPS operacional"
+      ],
+      "limitacoes": "Alpha e prereleases; sem sandbox/confirm; benchmarks do mantenedor não reproduzidos; CVEs, adoção independente, comparáveis e discussão comunitária não verificados; testes não executados.",
+      "fontes": [
+        {
+          "titulo": "Repositório e metadados API (10/12/2026)",
+          "url": "https://api.github.com/repos/microsoft/FreeHand",
+          "data": "10/12/2026"
+        },
+        {
+          "titulo": "Modelo de segurança",
+          "url": "https://github.com/microsoft/FreeHand/blob/1abb49f5f7d4bf69e62a0f84397bcd0434687c2e/docs/security.md",
+          "data": "10/12/2026"
+        },
+        {
+          "titulo": "CI",
+          "url": "https://github.com/microsoft/FreeHand/blob/1abb49f5f7d4bf69e62a0f84397bcd0434687c2e/.github/workflows/ci.yml",
+          "data": "10/12/2026"
+        },
+        {
+          "titulo": "Camada externa: API/issues/releases; lacunas comunitárias e de adoção",
+          "url": "https://github.com/microsoft/FreeHand/releases",
+          "data": "10/12/2026"
+        }
+      ],
+      "analise": "tasks/repos/microsoft/FreeHand/notes/2026-12-10-analise.md",
+      "aprendizado": "tasks/repos/microsoft/FreeHand/concepts/sessao-de-agente-com-shell-minimo-e-risco-de-permissao.md"
+    },
+    {
+      "full_name": "google/elephant-goldfish-model",
+      "url": "https://github.com/google/elephant-goldfish-model",
+      "data": "2026-12-10",
+      "o_que_faz": "Plugin de skills para planejar e revisar especificações de software com agentes; mantém brief, design e relatórios como arquivos revisáveis. Não é produto oficialmente suportado pelo Google.",
+      "na_pratica": "Você prepara uma spec de webhook, roda revisão em contexto fresco e decide quais achados abordar antes de autorizar implementação.",
+      "nota": 40,
+      "veredito": "Testar em projeto não produtivo; validar subagentes isolados e capacidades do host.",
+      "estrelas": 26547,
+      "linguagem": "Python",
+      "licenca": "Apache-2.0",
+      "atividade": "Commit analisado 449cda0; push 10/12/2026; release v0.2.0 em 04/12.",
+      "riscos": "Revisão depende de fresh-context suportado pelo host; issue aberta sobre pip sem hash em workflows.",
+      "casos_de_uso": [
+        "Redigir RFC/spec de recurso do OpenMausBot",
+        "Revisar plano de migração/configuração de VPS",
+        "Revisar contratos de skills e automações"
+      ],
+      "aproveitar": [
+        "Fluxo brief → spec versionada → revisão independente → decisão humana",
+        "Relatórios de revisão como artefatos versionáveis",
+        "Matriz explícita de suporte e limites por host"
+      ],
+      "tags": [
+        "agentes",
+        "spec",
+        "skills",
+        "review"
+      ],
+      "classificacao": "testar",
+      "qualidade": 8,
+      "relevancia": 8,
+      "confianca": 7,
+      "como_funciona": "Skills em skills/ conduzem brainstorm, drafting, revisão e resolução; personas em agents/ recebem documento e fontes em contexto novo. Rubricas e contratos ficam em resources/; relatórios são escritos como arquivos. Isolamento e spawn de reviewers dependem do coding agent host.",
+      "funcionalidades": [
+        "Brainstorm multi-lente e brief",
+        "Draft de design seção a seção",
+        "Review em múltiplas fases e review loop",
+        "Resolução de achados, bootstrap documental e relatório de drift",
+        "Plugins e skills para hosts diversos; testes unitários e probes opt-in"
+      ],
+      "diferenciais": [
+        "Divide agente autor com contexto e revisores sem conversa prévia",
+        "Entrega artefatos revisáveis no repositório, não só chat",
+        "Expõe diferenças e limites de suporte entre hosts"
+      ],
+      "aplicacoes": [
+        "Especificar recursos do OpenMausBot antes da implementação",
+        "Revisar planos técnicos de automação/VPS",
+        "Criar documentos de skills com revisão crítica"
+      ],
+      "limitacoes": "Fresh-context exige suporte real do host e não substitui revisão/testes; issue #665 aponta seis passos pip sem hash em CI, PR #666 ainda aberto na consulta; adoção, CVEs e canais comunitários não verificados; testes não executados.",
+      "fontes": [
+        {
+          "titulo": "Repositório e metadados API (10/12/2026)",
+          "url": "https://api.github.com/repos/google/elephant-goldfish-model",
+          "data": "10/12/2026"
+        },
+        {
+          "titulo": "Arquitetura",
+          "url": "https://github.com/google/elephant-goldfish-model/blob/449cda076143fca87b6696bab59ca2c65d9f309a/docs/designs/architecture.md",
+          "data": "10/12/2026"
+        },
+        {
+          "titulo": "Issue Scorecard #665",
+          "url": "https://github.com/google/elephant-goldfish-model/issues/665",
+          "data": "10/12/2026"
+        },
+        {
+          "titulo": "PR #666 — correção proposta, aberta na data",
+          "url": "https://github.com/google/elephant-goldfish-model/pull/666",
+          "data": "10/12/2026"
+        }
+      ],
+      "analise": "tasks/repos/google/elephant-goldfish-model/notes/2026-12-10-analise.md",
+      "aprendizado": "tasks/repos/google/elephant-goldfish-model/concepts/spec-com-reviewer-em-contexto-fresco.md"
     }
   ]
 }
