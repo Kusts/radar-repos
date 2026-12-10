@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09",
+  "updated_at": "2026-12-10",
   "items": [
     {
       "full_name": "affaan-m/ECC",
@@ -400,6 +400,93 @@
         "agentes"
       ],
       "analise": "tasks/repos/ethanplusai/sellbird/notes/2026-12-09-analise.md"
+    },
+    {
+      "full_name": "hindsightai/hindsight",
+      "url": "https://github.com/hindsightai/hindsight",
+      "data": "2026-12-10",
+      "o_que_faz": "Sistema de memória de longo prazo para agentes: retém fatos e experiências, recupera lembranças relevantes e reflete sobre elas. Oferece SDK, API e MCP.",
+      "na_pratica": "Você conecta um agente de teste ao MCP e compara respostas com e sem memória usando perguntas e dados sintéticos.",
+      "nota": 36,
+      "veredito": "Estudar e testar isoladamente como backend opcional; não substituir a memória atual sem comparar segurança, custo e qualidade.",
+      "estrelas": 68931,
+      "linguagem": "Python",
+      "licenca": "MIT",
+      "atividade": "main em af6cd6d · release v1.3.1 em 02/12/2026",
+      "riscos": "Extração/reflexão pode gerar custo e latência; isolamento, retenção e segurança não foram auditados nesta análise reduzida.",
+      "casos_de_uso": [
+        "POC de memória não sensível para agente de desenvolvimento",
+        "Comparar recall com ai-memory em perguntas sintéticas"
+      ],
+      "aproveitar": [
+        "Separar retain, recall e reflect em operações testáveis",
+        "Isolar memória por banco/contexto"
+      ],
+      "tags": [
+        "agentes",
+        "memoria",
+        "mcp"
+      ],
+      "analise": "tasks/repos/hindsightai/hindsight/notes/2026-12-10-analise.md",
+      "aprendizado": "tasks/repos/hindsightai/hindsight/concepts/operacoes-separadas-de-memoria.md"
+    },
+    {
+      "full_name": "langbot-app/LangBot",
+      "url": "https://github.com/langbot-app/LangBot",
+      "data": "2026-12-10",
+      "o_que_faz": "Plataforma para bots em mensageiros, conectando modelos, agentes, plugins e ferramentas MCP. Separa produto principal, SDK de plugins e runtimes.",
+      "na_pratica": "Você estuda o contrato Core/SDK e testa um bot em staging; mantenha MCP e runtime de plugins isolados até conferir os avisos de segurança.",
+      "nota": 36,
+      "veredito": "Estudar arquitetura e skills; não adotar nem expor MCP antes de confirmar versões corrigidas dos advisories.",
+      "estrelas": 21019,
+      "linguagem": "Python",
+      "licenca": "Apache-2.0",
+      "atividade": "master em 1ef262b · release v4.12.1 em 08/12/2026",
+      "riscos": "Advisories reportados incluem execução via MCP STDIO, debug WebSocket e XSS; ranges corrigidos ainda precisam confirmação.",
+      "casos_de_uso": [
+        "Referência Core/SDK/runtime para plugins",
+        "POC de bot IM isolado após mitigações"
+      ],
+      "aproveitar": [
+        "Contrato explícito entre Core e SDK",
+        "Manter documentação de API e skills MCP sincronizadas"
+      ],
+      "tags": [
+        "agentes",
+        "mcp",
+        "plugins"
+      ],
+      "analise": "tasks/repos/langbot-app/LangBot/notes/2026-12-10-analise.md",
+      "aprendizado": "tasks/repos/langbot-app/LangBot/concepts/fronteira-core-sdk-runtime.md"
+    },
+    {
+      "full_name": "bytedance/deer-flow",
+      "url": "https://github.com/bytedance/deer-flow",
+      "data": "2026-12-10",
+      "o_que_faz": "Harness open source para agentes que coordena agente líder e subagentes, memória, skills e execução em sandbox, sobre LangGraph.",
+      "na_pratica": "Você roda uma POC local com pesquisa pública e inspeciona o fluxo de subagentes; não conecte dados sensíveis antes de auditar o sandbox.",
+      "nota": 36,
+      "veredito": "Passou no filtro; estudar arquitetura e testar localmente, sem adoção em produção por enquanto.",
+      "estrelas": 86334,
+      "linguagem": "Python",
+      "licenca": "MIT",
+      "atividade": "main em 8a9cb50 · release v2.2.0 em 04/11/2026",
+      "riscos": "Harness amplo com gateway, ferramentas e sandbox; isolamento e configuração de produção não foram auditados.",
+      "casos_de_uso": [
+        "Referência de subagentes com estado e streaming",
+        "POC local de pesquisa multi-etapas com dados públicos"
+      ],
+      "aproveitar": [
+        "Middleware explícito ao redor da execução",
+        "Namespace de eventos de subagentes"
+      ],
+      "tags": [
+        "agentes",
+        "orquestracao",
+        "sandbox"
+      ],
+      "analise": "tasks/repos/bytedance/deer-flow/notes/2026-12-10-analise.md",
+      "aprendizado": "tasks/repos/bytedance/deer-flow/concepts/middleware-e-isolamento-de-subagentes.md"
     }
   ]
 }
