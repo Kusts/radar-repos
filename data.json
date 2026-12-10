@@ -455,7 +455,12 @@
         "Plano de testes antes da implementação e E2E verificando o artefato real",
         "Separação entre domínio, backend e interface CLI; adicionar dry-run, confirmação e allowlist"
       ],
-      "tags": ["agentes", "cli", "automação", "segurança"],
+      "tags": [
+        "agentes",
+        "cli",
+        "automação",
+        "segurança"
+      ],
       "analise": "tasks/repos/HKUDS/CLI-Anything/notes/2026-12-10-analise.md",
       "aprendizado": "tasks/repos/HKUDS/CLI-Anything/concepts/cli-humano-agente-com-gates-de-seguranca.md"
     },
@@ -515,6 +520,36 @@
       "tags": ["design", "stitch", "skills", "mcp"],
       "analise": "tasks/repos/google-labs-code/stitch-skills/notes/2026-12-10-analise.md",
       "aprendizado": "tasks/repos/google-labs-code/stitch-skills/concepts/verificar-persistencia-e-segredos.md"
+    },
+    {
+      "full_name": "elementalsouls/Claude-BugHunter",
+      "url": "https://github.com/elementalsouls/Claude-BugHunter",
+      "data": "2026-12-10",
+      "o_que_faz": "Pacote de skills e ferramentas que orienta agentes a organizar reconhecimento, triagem e validação de vulnerabilidades em testes de segurança autorizados.",
+      "na_pratica": "Você instala as skills no agente e usa comandos para estruturar uma avaliação de um sistema autorizado; por envolver probes e execução de comandos, use apenas em ambiente isolado e revise cada ação.",
+      "nota": 34,
+      "veredito": "Estudar e usar só em laboratório isolado; não instalar com permissões amplas antes de resolver os advisories.",
+      "estrelas": 37270,
+      "linguagem": "Python",
+      "licenca": "MIT (código) / CC BY 4.0 (conteúdo)",
+      "atividade": "main em d4a12c9 · push em 10/12/2026",
+      "riscos": "Cinco advisories publicados; um High relata shell injection em probes e execução com permissões amplas. Patches runtime não foram verificados.",
+      "casos_de_uso": [
+        "Estudar separação entre escopo, evidência e relatório no OpenMausBot",
+        "Usar como catálogo em laboratório próprio/CTF isolado"
+      ],
+      "aproveitar": [
+        "Escopo verificável fora do prompt",
+        "Exigir evidência antes de promover observação a finding"
+      ],
+      "tags": [
+        "segurança",
+        "agentes",
+        "bug-bounty",
+        "red-team"
+      ],
+      "analise": "tasks/repos/elementalsouls/Claude-BugHunter/notes/2026-12-10-analise.md",
+      "aprendizado": "tasks/repos/elementalsouls/Claude-BugHunter/concepts/escopo-e-evidencia-fora-do-prompt.md"
     }
   ]
 }
