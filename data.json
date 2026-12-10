@@ -436,7 +436,7 @@
       "full_name": "HKUDS/CLI-Anything",
       "url": "https://github.com/HKUDS/CLI-Anything",
       "data": "2026-12-10",
-      "o_que_faz": "Método e plugin para criar CLIs agent-friendly para aplicações, mais um catálogo/gerenciador de instalação de harnesses.",
+      "o_que_faz": "O plugin orienta agentes a criar CLIs para aplicações que não têm uma interface adequada. O CLI-Hub cataloga e instala esses harnesses.",
       "na_pratica": "Você usa o checklist para projetar uma CLI de um software sem API adequada; antes de instalar algo pelo Hub, revisa o comando e testa em ambiente isolado.",
       "nota": 32,
       "veredito": "Estudar o método e testar harnesses isoladamente; não instalar do catálogo sem revisão.",
@@ -444,7 +444,7 @@
       "linguagem": "Python",
       "licenca": "Apache-2.0 no repo; MIT no metadata do CLI-Hub",
       "atividade": "main 34f5195 (22/09/2026); CLI-Hub 0.4.1 no PyPI; consulta 10/12/2026",
-      "riscos": "Installer executa comandos do registry com shell=True sem confirmação; #373 aberta e #388 draft; URL de catálogo reportada extinta (#576); telemetria opt-out; licença divergente.",
+      "riscos": "CLI-Hub executa comandos do catálogo com shell=True sem confirmação; correção #388 não mesclada; licença Apache/MIT divergente.",
       "casos_de_uso": [
         "OpenMausBot: reaproveitar contrato de CLI, JSON, inspeção antes de mutação e E2E",
         "POC de integração para mídia/FFmpeg com arquivos sintéticos e sandbox",
