@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10",
+  "updated_at": "2026-12-11",
   "items": [
     {
       "full_name": "affaan-m/ECC",
@@ -766,10 +766,10 @@
       "na_pratica": "Você roda em uma VM descartável e pede uma tarefa de código; não use com credenciais ou arquivos operacionais.",
       "nota": 39,
       "veredito": "Extrair padrões de medição/contexto; não instalar na operação sem isolamento forte.",
-      "estrelas": 9682,
+      "estrelas": 10151,
       "linguagem": "Python",
       "licenca": "MIT",
-      "atividade": "Commit analisado 1abb49f5; push em 10/12/2026; releases v0.1.0–v0.1.4 prerelease.",
+      "atividade": "HEAD em 67a9683 (11/12); análise de código ancorada em 1abb49f5 (10/12); releases prerelease até v0.1.5.",
       "riscos": "Sem sandbox/approval; comandos herdam acesso a arquivos, rede e credenciais.",
       "casos_de_uso": [
         "Estudar medição de contexto/custo para agentes OpenMausBot",
@@ -809,7 +809,7 @@
         "Benchmark isolado de desenho de harness",
         "Spike em VM sem credenciais, nunca na VPS operacional"
       ],
-      "limitacoes": "Alpha e prereleases; sem sandbox/confirm; benchmarks do mantenedor não reproduzidos; CVEs, adoção independente, comparáveis e discussão comunitária não verificados; testes não executados.",
+      "limitacoes": "Código evoluiu após o commit analisado; execução de shell sem sandbox/confirm; métricas independentes e CVEs não confirmados.",
       "fontes": [
         {
           "titulo": "Repositório e metadados API (10/12/2026)",
@@ -830,6 +830,36 @@
           "titulo": "Camada externa: API/issues/releases; lacunas comunitárias e de adoção",
           "url": "https://github.com/microsoft/FreeHand/releases",
           "data": "10/12/2026"
+        },
+        {
+          "titulo": "Pesquisa externa do Pesquisador (11/12/2026)",
+          "url": "https://github.com/microsoft/FreeHand",
+          "data": "11/12/2026"
+        },
+        {
+          "titulo": "Paper dos autores (alegações não reproduzidas)",
+          "url": "https://arxiv.org/abs/2612.02442",
+          "data": "11/12/2026"
+        },
+        {
+          "titulo": "Demonstração tutorial no YouTube",
+          "url": "https://www.youtube.com/watch?v=kKMVcrUTQl8",
+          "data": "11/12/2026"
+        },
+        {
+          "titulo": "Comparável OpenHands",
+          "url": "https://github.com/All-Hands-AI/OpenHands",
+          "data": "11/12/2026"
+        },
+        {
+          "titulo": "Comparável SWE-agent",
+          "url": "https://github.com/SWE-agent/SWE-agent",
+          "data": "11/12/2026"
+        },
+        {
+          "titulo": "Comparável Aider",
+          "url": "https://github.com/Aider-AI/aider",
+          "data": "11/12/2026"
         }
       ],
       "analise": "tasks/repos/microsoft/FreeHand/notes/2026-12-10-analise.md",
@@ -843,10 +873,10 @@
       "na_pratica": "Você prepara uma spec de webhook, roda revisão em contexto fresco e decide quais achados abordar antes de autorizar implementação.",
       "nota": 40,
       "veredito": "Testar em projeto não produtivo; validar subagentes isolados e capacidades do host.",
-      "estrelas": 26547,
+      "estrelas": 26692,
       "linguagem": "Python",
       "licenca": "Apache-2.0",
-      "atividade": "Commit analisado 449cda0; push 10/12/2026; release v0.2.0 em 04/12.",
+      "atividade": "HEAD em 239a763 (11/12); análise de código ancorada em 449cda07 (10/12); release v0.2.0 registrada em 04/12.",
       "riscos": "Revisão depende de fresh-context suportado pelo host; issue aberta sobre pip sem hash em workflows.",
       "casos_de_uso": [
         "Redigir RFC/spec de recurso do OpenMausBot",
@@ -886,7 +916,7 @@
         "Revisar planos técnicos de automação/VPS",
         "Criar documentos de skills com revisão crítica"
       ],
-      "limitacoes": "Fresh-context exige suporte real do host e não substitui revisão/testes; issue #665 aponta seis passos pip sem hash em CI, PR #666 ainda aberto na consulta; adoção, CVEs e canais comunitários não verificados; testes não executados.",
+      "limitacoes": "Mudanças posteriores ao commit analisado; fresh-context depende do host; issue de dependências sem hash ainda aberta; adoção e CVEs não confirmados.",
       "fontes": [
         {
           "titulo": "Repositório e metadados API (10/12/2026)",
@@ -907,6 +937,41 @@
           "titulo": "PR #666 — correção proposta, aberta na data",
           "url": "https://github.com/google/elephant-goldfish-model/pull/666",
           "data": "10/12/2026"
+        },
+        {
+          "titulo": "Pesquisa externa do Pesquisador (11/12/2026)",
+          "url": "https://github.com/google/elephant-goldfish-model",
+          "data": "11/12/2026"
+        },
+        {
+          "titulo": "Google Open Source Blog",
+          "url": "https://opensource.googleblog.com/2026/10/introducing-elephant-goldfish-model-plugin.html",
+          "data": "11/12/2026"
+        },
+        {
+          "titulo": "Discussão Hacker News",
+          "url": "https://news.ycombinator.com/item?id=50333868",
+          "data": "11/12/2026"
+        },
+        {
+          "titulo": "Relato comunitário Reddit",
+          "url": "https://www.reddit.com/r/google_antigravity/comments/1xkbaj0/elephantgoldfish_with_antigravity_20_for/",
+          "data": "11/12/2026"
+        },
+        {
+          "titulo": "Comparável GitHub Spec Kit",
+          "url": "https://github.com/github/spec-kit",
+          "data": "11/12/2026"
+        },
+        {
+          "titulo": "Comparável BMAD-METHOD",
+          "url": "https://github.com/bmad-code-org/BMAD-METHOD",
+          "data": "11/12/2026"
+        },
+        {
+          "titulo": "Comparável Plannotator",
+          "url": "https://github.com/backnotprop/plannotator",
+          "data": "11/12/2026"
         }
       ],
       "analise": "tasks/repos/google/elephant-goldfish-model/notes/2026-12-10-analise.md",
