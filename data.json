@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11",
+  "updated_at": "2026-12-12",
   "items": [
     {
       "full_name": "affaan-m/ECC",
@@ -976,6 +976,105 @@
       ],
       "analise": "tasks/repos/google/elephant-goldfish-model/notes/2026-12-10-analise.md",
       "aprendizado": "tasks/repos/google/elephant-goldfish-model/concepts/spec-com-reviewer-em-contexto-fresco.md"
+    },
+    {
+      "full_name": "cloudflare/security-audit-skill",
+      "url": "https://github.com/cloudflare/security-audit-skill",
+      "data": "2026-12-12",
+      "o_que_faz": "Skill MIT para agentes de programação revisarem segurança de repositórios e alterações, com relatórios estruturados. A auditoria é uma fonte de hipóteses que precisam de confirmação, não prova automática.",
+      "na_pratica": "Você instala a skill num harness compatível e pede revisão de um repositório ou diff; os achados exigem validação humana e isolamento do ambiente.",
+      "nota": 39,
+      "veredito": "Extrair contratos de evidência, baseline e verificação; não adotar auditoria automática sem sandbox real.",
+      "estrelas": 85771,
+      "linguagem": "JavaScript",
+      "licenca": "MIT",
+      "atividade": "main b76cf16 (09/12/2026); sem releases publicados; push mais recente observado em 09/12/2026",
+      "riscos": "A segurança depende do sandbox e permissões do harness; estimativas de custo e cobertura são do autor, e não houve execução de testes nesta análise.",
+      "casos_de_uso": [
+        "Comparar o contrato de achados com as skills internas de segurança e revisão de PR.",
+        "Prototipar revisão incremental de diff em repositório de teste, sem bloqueio automático de merge."
+      ],
+      "aproveitar": [
+        "Exigir caminho de ataque, fronteira de confiança, impacto e resultado observável por achado.",
+        "Relacionar revisão incremental a baseline e checagem independente de achados."
+      ],
+      "tags": [
+        "seguranca",
+        "agentes",
+        "devtools"
+      ],
+      "classificacao": "extrair",
+      "qualidade": 8,
+      "relevancia": 8,
+      "confianca": 7,
+      "como_funciona": "Divide o trabalho em guidance, revisão de diff, auditoria por unidades e auditoria avançada. Scripts organizam unidades e agregam achados; verificadores independentes checam os resultados. Depende dos subagentes e dos controles de isolamento do harness que o hospeda.",
+      "funcionalidades": [
+        "Auditoria por unidades com segunda checagem de achados.",
+        "Revisão incremental de diffs contra baseline, inclusive em CI.",
+        "Threat model e modo de orientação sem artefatos.",
+        "Passes opcionais para dependências, ciclo de vida, pontos de entrada, variantes e histórico.",
+        "Relatórios estruturados, incluindo JSON e SARIF conforme o fluxo."
+      ],
+      "diferenciais": [
+        "Contrato exige evidência de fronteira e impacto, em vez de classificar ausência de prática como falha.",
+        "Baseline conecta auditoria de código existente a revisão incremental.",
+        "Documenta limites de execução e custos; a operação completa pode ser longa e consumir muitos agentes."
+      ],
+      "aplicacoes": [
+        "Avaliar o contrato de achados nas skills internas de segurança.",
+        "Experimentar uma checagem de diff em PR de repositório não operacional.",
+        "Usar ledger e validação independente para deixar auditorias de agentes mais rastreáveis."
+      ],
+      "limitacoes": "Sem releases; implementação recente e complexa; depende de sandbox técnico do harness; nenhuma execução ou teste foi feito nesta análise; dependentes, downloads, uso empresarial independente, Dependabot, OSV/NVD, Reddit e X não verificados.",
+      "fontes": [
+        {
+          "titulo": "Repositório e README",
+          "url": "https://github.com/cloudflare/security-audit-skill",
+          "data": "12/12/2026"
+        },
+        {
+          "titulo": "Skill principal no commit analisado",
+          "url": "https://github.com/cloudflare/security-audit-skill/blob/b76cf16b6b6b9d386f37ca15dbc8b4d292c9a7f6/skills/security-audit/SKILL.md",
+          "data": "12/12/2026"
+        },
+        {
+          "titulo": "Histórico de commits",
+          "url": "https://github.com/cloudflare/security-audit-skill/commits/main/",
+          "data": "12/12/2026"
+        },
+        {
+          "titulo": "Artigo oficial Cloudflare sobre harness",
+          "url": "https://blog.cloudflare.com/build-your-own-vulnerability-harness/",
+          "data": "12/12/2026"
+        },
+        {
+          "titulo": "Advisories GitHub do repositório",
+          "url": "https://github.com/cloudflare/security-audit-skill/security/advisories",
+          "data": "12/12/2026"
+        },
+        {
+          "titulo": "Comparável Trail of Bits Skills",
+          "url": "https://github.com/trailofbits/skills",
+          "data": "12/12/2026"
+        },
+        {
+          "titulo": "Comparável Semgrep",
+          "url": "https://github.com/semgrep/semgrep",
+          "data": "12/12/2026"
+        },
+        {
+          "titulo": "CodeQL",
+          "url": "https://codeql.github.com/",
+          "data": "12/12/2026"
+        },
+        {
+          "titulo": "Hacker News busca exata (segundo Pesquisador)",
+          "url": "https://hn.algolia.com/?q=%22security-audit-skill%22&dateRange=all&type=story",
+          "data": "12/12/2026"
+        }
+      ],
+      "analise": "tasks/repos/cloudflare/security-audit-skill/notes/2026-12-12-analise.md",
+      "aprendizado": "tasks/repos/cloudflare/security-audit-skill/concepts/contrato-de-achado-e-baseline-incremental.md"
     }
   ]
 }
