@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12",
+  "updated_at": "2026-12-13",
   "items": [
     {
       "full_name": "affaan-m/ECC",
@@ -1075,6 +1075,175 @@
       ],
       "analise": "tasks/repos/cloudflare/security-audit-skill/notes/2026-12-12-analise.md",
       "aprendizado": "tasks/repos/cloudflare/security-audit-skill/concepts/contrato-de-achado-e-baseline-incremental.md"
+    },
+    {
+      "full_name": "GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK",
+      "url": "https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK",
+      "data": "2026-12-13",
+      "o_que_faz": "SDK Python para reconstruir e avaliar rastros de agentes já armazenados no BigQuery. Mede qualidade, erros, latência e regressões sem exigir uma plataforma separada de traces.",
+      "na_pratica": "Você aponta o SDK para a tabela agent_events e usa Python ou CLI para avaliar execuções; precisa de projeto Google Cloud e dados previamente ingeridos.",
+      "nota": 40,
+      "veredito": "Extrair o contrato de eventos e padrões de avaliação; testar o SDK somente se já houver carga BigQuery.",
+      "estrelas": 74,
+      "linguagem": "Python",
+      "licenca": "Apache-2.0",
+      "atividade": "main bdd9f714 (13/12/2026); release v0.8.0 em 03/12/2026; push observado em 13/12/2026",
+      "riscos": "Dependência estrutural de BigQuery/GCP e custos de consulta; mudança semântica em v0.8.0 pode alterar avaliações.",
+      "casos_de_uso": [
+        "Modelar eventos canônicos para telemetria dos agentes internos.",
+        "Adicionar avaliação de regressão por CLI se traces já estiverem no BigQuery."
+      ],
+      "aproveitar": [
+        "Separar produtores de telemetria do consumidor analítico usando esquema comum.",
+        "Rotular jobs por feature para atribuir custo e latência."
+      ],
+      "tags": [
+        "agentes",
+        "observabilidade",
+        "bigquery"
+      ],
+      "classificacao": "extrair",
+      "qualidade": 8,
+      "relevancia": 7,
+      "confianca": 7,
+      "como_funciona": "Produtores escrevem eventos num esquema comum agent_events; o SDK lê a tabela, reconstrói traces e executa métricas e avaliações em Python/SQL. Recursos avançados podem usar Cloud Run, Cloud Scheduler e modelos. O serviço depende de BigQuery.",
+      "funcionalidades": [
+        "Reconstrução de traces e DAGs.",
+        "Métricas e avaliações multi-trial, com composição de graders.",
+        "CLI para diagnóstico, avaliação e integração CI/CD.",
+        "Dashboards para Looker Studio, Power BI, Grafana e Streamlit.",
+        "Análises de contexto, detecção de drift e exportação."
+      ],
+      "diferenciais": [
+        "Usa BigQuery como armazenamento e motor analítico para traces.",
+        "Unifica telemetria de mais de um framework num esquema comum.",
+        "Release v0.8.0 alterou semântica de resultados sem remover APIs, exigindo cuidado em atualizações."
+      ],
+      "aplicacoes": [
+        "Prototipar telemetria de agentes internos com dados no Google Cloud.",
+        "Avaliar regressões em CI com conjunto de traces controlado.",
+        "Estudar contrato de eventos e rotulagem de custos."
+      ],
+      "limitacoes": "Requer projeto BigQuery e ingestão compatível; custos e dependência GCP; testes locais, downloads, dependentes, adoção empresarial, OSV/NVD e X não verificados; Reddit 403 e HN exato sem resultados.",
+      "fontes": [
+        {
+          "titulo": "Repositório no commit analisado",
+          "url": "https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/tree/bdd9f714f8b52a727fe8ab70cc399630ecef4f2e",
+          "data": "13/12/2026"
+        },
+        {
+          "titulo": "Documentação BigQuery Agent Analytics",
+          "url": "https://adk.dev/observability/bigquery-agent-analytics/",
+          "data": "13/12/2026"
+        },
+        {
+          "titulo": "Release v0.8.0",
+          "url": "https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/releases/tag/v0.8.0",
+          "data": "13/12/2026"
+        },
+        {
+          "titulo": "Comparável Phoenix",
+          "url": "https://github.com/Arize-ai/phoenix",
+          "data": "13/12/2026"
+        },
+        {
+          "titulo": "Comparável Langfuse",
+          "url": "https://github.com/langfuse/langfuse",
+          "data": "13/12/2026"
+        },
+        {
+          "titulo": "Camada externa, pesquisa do Pesquisador",
+          "url": "https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/security/advisories",
+          "data": "13/12/2026"
+        }
+      ],
+      "analise": "tasks/repos/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/notes/2026-12-13-analise.md",
+      "aprendizado": "tasks/repos/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/concepts/ingestao-e-avaliacao-separadas.md"
+    },
+    {
+      "full_name": "agentscope-ai/QwenPaw",
+      "url": "https://github.com/agentscope-ai/QwenPaw",
+      "data": "2026-12-13",
+      "o_que_faz": "Assistente de IA pessoal que pode rodar localmente ou na nuvem e se conectar a canais de conversa. Reúne memória, agentes, plugins e ferramentas num produto completo.",
+      "na_pratica": "Você instala o pacote, configura um modelo e habilita canais e plugins; faça isso primeiro numa VM isolada, pois a aplicação oferece amplo acesso a ferramentas e arquivos.",
+      "nota": 41,
+      "veredito": "Extrair padrões de governança, plugins e memória; não adotar o produto inteiro sem auditoria e piloto isolado.",
+      "estrelas": 38752,
+      "linguagem": "Python",
+      "licenca": "Apache-2.0",
+      "atividade": "main daf4fbcc (11/12/2026); v2.3.1-beta.3 é prerelease; última estável v2.3.0.post1 de 18/11/2026",
+      "riscos": "Produto amplo e beta recente; sandbox e guardrails precisam de auditoria prática antes de receber credenciais ou arquivos reais.",
+      "casos_de_uso": [
+        "Estudar a separação de políticas e execução de ferramentas no OpenMausBot.",
+        "Avaliar memória e canais numa VM com dados e contas fictícios."
+      ],
+      "aproveitar": [
+        "Separar catálogo de ferramentas, autorização e adaptadores de execução.",
+        "Usar testes de contrato para plugins, canais e políticas."
+      ],
+      "tags": [
+        "agentes",
+        "memoria",
+        "automacao"
+      ],
+      "classificacao": "extrair",
+      "qualidade": 8,
+      "relevancia": 8,
+      "confianca": 7,
+      "como_funciona": "Backend Python dividido em runtime, memória, governança, sandbox, plugins e canais; Console web separado. Configuração tipada reúne políticas e integrações; execução depende de modelo, canais e plugins configurados.",
+      "funcionalidades": [
+        "Memória em camadas e base de conhecimento pessoal, conforme documentação do projeto.",
+        "Agentes e subagentes, skills, plugins, MCP e ACP.",
+        "Console, TUI e canais de mensagens.",
+        "Provedores na nuvem e runtimes locais.",
+        "Tool Guard, File Guard, scanner de skills e sandbox.",
+        "Workspace de arquivos, checkpoints e tarefas agendadas."
+      ],
+      "diferenciais": [
+        "Combina assistente, memória, canais e extensões num só produto.",
+        "Módulos distintos para governança, execução, memória e plugins.",
+        "Release examinada é beta; não equivale à estabilidade da versão estável anterior."
+      ],
+      "aplicacoes": [
+        "Comparar arquitetura de plugins e governança com OpenMausBot.",
+        "Testar memória e canais em VM descartável com dados fictícios.",
+        "Estudar testes de contrato e políticas de ferramentas."
+      ],
+      "limitacoes": "Grande superfície operacional e dependências; release beta; eficácia do sandbox não auditada; downloads PyPI, dependentes, uso empresarial, OSV/NVD e sinais HN/Reddit/X/YouTube não verificados.",
+      "fontes": [
+        {
+          "titulo": "Repositório no commit analisado",
+          "url": "https://github.com/agentscope-ai/QwenPaw/tree/daf4fbcc6ebaf3936bdf51ccac465cd2aa51932d",
+          "data": "13/12/2026"
+        },
+        {
+          "titulo": "Documentação oficial",
+          "url": "https://qwenpaw.agentscope.io/",
+          "data": "13/12/2026"
+        },
+        {
+          "titulo": "Release v2.3.1-beta.3",
+          "url": "https://github.com/agentscope-ai/QwenPaw/releases/tag/v2.3.1-beta.3",
+          "data": "13/12/2026"
+        },
+        {
+          "titulo": "Comparável OpenClaw",
+          "url": "https://github.com/openclaw/openclaw",
+          "data": "13/12/2026"
+        },
+        {
+          "titulo": "Comparável AnythingLLM",
+          "url": "https://github.com/Mintplex-Labs/anything-llm",
+          "data": "13/12/2026"
+        },
+        {
+          "titulo": "Camada externa, pesquisa do Pesquisador",
+          "url": "https://github.com/agentscope-ai/QwenPaw/security/advisories",
+          "data": "13/12/2026"
+        }
+      ],
+      "analise": "tasks/repos/agentscope-ai/QwenPaw/notes/2026-12-13-analise.md",
+      "aprendizado": "tasks/repos/agentscope-ai/QwenPaw/concepts/separar-politicas-de-execucao-de-ferramentas.md"
     }
   ]
 }
