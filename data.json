@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13",
+  "updated_at": "2026-12-14",
   "items": [
     {
       "full_name": "affaan-m/ECC",
@@ -1244,6 +1244,247 @@
       ],
       "analise": "tasks/repos/agentscope-ai/QwenPaw/notes/2026-12-13-analise.md",
       "aprendizado": "tasks/repos/agentscope-ai/QwenPaw/concepts/separar-politicas-de-execucao-de-ferramentas.md"
+    },
+    {
+      "full_name": "ratel-ai/ratel",
+      "url": "https://github.com/ratel-ai/ratel",
+      "data": "2026-12-14",
+      "o_que_faz": "Plataforma self-hosted para analisar rastros de agentes e identificar falhas e oportunidades de melhoria. Você instrumenta o agente com OpenTelemetry e consulta padrões e sugestões num painel local.",
+      "na_pratica": "Você envia traces de um agente de teste para o Ratel e revisa quais chamadas falham, quais pedidos ficam sem resposta e que ajuste pode melhorar o fluxo.",
+      "nota": 41,
+      "veredito": "Extrair padrões de telemetria ligada a evidência; não adotar a plataforma inteira.",
+      "estrelas": 592,
+      "linguagem": "TypeScript",
+      "licenca": "Apache-2.0",
+      "atividade": "main c4a0c29 (14/12/2026); release v0.14.0 (07/12); 100 commits observados no limite API",
+      "riscos": "Serviço amplo exige Docker e guarda traces; adoção e eficácia de recomendações não verificadas. O SHA analisado também relicencia MIT para Apache-2.0.",
+      "casos_de_uso": [
+        "Prototipar avaliação offline de falhas de ferramentas com traces sintéticos",
+        "Estudar como atrelar diagnósticos a execuções observadas",
+        "Comparar telemetria para automações sem dados de cliente"
+      ],
+      "aproveitar": [
+        "Vincular cada diagnóstico a traces verificáveis",
+        "Avaliar sugestões em execuções anteriores antes de aplicar",
+        "Separar coleta de traces da recomendação de correção"
+      ],
+      "tags": [
+        "agentes",
+        "observabilidade",
+        "tracing",
+        "self-hosted"
+      ],
+      "classificacao": "extrair",
+      "qualidade": 8,
+      "relevancia": 8,
+      "confianca": 7,
+      "como_funciona": "Recebe traces OpenTelemetry, agrupa execuções em sinais de saúde e intenções e sugere mudanças ligadas a exemplos observados. Oferece console, SDKs e MCP self-hosted; replay sobre traces passados é descrito como experimental. O instalador requer Docker.",
+      "funcionalidades": [
+        "Ingestão de traces via OpenTelemetry e SDKs",
+        "Painel de saúde, chamadas e intents",
+        "Diagnóstico de padrões de falha e recomendações",
+        "Integração SDK, OTLP e MCP",
+        "Replay experimental em traces anteriores"
+      ],
+      "diferenciais": [
+        "Tenta transformar observabilidade em recomendações acionáveis, não só gráficos",
+        "Self-hosted e fora do caminho síncrono do agente",
+        "Suporte a diferentes agentes via OpenTelemetry; compatibilidade completa não testada"
+      ],
+      "aplicacoes": [
+        "Avaliação de regressões com traces sintéticos",
+        "Estudo de métricas de falhas de ferramentas no OpenMausBot",
+        "Comparação de instrumentação para suporte StreamMax sem dados reais"
+      ],
+      "limitacoes": "Dependência operacional de Docker; replay experimental; não verificados downloads, dependentes e clientes empresariais. X e OSV/NVD não verificados. GitHub advisories não foram confirmados via API; o Pesquisador não observou advisories publicados.",
+      "fontes": [
+        {
+          "titulo": "Repositório no commit analisado",
+          "url": "https://github.com/ratel-ai/ratel/tree/c4a0c296c79dc6bac01252cc60fe0adef6720de2",
+          "data": "14/12/2026"
+        },
+        {
+          "titulo": "Documentação oficial",
+          "url": "https://www.ratel.sh/docs",
+          "data": "14/12/2026"
+        },
+        {
+          "titulo": "Release v0.14.0",
+          "url": "https://github.com/ratel-ai/ratel/releases/tag/v0.14.0",
+          "data": "14/12/2026"
+        },
+        {
+          "titulo": "Pesquisa externa do Pesquisador",
+          "url": "https://github.com/ratel-ai/ratel",
+          "data": "14/12/2026"
+        }
+      ],
+      "analise": "tasks/repos/ratel-ai/ratel/notes/2026-12-14-analise.md",
+      "aprendizado": "tasks/repos/ratel-ai/ratel/concepts/telemetria-que-termina-em-evidencia.md"
+    },
+    {
+      "full_name": "fastagent-sh/fastagent",
+      "url": "https://github.com/fastagent-sh/fastagent",
+      "data": "2026-12-14",
+      "o_que_faz": "Runtime TypeScript para agentes que continuam tarefas entre sessões, reinícios e implantações. Você define agente, ferramentas e estado e executa pela CLI ou incorpora num serviço.",
+      "na_pratica": "Você inicia uma tarefa de agente, encerra o processo e abre nova sessão para retomar o progresso persistido, com workspace e aprovações.",
+      "nota": 39,
+      "veredito": "Extrair padrões de estado durável e retomada; validar migrações antes de qualquer piloto.",
+      "estrelas": 70,
+      "linguagem": "TypeScript",
+      "licenca": "MIT",
+      "atividade": "main 84ebb79 (14/12/2026); release v0.43.2 (10/12); 100 commits observados no limite API",
+      "riscos": "A versão v0.43.0 migrou schema PostgreSQL para v3 sem migração automática de v2, segundo o Pesquisador; validar backup e upgrade.",
+      "casos_de_uso": [
+        "Estudar persistência de tarefas longas e retomada entre processos",
+        "Comparar approvals persistentes com handoffs do OpenMausBot",
+        "Spike com banco fictício para avaliar modelo de armazenamento"
+      ],
+      "aproveitar": [
+        "Separar transcrição, execução interrompida, workspace e ambiente",
+        "Persistir approvals como estado retomável",
+        "Explicitar a fronteira entre sandbox e execução normal"
+      ],
+      "tags": [
+        "agentes",
+        "runtime",
+        "durabilidade",
+        "typescript"
+      ],
+      "classificacao": "extrair",
+      "qualidade": 8,
+      "relevancia": 7,
+      "confianca": 7,
+      "como_funciona": "Guarda conversas, progresso interrompido, aprovações e arquivos fora do processo em SQLite local ou PostgreSQL compartilhado. Oferece CLI, API embutida ou HTTP e pontos de extensão para sandbox.",
+      "funcionalidades": [
+        "Retomada de sessões e execuções interrompidas",
+        "Storage SQLite ou PostgreSQL compartilhado",
+        "Interrupções HITL e pedido de entrada",
+        "MCP, Agent Skills e ferramentas TypeScript",
+        "CLI, API HTTP e tracing OpenTelemetry"
+      ],
+      "diferenciais": [
+        "Durabilidade atravessa reinício e deploy",
+        "Um Agent API atende modos embutido e HTTP",
+        "Sandbox provider plugável; eficácia não validada"
+      ],
+      "aplicacoes": [
+        "Estudar execução retomável para rotinas longas",
+        "Comparar persistência de aprovações/handoffs",
+        "Testar modelo de storage com dados sintéticos"
+      ],
+      "limitacoes": "Projeto jovem, 70 stars e adoção independente não verificada; testes e isolamento não executados. Mudança de schema PostgreSQL exige atenção; X, OSV/NVD não verificados.",
+      "fontes": [
+        {
+          "titulo": "Repositório no commit analisado",
+          "url": "https://github.com/fastagent-sh/fastagent/tree/84ebb79abaa6c50f186d23b37ade979cbde3cd49",
+          "data": "14/12/2026"
+        },
+        {
+          "titulo": "Documentação de armazenamento",
+          "url": "https://github.com/fastagent-sh/fastagent/blob/main/docs/sessions-and-storage.md",
+          "data": "14/12/2026"
+        },
+        {
+          "titulo": "Arquitetura oficial",
+          "url": "https://github.com/fastagent-sh/fastagent/blob/main/docs/architecture.md",
+          "data": "14/12/2026"
+        },
+        {
+          "titulo": "Release v0.43.0 — mudança de schema",
+          "url": "https://github.com/fastagent-sh/fastagent/releases/tag/v0.43.0",
+          "data": "14/12/2026"
+        },
+        {
+          "titulo": "Pesquisa externa do Pesquisador",
+          "url": "https://fast-agent.ai/",
+          "data": "14/12/2026"
+        }
+      ],
+      "analise": "tasks/repos/fastagent-sh/fastagent/notes/2026-12-14-analise.md",
+      "aprendizado": "tasks/repos/fastagent-sh/fastagent/concepts/retomar-agente-com-estado-duravel.md"
+    },
+    {
+      "full_name": "getagentseal/codeburn",
+      "url": "https://github.com/getagentseal/codeburn",
+      "data": "2026-12-14",
+      "o_que_faz": "Ferramenta local para acompanhar custos e uso de agentes de programação por modelo, projeto e tarefa. A CLI e o app leem históricos locais; também apontam possíveis desperdícios.",
+      "na_pratica": "Você executa CodeBurn num perfil descartável e compara tokens e custos por projeto; antes, confere se a telemetria está desligada e quais arquivos são lidos.",
+      "nota": 40,
+      "veredito": "Testar com perfil isolado; conferir telemetria e efeitos de escrita antes de conectar dados reais.",
+      "estrelas": 12102,
+      "linguagem": "TypeScript",
+      "licenca": "MIT",
+      "atividade": "main c181c73 (14/12/2026); release v0.9.28 (08/11); 100 commits observados no limite API",
+      "riscos": "Lê logs potencialmente sensíveis; telemetria default ativa e mudança do JSON v3 são relatadas pelo Pesquisador, não validadas em execução.",
+      "casos_de_uso": [
+        "Comparar custos de modelos em sessões locais de desenvolvimento",
+        "Identificar MCP/skills definidos mas não usados",
+        "Avaliar a proveniência de números de uso sem subir logs"
+      ],
+      "aproveitar": [
+        "Exibir se cada número é medido ou estimado",
+        "Fornecer backup, revisão e undo para otimizações",
+        "Documentar origem dos dados e pseudonimização"
+      ],
+      "tags": [
+        "custos",
+        "devtools",
+        "observabilidade",
+        "agentes"
+      ],
+      "classificacao": "testar",
+      "qualidade": 8,
+      "relevancia": 8,
+      "confianca": 7,
+      "como_funciona": "Lê arquivos locais de sessões, aplica preços publicados a contagens medidas ou estimadas e agrega por ferramenta, modelo, projeto e tarefa. Tem CLI, dashboard, app desktop e servidor MCP local; algumas otimizações podem alterar configurações após ação explícita.",
+      "funcionalidades": [
+        "Relatórios de tokens/custos por projeto, modelo e sessão",
+        "Comparação de períodos e modelos",
+        "CLI, dashboard, desktop e MCP local",
+        "Análise de desperdícios e sugestões de otimização",
+        "Guard hooks opt-in"
+      ],
+      "diferenciais": [
+        "Agrega históricos locais de várias ferramentas, sem conta segundo o README",
+        "Mostra origem/estimativa de parte das métricas",
+        "Ações documentadas com backup e undo; não testadas"
+      ],
+      "aplicacoes": [
+        "Medir custos por projeto de desenvolvimento",
+        "Encontrar ferramentas MCP pouco usadas em perfis locais",
+        "Comparar modelos em tarefas semelhantes"
+      ],
+      "limitacoes": "Históricos podem conter dados sensíveis; privacidade e telemetria não foram verificadas em execução. Segundo Pesquisador, v0.9.28 alterou telemetria padrão e formato de exportação para v3; downloads e adoção empresarial não verificados.",
+      "fontes": [
+        {
+          "titulo": "Repositório no commit analisado",
+          "url": "https://github.com/getagentseal/codeburn/tree/c181c73d2c27a90c558cb9c49f6a27e85dc8e8ac",
+          "data": "14/12/2026"
+        },
+        {
+          "titulo": "README",
+          "url": "https://github.com/getagentseal/codeburn/blob/main/README.md",
+          "data": "14/12/2026"
+        },
+        {
+          "titulo": "Release v0.9.28",
+          "url": "https://github.com/getagentseal/codeburn/releases/tag/desktop-v0.9.28",
+          "data": "14/12/2026"
+        },
+        {
+          "titulo": "Reddit — discussão comunitária",
+          "url": "https://www.reddit.com/r/macapps/comments/1wol15f/oscodeburn_a_free_opensource_mac_app_that_shows/",
+          "data": "14/12/2026"
+        },
+        {
+          "titulo": "Vídeo demonstração",
+          "url": "https://www.youtube.com/watch?v=CWHAFQYtO_8",
+          "data": "14/12/2026"
+        }
+      ],
+      "analise": "tasks/repos/getagentseal/codeburn/notes/2026-12-14-analise.md",
+      "aprendizado": "tasks/repos/getagentseal/codeburn/concepts/custos-com-proveniencia-e-reversao.md"
     }
   ]
 }
