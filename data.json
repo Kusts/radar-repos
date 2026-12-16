@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14",
+  "updated_at": "2026-12-16",
   "items": [
     {
       "full_name": "affaan-m/ECC",
@@ -1485,6 +1485,112 @@
       ],
       "analise": "tasks/repos/getagentseal/codeburn/notes/2026-12-14-analise.md",
       "aprendizado": "tasks/repos/getagentseal/codeburn/concepts/custos-com-proveniencia-e-reversao.md"
+    },
+    {
+      "full_name": "ClickHouse/loom",
+      "url": "https://github.com/ClickHouse/loom",
+      "data": "2026-12-16",
+      "o_que_faz": "Servidor self-hosted que compartilha memória de agentes vinculada a código, índice de repositórios, documentos e histórico de execução.",
+      "na_pratica": "Você sobe o servidor Loom e conecta agentes por MCP; eles consultam lições ligadas aos símbolos e arquivos do seu repositório.",
+      "nota": 40,
+      "veredito": "Extrair o modelo de memória vinculada a código; avaliar piloto isolado antes de operar.",
+      "classificacao": "extrair",
+      "qualidade": 8,
+      "relevancia": 8,
+      "confianca": 7,
+      "como_funciona": "Indexa definições e alterações do repositório; lições se vinculam a símbolos e arquivos e podem ser sinalizadas quando o código muda. Um serviço HTTP/MCP usa ClickHouse ou configuração PostgreSQL; plugins e SDKs expõem os dados aos agentes.",
+      "funcionalidades": [
+        "Memória compartilhada por namespace",
+        "Índice de código e relações de mudança",
+        "Busca em documentos e registros de decisão",
+        "Histórico de tarefas e execuções",
+        "Integrações MCP, HTTP, Python e TypeScript"
+      ],
+      "diferenciais": [
+        "Lições acompanham renomeações e sinalizam referências desatualizadas",
+        "Combina memória, código, documentação e execuções no mesmo serviço",
+        "Suporta credenciais por agente e papéis de leitura/escrita"
+      ],
+      "aplicacoes": [
+        "Estudar proveniência e validade temporal de memórias para OpenMausBot",
+        "Prototipar contexto de código compartilhado em agentes de desenvolvimento"
+      ],
+      "limitacoes": "Repositório grande e serviço complexo; requer infraestrutura, revisão de segurança e avaliação de operação; escala de adoção, advisories e downloads não foram verificados.",
+      "estrelas": 332,
+      "linguagem": "Python",
+      "licenca": "Apache-2.0",
+      "atividade": "Commit e push em 15/12/2026; release v1.4.2 em 03/12/2026; commit analisado e39c651131648e7f3f568ec96d6eaf980148ad9c.",
+      "riscos": "Serviço multiusuário e indexação de código elevam custo operacional e risco de acesso indevido; validar permissões e retenção antes de piloto.",
+      "casos_de_uso": [
+        "Comparar memórias com referência de arquivo/linha no OpenMausBot",
+        "Avaliar se índices e lições persistentes reduzem contexto repetido em tarefas de código"
+      ],
+      "aproveitar": [
+        "Ligar cada memória a um símbolo e marcar mudança após refatoração",
+        "Separar namespace e permissões por agente"
+      ],
+      "tags": [
+        "agentes",
+        "memoria",
+        "mcp",
+        "self-hosted",
+        "devtools"
+      ],
+      "analise": "tasks/repos/ClickHouse/loom/notes/2026-12-16-analise.md",
+      "aprendizado": "tasks/repos/ClickHouse/loom/concepts/memoria-ligada-a-codigo.md"
+    },
+    {
+      "full_name": "calasdan-sketch/monomem",
+      "url": "https://github.com/calasdan-sketch/monomem",
+      "data": "2026-12-16",
+      "o_que_faz": "Servidor local de memória compartilhada para agentes de programação, com proveniência por escritor, revisão de gravações suspeitas e reversão.",
+      "na_pratica": "Você instala o Monomem e conecta dois agentes; uma nota gravada por um fica disponível ao outro, com aprovação humana para escritas sinalizadas.",
+      "nota": 38,
+      "veredito": "Testar em perfil descartável; não conectar históricos sensíveis antes de revisar captura e controles.",
+      "classificacao": "testar",
+      "qualidade": 7,
+      "relevancia": 8,
+      "confianca": 6,
+      "como_funciona": "Servidor Node/TypeScript usa SQLite e FTS5; agentes acessam ferramentas MCP ou API local. Escritas passam por regras determinísticas de segredos e conteúdo suspeito, guardam identidade e histórico, e reversões são planejadas antes de confirmar.",
+      "funcionalidades": [
+        "MCP por stdio e HTTP e API REST",
+        "Busca textual e armazenamento SQLite/FTS5",
+        "Aprovação de gravações suspeitas e substituições",
+        "Histórico, selos e ledger assinado",
+        "Reversão por escritor e isolamento por chave"
+      ],
+      "diferenciais": [
+        "Fluxo explícito de aprovação e desfazer para memória de agentes",
+        "Local-first sem conta e sem chamada de modelo no caminho padrão de gravação",
+        "Identidade do escritor e histórico por nota"
+      ],
+      "aplicacoes": [
+        "Avaliar controles de escrita de memória entre agentes",
+        "Testar padrões de rollback e proveniência em uma cópia sem dados pessoais"
+      ],
+      "limitacoes": "Projeto beta, muito concentrado em um mantenedor; filtros de injeção são heurísticos e não substituem sandbox nem auditoria independente; adoção e advisories não verificados.",
+      "estrelas": 13,
+      "linguagem": "TypeScript",
+      "licenca": "MIT",
+      "atividade": "Commit em 15/12/2026; release v1.11.0 em 15/12/2026; commit analisado 0da5853dc2febcec51d4580f09cdf4e401a4ac94.",
+      "riscos": "Pode registrar prompts e saídas de ferramentas localmente; conteúdo capturado exige avaliação de privacidade e retenção antes de uso real.",
+      "casos_de_uso": [
+        "Testar compartilhamento de uma nota sintética entre dois clientes MCP",
+        "Avaliar revisão/rollback com ataques de prompt injection conhecidos"
+      ],
+      "aproveitar": [
+        "Exigir aprovação humana para substituir memória existente",
+        "Mostrar autor, histórico e prévia de reversão antes de aplicar"
+      ],
+      "tags": [
+        "agentes",
+        "memoria",
+        "mcp",
+        "seguranca",
+        "local-first"
+      ],
+      "analise": "tasks/repos/calasdan-sketch/monomem/notes/2026-12-16-analise.md",
+      "aprendizado": "tasks/repos/calasdan-sketch/monomem/concepts/proveniencia-e-reversao-de-memoria.md"
     }
   ]
 }
