@@ -1537,7 +1537,29 @@
         "devtools"
       ],
       "analise": "tasks/repos/ClickHouse/loom/notes/2026-12-16-analise.md",
-      "aprendizado": "tasks/repos/ClickHouse/loom/concepts/memoria-ligada-a-codigo.md"
+      "aprendizado": "tasks/repos/ClickHouse/loom/concepts/memoria-ligada-a-codigo.md",
+      "fontes": [
+        {
+          "titulo": "Repositório e README",
+          "url": "https://github.com/ClickHouse/loom/tree/e39c651131648e7f3f568ec96d6eaf980148ad9c",
+          "data": "2026-12-16"
+        },
+        {
+          "titulo": "Documentação oficial",
+          "url": "https://loom.clickhouse.com/docs",
+          "data": "2026-12-16"
+        },
+        {
+          "titulo": "Release v1.4.2",
+          "url": "https://github.com/ClickHouse/loom/releases/tag/v1.4.2",
+          "data": "2026-12-16"
+        },
+        {
+          "titulo": "Menção no Reddit, conforme Pesquisador",
+          "url": "https://www.reddit.com/r/Clickhouse/comments/1y56ncj/meet_loom_an_opensource_agent_memory_system_built/",
+          "data": "2026-12-15"
+        }
+      ]
     },
     {
       "full_name": "calasdan-sketch/monomem",
@@ -1590,7 +1612,29 @@
         "local-first"
       ],
       "analise": "tasks/repos/calasdan-sketch/monomem/notes/2026-12-16-analise.md",
-      "aprendizado": "tasks/repos/calasdan-sketch/monomem/concepts/proveniencia-e-reversao-de-memoria.md"
+      "aprendizado": "tasks/repos/calasdan-sketch/monomem/concepts/proveniencia-e-reversao-de-memoria.md",
+      "fontes": [
+        {
+          "titulo": "Repositório e README",
+          "url": "https://github.com/calasdan-sketch/monomem/tree/0da5853dc2febcec51d4580f09cdf4e401a4ac94",
+          "data": "2026-12-16"
+        },
+        {
+          "titulo": "Threat model",
+          "url": "https://github.com/calasdan-sketch/monomem/blob/main/docs/threat-model.md",
+          "data": "2026-12-16"
+        },
+        {
+          "titulo": "Release v1.11.0",
+          "url": "https://github.com/calasdan-sketch/monomem/releases/tag/v1.11.0",
+          "data": "2026-12-16"
+        },
+        {
+          "titulo": "Post do autor no Reddit, conforme Pesquisador",
+          "url": "https://www.reddit.com/r/mcp/comments/1xzihdu/i_built_a_shared_memory_for_coding_agents_claude/",
+          "data": "2026-12-15"
+        }
+      ]
     }
   ]
 }
