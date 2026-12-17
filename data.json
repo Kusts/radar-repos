@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16",
+  "updated_at": "2026-12-17",
   "items": [
     {
       "full_name": "affaan-m/ECC",
@@ -1633,6 +1633,188 @@
           "titulo": "Post do autor no Reddit, conforme Pesquisador",
           "url": "https://www.reddit.com/r/mcp/comments/1xzihdu/i_built_a_shared_memory_for_coding_agents_claude/",
           "data": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "full_name": "EL4CTEO/fast-anything",
+      "url": "https://github.com/EL4CTEO/fast-anything",
+      "data": "2026-12-17",
+      "o_que_faz": "Ferramenta de linha de comando e integração para agentes que encontra o trecho lento de um comando real, testa correções em cópia privada e compara desempenho, memória e correção.",
+      "na_pratica": "Você mede um comando lento do backend e avalia uma correção isolada com diff, tempo e memória antes de aplicá-la.",
+      "nota": 39,
+      "veredito": "Testar isoladamente em workload sem dados sensíveis; só aplicar ganho reproduzível e revisar o patch.",
+      "classificacao": "testar",
+      "qualidade": 8,
+      "relevancia": 8,
+      "confianca": 7,
+      "como_funciona": "A engine TypeScript congela um snapshot e chama um worker Rust. Referência, controle e candidata rodam em árvores separadas, com comparação de saídas e checks configurados. Só um patch verificado e com hashes consistentes pode ser aplicado.",
+      "funcionalidades": [
+        "CLI, MCP e integração com agentes de programação",
+        "Profiling de Python, JavaScript e TypeScript",
+        "Detecção de hotspots e esperas",
+        "Comparação de otimização local com porta nativa",
+        "Relatório de tempo, memória e diff",
+        "Aplicação e reversão de vencedor verificado"
+      ],
+      "diferenciais": [
+        "Testa mudanças em cópias independentes antes de tocar no projeto",
+        "Compara referência, controle e candidata e considera ruído A/A",
+        "Conserva hash e prova do patch antes de aplicá-lo"
+      ],
+      "aplicacoes": [
+        "Medir uma rotina Node/TypeScript interna com fixture sintética",
+        "Avaliar regressões de processamento StreamMax em cópia descartável",
+        "Priorizar hotspots em ferramentas do OpenMausBot antes de editar"
+      ],
+      "limitacoes": "Exige Node 24.14 ou superior e workload repetível; resultados publicados não foram reproduzidos, workloads não são sandbox e dados de perfil ficam localmente; adoção e advisories permanecem incompletos.",
+      "estrelas": 7697,
+      "linguagem": "Rust, TypeScript, JavaScript e Python",
+      "licenca": "MIT OR Apache-2.0",
+      "atividade": "346 commits nos 90 dias consultados; último push em 13/12/2026; release v3.0.0 em 13/12; commit analisado 77167b987b3c7a76488c108a3254a2ec99c476f5.",
+      "riscos": "O workload continua executando sob as permissões locais; não usar dados sensíveis nem tratar a cópia de trabalho como sandbox.",
+      "casos_de_uso": [
+        "Medir rotina interna com carga determinística e sem dados de cliente",
+        "Avaliar regressão de processamento IPTV em ambiente de teste",
+        "Comparar patch de desempenho antes de revisão humana"
+      ],
+      "aproveitar": [
+        "Baseline, controle A/A e candidata com intervalo de confiança",
+        "Aplicar só após validar saída, checks e hash do patch"
+      ],
+      "tags": [
+        "performance",
+        "profiling",
+        "rust",
+        "devtools",
+        "agentes"
+      ],
+      "analise": "tasks/repos/EL4CTEO/fast-anything/notes/2026-12-17-analise.md",
+      "aprendizado": "tasks/repos/EL4CTEO/fast-anything/concepts/medicao-com-controle-e-prova-de-patch.md",
+      "fontes": [
+        {
+          "titulo": "Repositório e commit analisado",
+          "url": "https://github.com/EL4CTEO/fast-anything/commit/77167b987b3c7a76488c108a3254a2ec99c476f5",
+          "data": "2026-12-17"
+        },
+        {
+          "titulo": "Arquitetura e validação",
+          "url": "https://github.com/EL4CTEO/fast-anything/blob/77167b987b3c7a76488c108a3254a2ec99c476f5/docs/architecture.md",
+          "data": "2026-12-17"
+        },
+        {
+          "titulo": "Benchmarks publicados pelo autor",
+          "url": "https://github.com/EL4CTEO/fast-anything/blob/77167b987b3c7a76488c108a3254a2ec99c476f5/docs/benchmarks.md",
+          "data": "2026-12-17"
+        },
+        {
+          "titulo": "Discussão Hacker News, 215 pontos na consulta",
+          "url": "https://news.ycombinator.com/item?id=50596155",
+          "data": "2026-12-17"
+        },
+        {
+          "titulo": "Downloads npm de 09 a 15/12/2026",
+          "url": "https://api.npmjs.org/downloads/point/last-week/%40el4cteo%2Ffast-anything",
+          "data": "2026-12-17"
+        },
+        {
+          "titulo": "GitHub Advisories, consulta inconclusiva",
+          "url": "https://github.com/EL4CTEO/fast-anything/security/advisories",
+          "data": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "full_name": "KKKKhazix/agent-autoloop",
+      "url": "https://github.com/KKKKhazix/agent-autoloop",
+      "data": "2026-12-17",
+      "o_que_faz": "Orquestrador instalado na própria máquina que recebe eventos e horários, encaminha trabalho a agentes de linha de comando e mantém retomadas, tentativas e decisões humanas.",
+      "na_pratica": "Um evento do GitHub acorda o agente na pasta definida por regra; ele continua após falha e pede sua decisão em um card quando necessário.",
+      "nota": 41,
+      "veredito": "Extrair padrões de eventos, recibos e retomada; evitar um segundo orquestrador sem lacuna comprovada.",
+      "classificacao": "extrair",
+      "qualidade": 8,
+      "relevancia": 9,
+      "confianca": 7,
+      "como_funciona": "Um kernel orientado a eventos aplica regras locais e grava fatos para reconstruir o estado. Workers executam agentes em processo separado; fontes, canais e agentes usam plugins. A API HTTP/JSON, CLI e MCP operam sobre o mesmo contrato.",
+      "funcionalidades": [
+        "Regras de evento e cron, pausa, replay e paralelismo",
+        "Retomada de sessão, tentativas, heartbeat e recuperação",
+        "Integrações de eventos GitHub e GitLab",
+        "Plugins para agentes CLI e canais de decisão humana",
+        "CLI, API HTTP/JSON e ferramentas MCP",
+        "Log de fatos e histórico de execução persistentes"
+      ],
+      "diferenciais": [
+        "Payload externo é dado; regra local controla agente, diretório e acesso",
+        "Log de fatos permite reconstrução e replay determinístico",
+        "Plugins permitem trocar fontes, agentes e canais, mas são código executável confiável"
+      ],
+      "aplicacoes": [
+        "Referência para separar payload de webhook e política local no OpenMausBot",
+        "Estudar semântica de retry, retomada e confirmação humana",
+        "Comparar em ambiente sintético apenas se faltar capacidade na stack atual"
+      ],
+      "limitacoes": "Sobrepõe automações do OpenMausBot; exige manutenção de outro serviço e execução local confiável; access não é sandbox de sistema e adoção/downloads/advisories não foram confirmados.",
+      "estrelas": 7491,
+      "linguagem": "TypeScript",
+      "licenca": "MIT",
+      "atividade": "414 commits nos 90 dias consultados; push e release v1.13.4 em 17/12/2026; commit analisado 7c2281f385ef60cc80f9a6150b3e7a72b2f0a0d3.",
+      "riscos": "A permissão é traduzida pelo plugin e não isola o sistema; plugins carregados executam código e agentes continuam lendo conteúdo externo.",
+      "casos_de_uso": [
+        "Modelar contrato seguro para eventos do GitHub",
+        "Comparar retentativas e retomadas para uma automação ainda não coberta",
+        "Testar fluxo de aprovação humana com dados sintéticos"
+      ],
+      "aproveitar": [
+        "Separar evento recebido de política definida localmente",
+        "Validar HMAC, limitar payload e exigir recibo com schema estrito",
+        "Persistir fatos para retomada idempotente"
+      ],
+      "tags": [
+        "agentes",
+        "automacao",
+        "mcp",
+        "self-hosted",
+        "webhooks"
+      ],
+      "analise": "tasks/repos/KKKKhazix/agent-autoloop/notes/2026-12-17-analise.md",
+      "aprendizado": "tasks/repos/KKKKhazix/agent-autoloop/concepts/separar-dados-de-politicas-e-limites-de-plugin.md",
+      "fontes": [
+        {
+          "titulo": "Repositório e commit analisado",
+          "url": "https://github.com/KKKKhazix/agent-autoloop/commit/7c2281f385ef60cc80f9a6150b3e7a72b2f0a0d3",
+          "data": "2026-12-17"
+        },
+        {
+          "titulo": "Protocolo e arquitetura de eventos",
+          "url": "https://github.com/KKKKhazix/agent-autoloop/blob/7c2281f385ef60cc80f9a6150b3e7a72b2f0a0d3/docs/protocol.md",
+          "data": "2026-12-17"
+        },
+        {
+          "titulo": "Segurança e limites de access",
+          "url": "https://github.com/KKKKhazix/agent-autoloop/blob/7c2281f385ef60cc80f9a6150b3e7a72b2f0a0d3/SECURITY.md",
+          "data": "2026-12-17"
+        },
+        {
+          "titulo": "CI nightly no commit analisado, sucesso",
+          "url": "https://github.com/KKKKhazix/agent-autoloop/actions/runs/49953424213",
+          "data": "2026-12-17"
+        },
+        {
+          "titulo": "Vídeo de terceiros, segundo o Pesquisador",
+          "url": "https://www.youtube.com/watch?v=EkIXK4E_y3Q",
+          "data": "2026-12-17"
+        },
+        {
+          "titulo": "Busca HN sem resultado específico",
+          "url": "https://hn.algolia.com/api/v1/search?query=agent-autoloop&tags=story",
+          "data": "2026-12-17"
+        },
+        {
+          "titulo": "GitHub Advisories, consulta inconclusiva",
+          "url": "https://github.com/KKKKhazix/agent-autoloop/security/advisories",
+          "data": "2026-12-17"
         }
       ]
     }
