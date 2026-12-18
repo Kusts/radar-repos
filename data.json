@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17",
+  "updated_at": "2026-12-18",
   "items": [
     {
       "full_name": "affaan-m/ECC",
@@ -1817,6 +1817,272 @@
           "data": "2026-12-17"
         }
       ]
+    },
+    {
+      "full_name": "NVIDIA/SkillEvaluator",
+      "url": "https://github.com/NVIDIA/SkillEvaluator",
+      "data": "2026-12-18",
+      "o_que_faz": "CLI Python que valida formato, qualidade, segurança e compatibilidade de skills/plugins para agentes. Tiers opcionais fazem comparação semântica e medem impacto em execução.",
+      "na_pratica": "Você roda o Tier 1 no CI contra um conjunto pequeno de skills e revisa os achados antes de bloquear uma mudança; deixe avaliação com LLM fora do primeiro piloto.",
+      "nota": 42,
+      "veredito": "Testar o Tier 1 em poucas skills; não tratar validação estática como prova de eficácia.",
+      "estrelas": 5038,
+      "linguagem": "Python",
+      "licenca": "Apache-2.0",
+      "atividade": "main 85ee403 · release v1.5.0 em 16/12/2026 · push observado em 18/12/2026",
+      "riscos": "Tier 1 não mede benefício real; tiers avançados exigem modelos e sandbox. Downloads PyPI não comprovam adoção em produção.",
+      "casos_de_uso": [
+        "Validar schema, scripts e PII em skills públicas ou não sensíveis antes do CI.",
+        "Checar compatibilidade declarada das skills com harnesses usados nos agentes.",
+        "Comparar achados automáticos com revisão humana antes de definir um gate."
+      ],
+      "aproveitar": [
+        "Separar validação estática, compatibilidade de harness e medição de impacto em gates independentes.",
+        "Usar perfis de harness versionados como teste de contrato.",
+        "Manter dependências de LLM e sandbox opcionais para verificações básicas."
+      ],
+      "tags": [
+        "agentes",
+        "skills",
+        "ci",
+        "seguranca"
+      ],
+      "classificacao": "testar",
+      "qualidade": 8,
+      "relevancia": 8,
+      "confianca": 8,
+      "como_funciona": "O pacote base executa verificações estáticas de Tier 1; extras separam avaliação semântica e execução ao vivo. A CLI importa os módulos pesados sob demanda. Integrações de CI publicam relatórios, mas tiers com LLM e sandbox têm dependências e configuração adicionais.",
+      "funcionalidades": [
+        "Verificação de formato, qualidade, PII, scripts e dependências.",
+        "Checagem de compatibilidade de skills entre perfis de harness.",
+        "Análise de segurança com ferramentas configuráveis.",
+        "Tiers opcionais de comparação semântica e avaliação ao vivo.",
+        "Templates de integração para CI."
+      ],
+      "diferenciais": [
+        "Validação estática básica não exige chave de modelo nem agente ao vivo.",
+        "Representa diferenças de carregamento entre harnesses como verificações.",
+        "Docs distinguem checagem estática de medição de impacto."
+      ],
+      "aplicacoes": [
+        "Piloto de Tier 1 em poucas skills de Kusts/config-agents.",
+        "Checagem de compatibilidade antes de atualizar instruções dos agentes.",
+        "Estudo de tiers avançados somente em ambiente descartável e com tarefas mensuráveis."
+      ],
+      "limitacoes": "A validação estática não prova que uma skill melhora resultados; tiers de avaliação ao vivo elevam custo e superfície operacional. Dependentes, uso empresarial e alertas Dependabot/OSV/NVD não foram verificados.",
+      "fontes": [
+        {
+          "titulo": "Repositório e código no commit analisado",
+          "url": "https://github.com/NVIDIA/SkillEvaluator/tree/85ee40369466f49d29c06e718935739be0f824dd",
+          "data": "18/12/2026"
+        },
+        {
+          "titulo": "README e integrações",
+          "url": "https://github.com/NVIDIA/SkillEvaluator/blob/85ee40369466f49d29c06e718935739be0f824dd/README.md",
+          "data": "18/12/2026"
+        },
+        {
+          "titulo": "Dependências e extras opcionais",
+          "url": "https://github.com/NVIDIA/SkillEvaluator/blob/85ee40369466f49d29c06e718935739be0f824dd/pyproject.toml",
+          "data": "18/12/2026"
+        },
+        {
+          "titulo": "Documentação oficial",
+          "url": "https://docs.nvidia.com/skills/skillevaluator/",
+          "data": "18/12/2026"
+        },
+        {
+          "titulo": "Release v1.5.0",
+          "url": "https://github.com/NVIDIA/SkillEvaluator/releases/tag/v1.5.0",
+          "data": "18/12/2026"
+        },
+        {
+          "titulo": "Estatísticas PyPI; downloads, não usuários únicos",
+          "url": "https://pypistats.org/api/packages/skillevaluator/recent",
+          "data": "18/12/2026"
+        }
+      ],
+      "analise": "tasks/repos/NVIDIA/SkillEvaluator/notes/2026-12-18-analise.md",
+      "aprendizado": "tasks/repos/NVIDIA/SkillEvaluator/concepts/gates-estaticos-e-compatibilidade-de-skills.md"
+    },
+    {
+      "full_name": "grafana/agento11y",
+      "url": "https://github.com/grafana/agento11y",
+      "data": "2026-12-18",
+      "o_que_faz": "SDKs e plugins para registrar traces, uso de ferramentas, tokens e custos de agentes, incluindo coding agents. Pode operar localmente ou exportar telemetria para Grafana/OpenTelemetry.",
+      "na_pratica": "Você testa o plugin num perfil descartável com dados sintéticos, mantém a captura local e revisa tags e metadata antes de habilitar qualquer exportação.",
+      "nota": 41,
+      "veredito": "Testar localmente com dados sintéticos; não enviar conteúdo real sem revisar captura, tags e destino.",
+      "estrelas": 290,
+      "linguagem": "Go, TypeScript, Python, Java e C#",
+      "licenca": "Apache-2.0",
+      "atividade": "main c5febd2 · plugin v0.60.0 em 17/12/2026 · Go SDK v0.22.0 em 14/12/2026",
+      "riscos": "metadata e tags do usuário não são sanitizados automaticamente; captura local pode manter conteúdo completo mesmo com export metadata_only.",
+      "casos_de_uso": [
+        "Observar chamadas de ferramentas e custo numa sessão sintética de coding agent.",
+        "Comparar traces de versões de agente sem enviar dados pessoais.",
+        "Avaliar a instrumentação antes de configurar exportação para Grafana Cloud."
+      ],
+      "aproveitar": [
+        "Tratar minimização dos campos exportados e sanitização como controles separados.",
+        "Revisar tags e metadata definidas pelo usuário, que não são filtradas por padrão.",
+        "Manter testes de conformance para revelar diferenças entre SDKs."
+      ],
+      "tags": [
+        "agentes",
+        "observabilidade",
+        "opentelemetry",
+        "privacidade"
+      ],
+      "classificacao": "testar",
+      "qualidade": 8,
+      "relevancia": 8,
+      "confianca": 7,
+      "como_funciona": "SDKs instrumentam aplicações e plugins observam coding agents; os dados podem ser registrados localmente ou exportados. O plugin usa metadata_only por padrão, enquanto SDKs usam no_tool_content, que ainda permite conteúdo de gerações. Modos controlam campos enviados, não o que fica em cópias locais nem a sanitização de tags e metadata.",
+      "funcionalidades": [
+        "SDKs para Go, Python, TypeScript/JavaScript, Java e .NET.",
+        "Plugins de observabilidade para coding agents compatíveis.",
+        "Captura de gerações, chamadas de ferramentas, tokens e custos.",
+        "Modos de captura, sanitização e exportação por OpenTelemetry/Grafana.",
+        "Viewer local e importação de históricos, conforme integração."
+      ],
+      "diferenciais": [
+        "Unifica instrumentação de agentes em aplicações e coding agents.",
+        "Plugins adotam metadata_only como padrão de exportação.",
+        "Documenta diferenças e limites de captura por integração."
+      ],
+      "aplicacoes": [
+        "Avaliar traces locais com perfil descartável e conversas fictícias.",
+        "Medir ferramentas e custo de uma tarefa sintética de desenvolvimento.",
+        "Estudar integração com Grafana sem encaminhar dados reais no piloto."
+      ],
+      "limitacoes": "metadata_only não redige tags/metadata; conteúdo pode persistir localmente, e sanitização difere entre SDKs. Downloads PyPI medem o pacote Python, não instalações dos plugins ou adoção real.",
+      "fontes": [
+        {
+          "titulo": "Repositório e código no commit analisado",
+          "url": "https://github.com/grafana/agento11y/tree/c5febd20e909f9628cf0577173bc77e8fff3eb96",
+          "data": "18/12/2026"
+        },
+        {
+          "titulo": "Modos de captura e redaction",
+          "url": "https://github.com/grafana/agento11y/blob/c5febd20e909f9628cf0577173bc77e8fff3eb96/docs/concepts/content-capture-modes.md",
+          "data": "18/12/2026"
+        },
+        {
+          "titulo": "Guia do plugin",
+          "url": "https://github.com/grafana/agento11y/blob/c5febd20e909f9628cf0577173bc77e8fff3eb96/plugins/agento11y/README.md",
+          "data": "18/12/2026"
+        },
+        {
+          "titulo": "Release do plugin v0.60.0",
+          "url": "https://github.com/grafana/agento11y/releases/tag/plugins/agento11y/v0.60.0",
+          "data": "18/12/2026"
+        },
+        {
+          "titulo": "Documentação Grafana Agent Observability",
+          "url": "https://grafana.com/docs/grafana-cloud/observe-and-act/agent-observability/",
+          "data": "18/12/2026"
+        },
+        {
+          "titulo": "Estatísticas PyPI; downloads do SDK Python",
+          "url": "https://pypistats.org/api/packages/agento11y/recent",
+          "data": "18/12/2026"
+        }
+      ],
+      "analise": "tasks/repos/grafana/agento11y/notes/2026-12-18-analise.md",
+      "aprendizado": "tasks/repos/grafana/agento11y/concepts/modos-de-captura-e-redaction-na-telemetria.md"
+    },
+    {
+      "full_name": "KineticMate/harness-evolution-lab",
+      "url": "https://github.com/KineticMate/harness-evolution-lab",
+      "data": "2026-12-18",
+      "o_que_faz": "Laboratório Python para avaliar alterações em harnesses de agentes com replay, verificadores independentes e gates de release. O executor de sandbox ainda não está implementado.",
+      "na_pratica": "Você estuda o runtime e os testes em um ambiente sintético; acompanhe novas versões antes de instalar ou conectar o projeto a serviços reais.",
+      "nota": 36,
+      "veredito": "Acompanhar; aproveitar conceitos de verificação e idempotência sem adotar o runtime.",
+      "estrelas": 0,
+      "linguagem": "Python",
+      "licenca": "Apache-2.0",
+      "atividade": "main 988ca5c · release GitHub v0.1.0 em 18/12/2026 · PyPI v0.1.1 · CI verde",
+      "riscos": "Projeto de 10 dias, sem adoção observável; holdout usa seed pública e executor de sandbox não existe.",
+      "casos_de_uso": [
+        "Estudar verificação independente do estado final em testes sintéticos de agentes.",
+        "Extrair padrões de idempotência, limites e recibos para workflows internos.",
+        "Acompanhar maturidade do runtime e do executor de sandbox sem usar serviços reais."
+      ],
+      "aproveitar": [
+        "Aceitar sucesso somente após verificar efeitos e estado persistido.",
+        "Limitar tentativas e proteger escritas com chaves de idempotência.",
+        "Separar holdout local contra overfitting de qualquer afirmação de sigilo."
+      ],
+      "tags": [
+        "agentes",
+        "runtime",
+        "avaliacao",
+        "seguranca"
+      ],
+      "classificacao": "acompanhar",
+      "qualidade": 7,
+      "relevancia": 7,
+      "confianca": 6,
+      "como_funciona": "AgentRuntime limita passos, tempo e custo, valida capacidades e verifica o resultado com um componente separado. O fluxo de release separa tuning, avaliação e aprovação humana. plan_sandbox_run apenas cria um plano e recusa execução por não haver executor revisado; o holdout público usa seed conhecida.",
+      "funcionalidades": [
+        "Runtime plan-act-verify com limites de passos, tempo e orçamento.",
+        "Replay de ferramentas, cassettes e ambientes simulados.",
+        "Comparação de configurações com relatórios estatísticos.",
+        "Gate de release com holdout, aprovação humana e rollback.",
+        "CLI, SDK, MCP e dashboard estático para resultados."
+      ],
+      "diferenciais": [
+        "Estado verificado por componente separado, não pela afirmação do agente.",
+        "Controles explícitos de budget, tentativas e idempotência.",
+        "Docs reconhecem que holdout local não é segredo e sandbox ainda não executa."
+      ],
+      "aplicacoes": [
+        "Estudar testes de estado final para fluxos simulados de atendimento.",
+        "Prototipar gates de release em harnesses sem tráfego real.",
+        "Acompanhar maturidade de isolamento, testes independentes e releases."
+      ],
+      "limitacoes": "Benchmarks são relatos do autor e não foram reproduzidos; holdout público não é secreto e tool_sandbox não executa. Projeto recém-lançado, sem métricas PyPI verificáveis nem evidência independente de adoção.",
+      "fontes": [
+        {
+          "titulo": "Repositório no commit atual",
+          "url": "https://github.com/KineticMate/harness-evolution-lab/tree/988ca5cc95fddcc1aa4a192a44b60cb36875499a",
+          "data": "18/12/2026"
+        },
+        {
+          "titulo": "Runtime e loops de verificação",
+          "url": "https://github.com/KineticMate/harness-evolution-lab/blob/8736525ddb1774ef89211977170aa3912709e40f/hel/runtime/loop.py",
+          "data": "18/12/2026"
+        },
+        {
+          "titulo": "Plano de sandbox e executor indisponível",
+          "url": "https://github.com/KineticMate/harness-evolution-lab/blob/8736525ddb1774ef89211977170aa3912709e40f/hel/control/tool_sandbox.py",
+          "data": "18/12/2026"
+        },
+        {
+          "titulo": "ADR sobre holdout",
+          "url": "https://github.com/KineticMate/harness-evolution-lab/blob/8736525ddb1774ef89211977170aa3912709e40f/docs/adr/0005-sealed-holdout.md",
+          "data": "18/12/2026"
+        },
+        {
+          "titulo": "CI checks no commit atual",
+          "url": "https://github.com/KineticMate/harness-evolution-lab/actions/runs/50284432377",
+          "data": "18/12/2026"
+        },
+        {
+          "titulo": "CI pacote Python no commit atual",
+          "url": "https://github.com/KineticMate/harness-evolution-lab/actions/runs/50284432175",
+          "data": "18/12/2026"
+        },
+        {
+          "titulo": "Pacote PyPI v0.1.1; downloads não verificados",
+          "url": "https://pypi.org/project/harness-evolution-lab/",
+          "data": "18/12/2026"
+        }
+      ],
+      "analise": "tasks/repos/KineticMate/harness-evolution-lab/notes/2026-12-18-analise.md",
+      "aprendizado": "tasks/repos/KineticMate/harness-evolution-lab/concepts/verificar-efeitos-antes-de-aceitar-sucesso.md"
     }
   ]
 }
