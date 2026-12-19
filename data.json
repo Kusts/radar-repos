@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18",
+  "updated_at": "2026-12-19",
   "items": [
     {
       "full_name": "affaan-m/ECC",
@@ -2083,6 +2083,179 @@
       ],
       "analise": "tasks/repos/KineticMate/harness-evolution-lab/notes/2026-12-18-analise.md",
       "aprendizado": "tasks/repos/KineticMate/harness-evolution-lab/concepts/verificar-efeitos-antes-de-aceitar-sucesso.md"
+    },
+    {
+      "full_name": "microsoft/waza",
+      "url": "https://github.com/microsoft/waza",
+      "data": "2026-12-19",
+      "o_que_faz": "CLI Go para avaliar skills, prompts, workflows e agentes com cenários repetíveis, graders e evidências para regressão e CI.",
+      "na_pratica": "Você define tarefas, fixtures e critérios para comparar mudanças em skills offline antes de ligar integrações live.",
+      "nota": 42,
+      "veredito": "Testar em poucas skills/workflows com fixtures offline e comparar com NVIDIA SkillEvaluator.",
+      "estrelas": 1556,
+      "linguagem": "Go",
+      "licenca": "MIT",
+      "atividade": "main 8303899 · release v0.42.8 (18/12); README ainda cita v0.42.5 (nota de 10/12) · commits ≥100 desde 20/09, API limitada a 100",
+      "riscos": "Telemetria de produto é opt-out por padrão fora do CI; avaliações live exigem custo e isolamento, e advisories não foram verificados.",
+      "casos_de_uso": [
+        "Criar regressões sintéticas para skills de triagem do GitHub Ops.",
+        "Comparar revisões de skills em Kusts/config-agents sem dados reais.",
+        "Testar workflows antes de liberar chamadas a serviços."
+      ],
+      "aproveitar": [
+        "Separar validação estática, compatibilidade de harness e efeito comportamental.",
+        "Versionar tarefas, fixtures e graders; identificar claramente testes mock versus live.",
+        "Não tratar nota de LLM-as-judge como prova independente."
+      ],
+      "tags": ["agentes", "skills", "avaliacao", "ci"],
+      "classificacao": "testar",
+      "qualidade": 8,
+      "relevancia": 8,
+      "confianca": 8,
+      "como_funciona": "Specs YAML juntam tarefas, fixtures, mocks e graders. O runner executa em modo mock ou live, aplica preflight de isolamento e produz resultados estruturados. O README alerta que sucesso em mock valida o harness, não a qualidade do agente nem a segurança de serviços reais.",
+      "funcionalidades": [
+        "Cenários versionados e fixtures para avaliações repetíveis.",
+        "Graders determinísticos por arquivo, diff, JSON Schema, sequência, ferramentas ou skills.",
+        "Graders por modelo e execuções de agentes em modo live.",
+        "Comparação com/sem skills, relatórios e integração de gates no CI.",
+        "Workflow semanal configurado com govulncheck; execução recente não verificada."
+      ],
+      "diferenciais": [
+        "Expõe a diferença entre teste de harness em mock e comportamento de agente live.",
+        "Complementa SkillEvaluator: foco em cenário/workflow versus gates estáticos e compatibilidade de skills.",
+        "Combina graders determinísticos e por modelo em specs reproduzíveis; exige curadoria de casos."
+      ],
+      "aplicacoes": [
+        "Validar skills de triagem com fixtures sintéticas.",
+        "Criar regressões em Kusts/config-agents antes de integrar uma skill.",
+        "Avaliar workflows sem acessar repositórios operacionais."
+      ],
+      "limitacoes": "O resultado depende de tarefas e graders bem construídos; modo mock não prova qualidade nem segurança. Execuções live podem exigir modelos, credenciais, custo e sandbox. Telemetria vem ligada por padrão fora do CI, embora a documentação descreva opt-outs e exclua prompts/saídas. Dependabot, OSV e advisories ficaram inconclusivos; downloads e adoção real não verificados.",
+      "fontes": [
+        {"titulo": "Commit analisado e README", "url": "https://github.com/microsoft/waza/tree/8303899ac21422238bf0e0f97e7e48d49a159464", "data": "19/12/2026"},
+        {"titulo": "Modelo YAML das avaliações", "url": "https://github.com/microsoft/waza/blob/8303899ac21422238bf0e0f97e7e48d49a159464/internal/models/spec.go", "data": "19/12/2026"},
+        {"titulo": "Telemetria e opt-out", "url": "https://github.com/microsoft/waza/blob/8303899ac21422238bf0e0f97e7e48d49a159464/docs/USAGE-TELEMETRY.md", "data": "19/12/2026"},
+        {"titulo": "Release v0.42.8", "url": "https://github.com/microsoft/waza/releases/tag/v0.42.8", "data": "19/12/2026"},
+        {"titulo": "Vídeo externo sobre Waza (Pesquisador)", "url": "https://www.youtube.com/watch?v=jOw6d5zH658", "data": "19/12/2026"}
+      ],
+      "analise": "tasks/repos/microsoft/waza/notes/2026-12-19-analise.md",
+      "aprendizado": "tasks/repos/microsoft/waza/concepts/avaliacao-reproduzivel-e-limites-do-mock.md"
+    },
+    {
+      "full_name": "strands-agents/box",
+      "url": "https://github.com/strands-agents/box",
+      "data": "2026-12-19",
+      "o_que_faz": "CLI Rust para executar agentes em sandbox local: o sistema operacional restringe arquivos e processos, e uma policy decide comandos, rede e MCP mediados.",
+      "na_pratica": "Você configura profile e packs e executa o agente numa VM Linux descartável com workspace e destinos explicitamente limitados.",
+      "nota": 42,
+      "veredito": "Testar em VM Linux descartável; não usar direto no host Windows nem na VPS operacional.",
+      "estrelas": 870,
+      "linguagem": "Rust",
+      "licenca": "Apache-2.0",
+      "atividade": "main 68ff55b (push 19/12) · release v0.4.1 em 10/12 · pelo menos 100 commits desde 20/09 (API limitada a 100)",
+      "riscos": "README lista macOS/Linux, não Windows; policy não vê syscalls diretas, leitura ampla alcança segredos e arquivos alterados podem rodar fora do box.",
+      "casos_de_uso": [
+        "Testar isolamento de paths e rede num agente de coding com dados sintéticos.",
+        "Avaliar chamadas MCP com policy por servidor/ferramenta.",
+        "Estudar contenção local numa VM Linux sem credenciais reais."
+      ],
+      "aproveitar": [
+        "Separar grants de sistema operacional das decisões de policy sobre ações mediadas.",
+        "Documentar quais operações não geram decisão nem log.",
+        "Rever alterações do workspace antes de executar hooks ou build fora da sandbox."
+      ],
+      "tags": ["agentes", "sandbox", "seguranca", "rust"],
+      "classificacao": "testar",
+      "qualidade": 8,
+      "relevancia": 7,
+      "confianca": 8,
+      "como_funciona": "O profile concede capacidades de sistema operacional para os processos do workload. Uma policy avalia requests que passam pelo shell, Python, gateway de egress e broker MCP; o broker aplica decisão geral e refinamento por ferramenta. Acesso direto a paths concedidos pelo perfil pode não gerar decisão de policy nem registro.",
+      "funcionalidades": [
+        "Profiles e packs para agentes, ferramentas, credenciais e políticas.",
+        "Sandbox de sistema operacional para arquivos e processos.",
+        "Policy default-deny para ações mediadas, requests de rede e MCP.",
+        "Broker MCP com decisão por chamada e refinamento de ferramenta/argumentos.",
+        "Histórico de decisões, limites de recursos e suites de containment no CI."
+      ],
+      "diferenciais": [
+        "Combina enforcement do sistema operacional com autorização fora do modelo.",
+        "Explica onde policy não enxerga syscalls diretas e quais grants são responsabilidade do operador.",
+        "Profiles tornam reproduzíveis configurações de agente, toolchain e destino de rede, ao custo de mais configuração."
+      ],
+      "aplicacoes": [
+        "Medir acesso a arquivos fora do workspace em VM Linux descartável.",
+        "Testar bloqueio de hosts e chamadas MCP com regras estreitas.",
+        "Estudar o contrato de dupla autorização MCP para o gateway do OpenMausBot."
+      ],
+      "limitacoes": "README lista macOS Apple Silicon e Linux, não Windows. Paths/processos concedidos diretamente pelo perfil não passam por toda regra/log de policy; leitura ampla pode alcançar segredos. Proteção de metadata exige duas regras explícitas e contain_egress=false contorna verificações. O agente pode deixar hooks ou código no workspace para execução posterior fora da sandbox.",
+      "fontes": [
+        {"titulo": "Commit analisado e README", "url": "https://github.com/strands-agents/box/tree/68ff55babcc433bf542cd2e577d245432ad08ec2", "data": "19/12/2026"},
+        {"titulo": "Modelo de segurança e limitações", "url": "https://github.com/strands-agents/box/blob/68ff55babcc433bf542cd2e577d245432ad08ec2/docs/user/security.md", "data": "19/12/2026"},
+        {"titulo": "Limitações do box", "url": "https://github.com/strands-agents/box/blob/68ff55babcc433bf542cd2e577d245432ad08ec2/docs/cli/limitations.md", "data": "19/12/2026"},
+        {"titulo": "Release v0.4.1", "url": "https://github.com/strands-agents/box/releases/tag/v0.4.1", "data": "19/12/2026"},
+        {"titulo": "Discussão Hacker News (4 pontos, 0 comentários)", "url": "https://news.ycombinator.com/item?id=50007576", "data": "19/12/2026"},
+        {"titulo": "Vídeo externo sobre Box (Pesquisador)", "url": "https://www.youtube.com/watch?v=-gh5vT-4pkM", "data": "19/12/2026"}
+      ],
+      "analise": "tasks/repos/strands-agents/box/notes/2026-12-19-analise.md",
+      "aprendizado": "tasks/repos/strands-agents/box/concepts/separar-capacidades-do-os-e-politica-mediada.md"
+    },
+    {
+      "full_name": "solongate/agent-security",
+      "url": "https://github.com/solongate/agent-security",
+      "data": "2026-12-19",
+      "o_que_faz": "Gateway local em Go que intercepta tool calls de coding agents para avaliar políticas, detectar dados sensíveis e registrar auditoria; inclui wrappers de isolamento por sistema operacional.",
+      "na_pratica": "Você instala hooks e uma policy explícita, então testa chamadas allow/deny e DLP com caminhos e conteúdo sintéticos numa sessão nova.",
+      "nota": 38,
+      "veredito": "Testar em perfil descartável; configurar deny-by-default e validar enforcement Windows antes de qualquer integração.",
+      "estrelas": 693,
+      "linguagem": "Go",
+      "licenca": "Apache-2.0",
+      "atividade": "main e26a804 (push 19/12) · release v0.0.7 em 14/10 · pelo menos 100 commits desde 20/09 (API limitada a 100)",
+      "riscos": "Sem policy, todas as chamadas são permitidas; hooks não cobrem sessões já abertas e o sandbox Windows nega apenas paths listados, sem default-deny.",
+      "casos_de_uso": [
+        "Validar regras allow/deny e auditoria com chamadas sintéticas.",
+        "Testar detecção/redaction de segredos sem credenciais reais.",
+        "Comparar guard de tool call com sandbox de processo numa VM Linux."
+      ],
+      "aproveitar": [
+        "Separar integridade/assinatura da policy de sua semântica default-deny.",
+        "Falhar antes de iniciar quando a proteção de sandbox pedida não foi aplicada.",
+        "Validar cada harness com uma chamada real em sessão nova e verificar o log resultante."
+      ],
+      "tags": ["agentes", "seguranca", "dlp", "sandbox"],
+      "classificacao": "testar",
+      "qualidade": 7,
+      "relevancia": 8,
+      "confianca": 7,
+      "como_funciona": "Hooks encaminham tool calls ao guard Go, que normaliza argumentos, carrega policy, verifica tamper, DLP, egress e rate limits e responde allow/deny. A assinatura inválida da policy home é recusada, mas o CLI declara que sem arquivo de policy permite tudo. No Windows o wrapper usa negação ACL por caminho; no Linux o box usa bubblewrap e não cai silenciosamente para modo mais fraco.",
+      "funcionalidades": [
+        "Policy por caminho, comando, URL e tipo de ação.",
+        "DLP em modos off, detect, redact e block, com regras próprias.",
+        "Verificação de transferência de arquivos, rate limits e auditoria.",
+        "Proteção de caminhos e wrappers de execução/sandbox.",
+        "CI com testes Go race, hooks, CodeQL e Trivy; estado recente não consultado."
+      ],
+      "diferenciais": [
+        "Policy home assinada e proteção contra adulteração separada da policy de projeto.",
+        "Expõe diferença entre sandbox Linux por bubblewrap e confinamento Windows por caminhos.",
+        "Integra inspeção de tool calls e checagens de egress no dispositivo local."
+      ],
+      "aplicacoes": [
+        "Testar política em sessões novas com conteúdo sintético.",
+        "Verificar no Windows quais paths recebem ACL deny e o que fica fora da cobertura.",
+        "Comparar integração por hooks com isolamento de processo do Strands Box."
+      ],
+      "limitacoes": "Ausência de policy é allow-all, não deny-by-default. Hooks só entram em novas sessões e cobrem chamadas interceptadas. O Windows não implementa workspace allowlist default-deny e usa deny ACL por-path temporário. Badges de segurança não foram validados; Dependabot/OSV/advisories ficaram inconclusivos; downloads e adoção não verificados.",
+      "fontes": [
+        {"titulo": "Commit analisado e README", "url": "https://github.com/solongate/agent-security/tree/e26a8043343afb094dbe723c21215cbdbd78264e", "data": "19/12/2026"},
+        {"titulo": "Comportamento do guard e política", "url": "https://github.com/solongate/agent-security/blob/e26a8043343afb094dbe723c21215cbdbd78264e/packages/guard/main.go", "data": "19/12/2026"},
+        {"titulo": "Verificação de assinatura da policy", "url": "https://github.com/solongate/agent-security/blob/e26a8043343afb094dbe723c21215cbdbd78264e/packages/guard/guardcore/config.go", "data": "19/12/2026"},
+        {"titulo": "Sandbox Windows", "url": "https://github.com/solongate/agent-security/blob/e26a8043343afb094dbe723c21215cbdbd78264e/packages/sandbox/windows.go", "data": "19/12/2026"},
+        {"titulo": "CI", "url": "https://github.com/solongate/agent-security/blob/e26a8043343afb094dbe723c21215cbdbd78264e/.github/workflows/ci.yaml", "data": "19/12/2026"},
+        {"titulo": "Release v0.0.7", "url": "https://github.com/solongate/agent-security/releases/tag/v0.0.7", "data": "19/12/2026"}
+      ],
+      "analise": "tasks/repos/solongate/agent-security/notes/2026-12-19-analise.md",
+      "aprendizado": "tasks/repos/solongate/agent-security/concepts/integridade-da-policy-nao-e-default-deny.md"
     }
   ]
 }
